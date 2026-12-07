@@ -65,27 +65,42 @@
 ## Étape 3 : Premier « Hello » avec Flight
 
 - [`Terminé`] FlightPHP installé
-- [ ] Une première route répond dans le navigateur
-- [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [`Terminé`] Une première route répond dans le navigateur
+- [`Terminé`] Choix de départ : ~~minimal~~ / squelette (barrer la mention inutile)
+- [`Terminé`] Le rôle de chaque dossier ou fichier principal est compris
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
-
-…
+la requete arrive dans le navigateur (exemple : localhost:8000/posts),
+flight cherhce la route correspondante dans `app/config/route.php`.
+La route appel le controller associer, le controller fait ce qu'il a à faire et retourne la reponse (render si une page)
 
 ---
 
 ## Étape 4 : Cahier des charges et note de recherche
 
-- [ ] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
+- [`Terminé`] Cahier des charges lu par les deux membres
+- [`Terminé`] Rôles et droits de chaque rôle définis (tableau ci-dessous)
 - [ ] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
-| Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
-| ------ | -------- | ----------- | ------------ | -------------- |
-| …      | …        | …           | …            | …              |
+| Action                                           | Visiteur | Utilisateur | Gestionnaire | Administrateur |
+| :----------------------------------------------- | :------: | :---------: | :----------: | :------------: |
+| Connexion à l'application                        |   oui    |     oui     |     oui      |      oui       |
+| Lecture catalogue (liste et détail)              |   oui    |     oui     |     oui      |      oui       |
+| Ajout / modification d'articles et prix          |   non    |     non     |     oui      |      non       |
+| Suppression / archivage d'articles               |   non    |     non     |     oui      |      non       |
+| Consultation de l'état des stocks                |   non    |     oui     |     oui      |      non       |
+| Entrée de stock / réapprovisionnement            |   non    |     non     |     oui      |      non       |
+| Ajustement d'inventaire (pertes, casse)          |   non    |     non     |     oui      |      non       |
+| Gestion des fournisseurs                         |   non    |     non     |     oui      |      non       |
+| Création et saisie d'une commande                |   non    |     oui     |     oui      |      non       |
+| Modification d'une commande en brouillon         |   non    |     oui     |     oui      |      non       |
+| Consultation de ses propres commandes            |   non    |     oui     |     oui      |      non       |
+| Consultation de toutes les commandes             |   non    |     non     |     oui      |      oui       |
+| Consultation des tableaux de bord (CA, marges)   |   non    |     non     |     oui      |      non       |
+| Gestion des comptes utilisateurs (créer/bloquer) |   non    |     non     |     non      |      oui       |
+| Attribution des rôles et permissions             |   non    |     non     |     non      |      oui       |
 
 **Pistes de recherche traitées :**
 
