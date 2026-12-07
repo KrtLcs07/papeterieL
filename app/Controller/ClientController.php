@@ -25,26 +25,53 @@ class ClientController
         $this->db = $db;
     }
 
-public function index(): void
-{
-    $parPage = 10;
-    $page = max(1, (int) ($this->app->request()->query->page ?? 1));
+    public function index(): void
+    {
+        $parPage = 10;
+        $page = max(1, (int) ($this->app->request()->query->page ?? 1));
 
-    $total = (new Client($this->db))
-        ->isNull('date_suppression')
-        ->count();
+        $total = (new Client($this->db))
+            ->isNull('date_suppression')
+            ->count();
 
-    $clients = (new Client($this->db))
-        ->isNull('date_suppression')
-        ->orderByColumn('id', 'DESC')
-        ->limit($parPage)
-        ->offset(($page - 1) * $parPage)
-        ->findAll();
+        $clients = (new Client($this->db))
+            ->isNull('date_suppression')
+            ->orderByColumn('id', 'DESC')
+            ->limit($parPage)
+            ->offset(($page - 1) * $parPage)
+            ->findAll();
 
-    $this->app->render('clients/index', [
-        'clients' => $clients,
-        'page' => $page,
-        'pages' => max(1, (int) ceil($total / $parPage)),
-    ]);
-}
+        $this->app->render('clients/index', [
+            'clients' => array_map(function ($c) {
+                return $c->toArray();
+            }, $clients),
+            'page' => $page,
+            'pages' => max(1, (int) ceil($total / $parPage)),
+        ]);
+    }
+
+    public function detail($id): void
+    {
+        $client = $this->trouver($id);
+        if ($client === null) {
+            $this->app->halt(404, 'Client introuvable');
+            return;
+        }
+
+        $this->app->render('clients/detail', [
+            'client' => $client->toArray(),
+        ]);
+    }
+
+    private function trouver($id): ?Client
+    {
+        $client = new Client($this->db);
+        $client->find((int) $id);
+
+        if (!$client->isHydrated() || $client->date_suppression !== null) {
+            return null;
+        }
+
+        return $client;
+    }
 }

@@ -17,6 +17,7 @@ use App\Controller\ClientController;
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
+    $router->get('/clients/@id:[0-9]+', [ClientController::class, 'detail']);
     $router->get('/clients', [ClientController::class, 'index']);
     // Posts demo requires SimplePdo (PostController). Skip when DB is disabled.
     if (DatabaseFactory::isEnabled($config)) {

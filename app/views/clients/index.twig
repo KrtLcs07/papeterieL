@@ -12,7 +12,7 @@
             <tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Téléphone</th></tr>
             {% for c in clients %}
             <tr>
-                <td>{{ c.nom }}</td>
+                <td><a href="{{ base_url }}clients/{{ c.id }}">{{ c.nom }}</a></td>
                 <td>{{ c.prenom }}</td>
                 <td>{{ c.email }}</td>
                 <td>{{ c.telephone }}</td>
