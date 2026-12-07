@@ -5,6 +5,7 @@
 {% block body %}
 <div class="card">
     <h1>Clients</h1>
+    <p><a href="{{ base_url }}clients/creer">Nouveau client</a></p>
     {% if clients is empty %}
         <p>Aucun client pour le moment.</p>
     {% else %}

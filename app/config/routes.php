@@ -19,6 +19,13 @@ $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
     $router->get('/clients/@id:[0-9]+', [ClientController::class, 'detail']);
     $router->get('/clients', [ClientController::class, 'index']);
+    $router->get('/clients/creer', [ClientController::class, 'creer']);
+$router->post('/clients', [ClientController::class, 'enregistrer']);
+$router->get('/clients/@id:[0-9]+/modifier', [ClientController::class, 'modifier']);
+$router->post('/clients/@id:[0-9]+', [ClientController::class, 'mettreAJour']);
+$router->get('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
+$router->post('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'supprimer']);
+
     // Posts demo requires SimplePdo (PostController). Skip when DB is disabled.
     if (DatabaseFactory::isEnabled($config)) {
         $router->get('/posts', [PostController::class, 'index']);

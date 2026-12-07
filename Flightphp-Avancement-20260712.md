@@ -145,23 +145,24 @@ suppression logique : oui pour clients, produits et commandes (colonne date_supp
 **Difficultés rencontrées :** creation des tables , trouver les attributs correspondant à chaque table ,facon d ecrire en sqlite.
 
 ---
-
 ## Étape 6 : Première entité de bout en bout (clients)
 
-| Fonction                                            | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-| --------------------------------------------------- | ---- | ---- | -------------------------------------- |
-| Liste                                               | [x]  | 07/12/2026   | ETU 2                                     |
-| Pagination                                          | [x]  |   07/12/2026   | ETU 2                                      |
-| Détail                                              | [ ]  | …    | …                                      |
-| Page 404 pour un identifiant inexistant             | [ ]  | …    | …                                      |
-| Formulaire de création avec validation côté serveur | [ ]  | …    | …                                      |
-| Modification                                        | [ ]  | …    | …                                      |
-| Suppression avec confirmation                       | [ ]  | …    | …                                      |
+| Fonction                                            | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| --------------------------------------------------- | ---- | ---------- | -------------------------------------- |
+| Liste                                               | [x]  | 07-12-2026 | ETU004386                              |
+| Pagination                                          | [x]  | 07-12-2026 | ETU004386                              |
+| Détail                                              | [x]  | 07-12-2026 | ETU004386                              |
+| Page 404 pour un identifiant inexistant             | [x]  | 07-12-2026 | ETU004386                              |
+| Formulaire de création avec validation côté serveur | [x]  | 07-12-2026 | ETU004386                              |
+| Modification                                        | [x]  | 07-12-2026 | ETU004386                              |
+| Suppression avec confirmation                       | [x]  | 07-12-2026 | ETU004386                              |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
 
-…
-
+On a mis une route par écran et un seul contrôleur pour les clients, avec des vues Twig.
+La validation se fait côté serveur (nom obligatoire, e-mail valide) et le formulaire garde ce que l'utilisateur a tapé en cas d'erreur.
+La liste est paginée avec 10 clients par page, et un identifiant inexistant affiche « Client introuvable ».
+La suppression demande une confirmation et ne fait que marquer le client comme supprimé, pour garder l'historique.
 ---
 
 ## Étape 7 : Authentification et rôles

@@ -8,6 +8,8 @@
     <p>Email : {{ client.email }}</p>
     <p>Téléphone : {{ client.telephone }}</p>
     <p>Adresse : {{ client.adresse }}</p>
+    <p><a href="{{ base_url }}clients/{{ client.id }}/modifier">Modifier</a></p>
+    <p><a href="{{ base_url }}clients/{{ client.id }}/supprimer">Supprimer</a></p>
     <p><a href="{{ base_url }}clients">Retour à la liste</a></p>
 </div>
 {% endblock %}
