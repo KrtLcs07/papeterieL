@@ -131,10 +131,10 @@ La route appel le controller associer, le controller fait ce qu'il a à faire et
 ## Étape 5 : Modèle de données et base SQLite
 
 - [x] Attributs, types, clés et contraintes définis pour chaque entité
-- [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
+- [ ]Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
 - [x] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
+- [x] Fichier `seed.sql` avec des données de démonstration
+- [x] Base SQLite créée à partir des scripts
 - [ ] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
@@ -142,7 +142,7 @@ La route appel le controller associer, le controller fait ce qu'il a à faire et
 clés : clé primaire `id` pour chaque table ; clés étrangères pour relier les tables (id_categorie, id_client, id_utilisateur, id_commande, id_produit)
 contraintes : NOT NULL, UNIQUE (email, nom de catégorie) et valeurs par défaut
 suppression logique : oui pour clients, produits et commandes (colonne date_suppression)
-**Difficultés rencontrées :** creation des tables , trouver les attributs correspondant à chaque table ,facon d ecrire en sqlite.
+**Difficultés rencontrées :** creation des tables , trouver les attributs correspondant à chaque table ,facon d ecrire en sqlite, connexion pdo.
 
 ---
 
