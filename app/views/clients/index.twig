@@ -20,5 +20,10 @@
             {% endfor %}
         </table>
     {% endif %}
+            <p>
+            {% if page > 1 %}<a href="?page={{ page - 1 }}">Précédent</a>{% endif %}
+            Page {{ page }} / {{ pages }}
+            {% if page < pages %}<a href="?page={{ page + 1 }}">Suivant</a>{% endif %}
+        </p>
 </div>
 {% endblock %}

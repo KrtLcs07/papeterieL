@@ -25,15 +25,26 @@ class ClientController
         $this->db = $db;
     }
 
-    public function index(): void
-    {
-        $clients = (new Client($this->db))
-            ->isNull('date_suppression')
-            ->orderByColumn('id', 'DESC')
-            ->findAll();
+public function index(): void
+{
+    $parPage = 10;
+    $page = max(1, (int) ($this->app->request()->query->page ?? 1));
 
-        $this->app->render('clients/index', [
-            'clients' => $clients,
-        ]);
-    }
+    $total = (new Client($this->db))
+        ->isNull('date_suppression')
+        ->count();
+
+    $clients = (new Client($this->db))
+        ->isNull('date_suppression')
+        ->orderByColumn('id', 'DESC')
+        ->limit($parPage)
+        ->offset(($page - 1) * $parPage)
+        ->findAll();
+
+    $this->app->render('clients/index', [
+        'clients' => $clients,
+        'page' => $page,
+        'pages' => max(1, (int) ceil($total / $parPage)),
+    ]);
+}
 }

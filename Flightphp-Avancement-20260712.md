@@ -151,7 +151,7 @@ suppression logique : oui pour clients, produits et commandes (colonne date_supp
 | Fonction                                            | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 | --------------------------------------------------- | ---- | ---- | -------------------------------------- |
 | Liste                                               | [x]  | 07/12/2026   | ETU 2                                     |
-| Pagination                                          | [ ]  | …    | …                                      |
+| Pagination                                          | [x]  |   07/12/2026   | ETU 2                                      |
 | Détail                                              | [ ]  | …    | …                                      |
 | Page 404 pour un identifiant inexistant             | [ ]  | …    | …                                      |
 | Formulaire de création avec validation côté serveur | [ ]  | …    | …                                      |
