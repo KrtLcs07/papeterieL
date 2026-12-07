@@ -106,7 +106,25 @@ La route appel le controller associer, le controller fait ce qu'il a à faire et
 
 | Piste | Réponse en 3 à 5 lignes | Source consultée |
 | ----- | ----------------------- | ---------------- |
-| …     | …                       | …                |
+|Comment stocker un mot de passe en sécurité ?  | Un mot de passe ne doit jamais être stocké en clair, on utilise une fonction de hachage à sens unique ,par exemple : password_hash() en php| OWASP — Password Storage , documentation php, Mr Rojo                |
+|   Session ou jeton : quelle différence ?|une session repose sur un identifiant stocké , les données de l'utilisateur sont dans le serveur à l'inverse un jeton (JTW) est autonome: il contient directement des infos stockées coté client ;dans notre cas , la session est plus simple |recherche google
+| Authentification et autorisation : quelle différence ? | L'authentification vérifie qui tu es (e-mail et mot de passe). L'autorisation vérifie ce que tu as le droit de faire (selon ton rôle). On se connecte d'abord, puis le système regarde les droits. | OWASP — Authorization Cheat Sheet |
+| Où vérifier les droits ? | Toujours côté serveur, à chaque requête. Cacher un bouton ne suffit pas, car on peut taper l'adresse à la main. Dans FlightPHP, on le fait dans un middleware avant le contrôleur. | OWASP — Authorization Cheat Sheet, documentation FlightPHP |
+| Que désigne une route ? | Une route relie une adresse (par exemple `/clients`) à un morceau de code qui répond. Elle précise aussi la méthode (GET pour afficher, POST pour envoyer). Chaque écran a donc sa propre adresse. | Documentation FlightPHP — Routing |
+| Comment traiter une adresse inexistante ? | Le serveur répond avec le code 404. On affiche une page « Page introuvable » avec un lien pour revenir à l'accueil. | MDN — Code 404, documentation FlightPHP |
+| Pagination côté client ou côté serveur ? | Côté client, on charge tout puis on découpe, ce qui est lent avec beaucoup de lignes. Côté serveur, on demande seulement la page voulue à la base. Nous choisissons le côté serveur. | Documentation SQLite — LIMIT |
+| Comment trier et filtrer sans tout charger ? | On laisse la base faire le travail dans la requête SQL : `ORDER BY` pour trier, `WHERE` ou `LIKE` pour chercher, `LIMIT` pour la page. Les choix sont gardés dans l'adresse (`?page=2&tri=nom`). | Documentation SQLite, documentation PHP (PDO) |
+| En quoi consiste le problème N+1 ? | On fait 1 requête pour la liste, puis 1 requête de plus pour chaque ligne. Avec 100 commandes, cela fait 101 requêtes, donc la page devient lente. On l'évite avec une jointure (`JOIN`). | Documentation SQLite — JOIN |
+| Comment réagir à un identifiant inexistant ? | On vérifie que l'élément existe avant de l'afficher. S'il n'existe pas, on affiche une page 404 claire au lieu d'une erreur. | MDN — Code 404, documentation FlightPHP |
+| Où valider les données ? | Côté navigateur pour aider l'utilisateur, mais surtout côté serveur, car le navigateur se contourne facilement. Le serveur vérifie les champs vides, le format et la longueur. | OWASP — Input Validation Cheat Sheet |
+| Comment éviter le double envoi ? | On désactive le bouton après le premier clic. On ajoute aussi un jeton unique dans le formulaire (jeton CSRF). Après l'envoi, on redirige vers une autre page. | OWASP — CSRF Prevention Cheat Sheet |
+| Suppression logique ou définitive ? | La suppression définitive efface la ligne pour toujours. La logique garde la ligne mais la marque « supprimée » (colonne `deleted_at`), donc on peut la restaurer. Pour les clients et commandes, la logique est plus prudente. | Documentation SQLite |
+| Que devient une donnée liée ? | Sans règle, elle devient orpheline (une commande sans client). Une clé étrangère empêche de supprimer un client qui a des commandes. On peut aussi choisir de tout supprimer en cascade, mais avec prudence. | Documentation SQLite — Foreign Keys |
+| Quels indicateurs pour ce métier ? | Pour une papeterie : le chiffre d'affaires du mois, le nombre de commandes, les produits en rupture de stock et les produits les plus vendus. On indique toujours la période. | Cours de Mr Rojo |
+| Quel graphique pour quelle donnée ? | Une courbe pour une évolution dans le temps (ventes par jour). Des barres pour comparer des catégories (ventes par produit). Le camembert seulement avec peu de parts. | Documentation Chart.js |
+| Quelles modifications demandent une vérification supplémentaire ? | Le changement de mot de passe et d'e-mail demandent de retaper le mot de passe actuel. Cela protège si une session reste ouverte sur un autre ordinateur. Le rôle ne se modifie jamais depuis le profil. | OWASP — Authentication Cheat Sheet |
+| Quels états prévoir pour chaque écran ? | Quatre états : chargement, succès, erreur et liste vide. Pour la liste vide, on affiche un message qui explique quoi faire. | Cours de Mr Rojo |
+| Comment présenter une erreur sans détail technique ? | On affiche une phrase simple comme « Une erreur est survenue, réessayez ». Le détail technique va dans un fichier de journal. On ne montre jamais la requête SQL à l'utilisateur. | OWASP — Error Handling Cheat Sheet |
 
 ---
 
