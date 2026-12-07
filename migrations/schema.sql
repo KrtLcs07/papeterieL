@@ -1,0 +1,56 @@
+CREATE TABLE utilisateurs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    prenom TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    mot_de_passe TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'utilisateur'
+);
+
+CREATE TABLE clients (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    prenom TEXT,
+    email TEXT,
+    telephone TEXT,
+    adresse TEXT,
+    date_suppression TEXT
+);
+
+CREATE TABLE categories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE produits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    description TEXT,
+    prix REAL NOT NULL,
+    stock INTEGER NOT NULL DEFAULT 0,
+    id_categorie INTEGER NOT NULL,
+    date_suppression TEXT,
+    FOREIGN KEY (id_categorie) REFERENCES categories(id)
+);
+
+CREATE TABLE commandes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_client INTEGER NOT NULL,
+    id_utilisateur INTEGER NOT NULL,
+    date_commande TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    statut TEXT NOT NULL DEFAULT 'brouillon',
+    total REAL NOT NULL DEFAULT 0,
+    date_suppression TEXT,
+    FOREIGN KEY (id_client) REFERENCES clients(id),
+    FOREIGN KEY (id_utilisateur) REFERENCES utilisateurs(id)
+);
+
+CREATE TABLE lignes_commande (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_commande INTEGER NOT NULL,
+    id_produit INTEGER NOT NULL,
+    quantite INTEGER NOT NULL,
+    prix_unitaire REAL NOT NULL,
+    FOREIGN KEY (id_commande) REFERENCES commandes(id),
+    FOREIGN KEY (id_produit) REFERENCES produits(id)
+);
