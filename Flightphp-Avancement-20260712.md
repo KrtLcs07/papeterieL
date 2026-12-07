@@ -23,10 +23,10 @@
 
 | #   | Étape                                                | Statut  | Date de fin |
 | --- | ---------------------------------------------------- | ------- | ----------- |
-| 1   | Organisation du binôme                               | À faire | …           |
-| 2   | Environnement installé                               | À faire | Terminé           |
-| 3   | Premier « Hello » avec Flight                        | À faire | …           |
-| 4   | Cahier des charges lu et note de recherche commencée | À faire | …           |
+| 1   | Organisation du binôme                               | Terminé | 07-12-2026  |
+| 2   | Environnement installé                               | Terminé | 07-12-2026  |
+| 3   | Premier « Hello » avec Flight                        | Terminé | 07-12-2026  |
+| 4   | Cahier des charges lu et note de recherche commencée | Terminé | 07-12-2026  |
 | 5   | Modèle de données et base SQLite                     | À faire | …           |
 | 6   | Première entité de bout en bout (clients)            | À faire | …           |
 | 7   | Authentification et rôles                            | À faire | …           |
@@ -37,31 +37,34 @@
 
 ## Étape 1 : Organisation du binôme
 
-- [ ] Contexte et nom du projet choisis
-- [ ] Dépôt Git partagé créé, les deux membres y ont accès
-- [ ] `.gitignore` en place (au minimum `vendor/`)
-- [ ] Règles de travail écrites (branches, messages de commit)
+- [`Terminé`] Contexte et nom du projet choisis
+- [`Terminé`] Dépôt Git partagé créé, les deux membres y ont accès
+- [`Terminé`] `.gitignore` en place (au minimum `vendor/`)
+- [`Terminé`] Règles de travail écrites (branches, messages de commit)
 
-**Répartition du travail pour cette étape :** …
+**Répartition du travail pour cette étape :**
+- contexte et nom : ETU003916 et ETU004386
+- depot git et .gitnore : ETU003916
+- regle de travail : ETU003916 et ETU004386
 
-**Difficultés rencontrées :** …
+**Difficultés rencontrées :** aucun
 
 ---
 
 ## Étape 2 : Environnement
 
-- [ ] PHP installé (version : …)
-- [ ] Composer installé (version : …)
-- [ ] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
-- [ ] Environnement identique ou comparable chez les deux membres
+- [`Terminé`] PHP installé (version : …)
+- [`Terminé`] Composer installé (version : …)
+- [`Terminé`] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
+- [`Terminé`] Environnement identique ou comparable chez les deux membres
 
-**Difficultés rencontrées et solutions trouvées :** …
+**Difficultés rencontrées et solutions trouvées :** aucun
 
 ---
 
 ## Étape 3 : Premier « Hello » avec Flight
 
-- [ ] FlightPHP installé
+- [`Terminé`] FlightPHP installé
 - [ ] Une première route répond dans le navigateur
 - [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
 - [ ] Le rôle de chaque dossier ou fichier principal est compris
