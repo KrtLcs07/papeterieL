@@ -1,9 +1,10 @@
 <?php
 namespace App\Controller;
 
+
+use App\Model\Utilisateur;
 use flight\Engine;
 use flight\database\SimplePdo;
-use Utilisateur;
 
 class AuthController
 {
@@ -78,5 +79,43 @@ class AuthController
             'error' => '',
             'message' => '',
         ]);
+    }
+
+    public function doRegister(): void
+    {
+        $email = $this->app->request()->data->email ?? '';
+        $password = $this->app->request()->data->password ?? '';
+        $nom = $this->app->request()->data->nom ?? '';
+        $prenom = $this->app->request()->data->prenom ?? '';
+
+        if (empty($email) || empty($password)) {
+            $this->afficherRegister($email, 'Veuillez remplir tous les champs.');
+            return;
+        }
+
+        $userModel = new Utilisateur($this->db);
+        /** @var Utilisateur $existingUser */
+        $existingUser = $userModel->eq('email', $email)->findOne();
+        if ($existingUser) {
+            $this->afficherRegister($email, 'Cet email est déjà utilisé.');
+            return;
+        }
+
+        $newUser = new Utilisateur($this->db);
+        $newUser->nom = $nom;
+        $newUser->prenom = $prenom;
+        $newUser->email = $email;
+        $newUser->mot_de_passe = password_hash($password, PASSWORD_DEFAULT);
+        $newUser->insert();
+
+        session_regenerate_id(true);
+        $_SESSION['user'] = [
+            'id' => $newUser->id,
+            'nom' => $newUser->nom,
+            'prenom' => $newUser->prenom,
+            'email' => $newUser->email,
+        ];
+
+        $this->app->redirect('/clients');
     }
 }
