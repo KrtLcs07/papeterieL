@@ -17,7 +17,7 @@ use flight\ActiveRecord;
  */
 class Client extends ActiveRecord
 {
-    public function __construct($databaseConnection)
+    public function __construct(mixed $databaseConnection)
     {
         parent::__construct($databaseConnection, 'clients');
     }
