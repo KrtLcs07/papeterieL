@@ -22,6 +22,9 @@ $router->group('', function (Router $router) use ($config) {
     $router->get('login', [AuthController::class, 'index']);
     $router->post('login', [AuthController::class, 'login']);
 
+    $router->get('register', [AuthController::class, 'register']);
+    $router->post('register', [AuthController::class, 'registerPost']);
+
     
     $router->group('/clients', function (Router $router) {
         $router->get('', [ClientController::class, 'index']);
