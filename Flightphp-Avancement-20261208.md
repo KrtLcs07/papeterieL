@@ -57,7 +57,7 @@
 | Liste des produits avec leur catégorie | [x] | 08/12/2026 | ETU2 |
 | Détail d'un produit | [x] | 08/12/2026 | ETU2 |
 | Création et modification d'un produit (prix, stock, catégorie) | [x] | 08/12/2026 | ETU2 |
-| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
+| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [x] |  08/12/2026| ETU2 |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 
