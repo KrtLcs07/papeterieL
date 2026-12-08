@@ -8,6 +8,7 @@
  * @var \App\Utils\Config $config
  */
 
+use App\Controller\AuthController;
 use App\Controller\HomeController;
 use App\Controller\PostController;
 use App\Middleware\SecurityHeadersMiddleware;
@@ -18,6 +19,8 @@ use App\Controller\ClientController;
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
 
+    $router->get('login', [AuthController::class, 'index']);
+    
     $router->group('/clients', function (Router $router) {
         $router->get('', [ClientController::class, 'index']);
         $router->get('/creer', [ClientController::class, 'creer']);
