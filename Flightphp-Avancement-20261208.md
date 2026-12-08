@@ -57,7 +57,7 @@
 | Liste des produits avec leur catégorie | [x] | 08/12/2026 | ETU2 |
 | Détail d'un produit | [x] | 08/12/2026 | ETU2 |
 | Création et modification d'un produit (prix, stock, catégorie) | [x] | 08/12/2026 | ETU2 |
-| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [x] |  08/12/2026| ETU2 |
+| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [] |  08/12/2026| ETU2 |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 
@@ -72,7 +72,7 @@ Chaque produit référence sa catégorie par une clé étrangère `id_categorie`
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Order` et `OrderLine` ajoutées au schéma | [ ] | … | … |
+| Tables `Order` et `OrderLine` ajoutées au schéma | [x] | 8-12-2026 | ETU 2 |
 | Création d'une commande avec plusieurs lignes | [ ] | … | … |
 | Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
 | Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
