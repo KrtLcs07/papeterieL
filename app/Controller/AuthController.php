@@ -61,6 +61,7 @@ class AuthController
             'nom' => $user->nom,
             'prenom' => $user->prenom,
             'email' => $user->email,
+            'role' => $user->role,
         ];
 
         $this->app->redirect('/clients');
@@ -105,6 +106,7 @@ class AuthController
         $newUser->prenom = $prenom;
         $newUser->email = $email;
         $newUser->mot_de_passe = password_hash($password, PASSWORD_DEFAULT);
+        $newUser->role = 'utilisateur';
         $newUser->insert();
 
         session_regenerate_id(true);
@@ -113,6 +115,7 @@ class AuthController
             'nom' => $newUser->nom,
             'prenom' => $newUser->prenom,
             'email' => $newUser->email,
+            'role' => $newUser->role,
         ];
 
         $this->app->redirect('/clients');
