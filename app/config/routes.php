@@ -9,16 +9,15 @@
  */
 
 use App\Middleware\AuthMiddleware;
-
+use flight\net\Router;
 use App\Controller\AuthController;
 use App\Controller\HomeController;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
-use flight\net\Router;
 use App\Controller\ClientController;
 
 
-$router->group('', function (Router $router) use ($config) {
+$router->group('', function (Router $router) use ($app) {
     $router->get('/', [HomeController::class, 'index']);
 
     $router->get('/login', [AuthController::class, 'index']);
@@ -26,9 +25,10 @@ $router->group('', function (Router $router) use ($config) {
 
     $router->get('/register', [AuthController::class, 'register']);
     $router->post('/register', [AuthController::class, 'doRegister']);
+    $router->post('logout', [AuthController::class, 'logout']);
 
     
-    $router->group('/clients', function (Router $router) use ($app) {
+   $router->group('/clients', function (Router $router) use ($app) {
     $router->get('', [ClientController::class, 'index']);
     $router->get('/@id:[0-9]+', [ClientController::class, 'detail']);
 

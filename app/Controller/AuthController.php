@@ -120,4 +120,10 @@ class AuthController
 
         $this->app->redirect('/clients');
     }
+
+    public function logout() : void
+    {
+        session_destroy();
+        $this->app->redirect('/login');
+    }
 }
