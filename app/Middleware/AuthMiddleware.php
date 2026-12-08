@@ -39,11 +39,10 @@ class AuthMiddleware
         if (!empty($this->allowedRoles)) {
             $role = $user['role'] ?? '';
             if (!in_array($role, $this->allowedRoles, true)) {
-                $this->app->response()->status(403);
                 $this->app->render('errors/403', [
                     'user' => $user,
                 ]);
-                exit;
+                $this->app->halt(403, $this->app->response()->getBody());
             }
         }
     }

@@ -44,12 +44,10 @@ class AccessControl
         }
 
         if (!self::hasRole($allowedRoles)) {
-            $app->response()->status(403);
             $app->render('errors/403', [
                 'user' => self::currentUser(),
             ]);
-            exit;
-
+            $app->halt(403, $app->response()->getBody());
         }
         
     }
