@@ -8,13 +8,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (user git) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (user git) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Membre 1 (user git) |  RAKOTOMILIARISON Lucas |
+| ETU 1 (numéro étudiant du membre 1) | ETU003916   |
+| Membre 2 (user git) | laeticiaran1029-dev |
+| ETU 2 (numéro étudiant du membre 2) | ETU004386 |
+| Contexte choisi (gargote, papeterie, autre) | papeterie |
+| Nom du projet | papeterieL |
+| Adresse du dépôt Git | (https://github.com/KrtLcs07/papeterieL.git) |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
