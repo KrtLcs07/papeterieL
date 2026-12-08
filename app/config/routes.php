@@ -20,7 +20,8 @@ $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
 
     $router->get('login', [AuthController::class, 'index']);
-    
+    $router->post('login', [AuthController::class, 'login']);
+
     
     $router->group('/clients', function (Router $router) {
         $router->get('', [ClientController::class, 'index']);
