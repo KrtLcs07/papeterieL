@@ -37,4 +37,5 @@ class HomeController
             'debug' => $this->config->isDebug(),
         ]);
     }
+    
 }

@@ -1,0 +1,12 @@
+{% extends 'layout.twig' %}
+
+{% block title %}403 — Accès interdit{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>403 — Accès interdit</h1>
+    <p>Vous n'avez pas les autorisations nécessaires pour accéder à cette page.</p>
+    <p>Si vous pensez qu'il s'agit d'une erreur, contactez un administrateur.</p>
+    <a href="{{ base_url }}clients">Retour à l'espace clients</a>
+</div>
+{% endblock %}

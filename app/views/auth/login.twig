@@ -1,0 +1,23 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Se connecter{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>Se connecter</h1>
+    <p>{{ message }}</p>
+    <p>{{ error }}</p>
+    <form method="post" action="{{ base_url }}login">
+        <div class="form-group">
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit">Se connecter</button>
+        <a href="{{ base_url }}register">S'inscrire</a>
+    </form>
+</div>
+{% endblock %}
