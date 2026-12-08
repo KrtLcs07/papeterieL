@@ -8,13 +8,15 @@
  * @var \App\Utils\Config $config
  */
 
+use App\Middleware\AuthMiddleware;
+
 use App\Controller\AuthController;
 use App\Controller\HomeController;
-use App\Controller\PostController;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 use App\Controller\ClientController;
+
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
@@ -26,15 +28,19 @@ $router->group('', function (Router $router) use ($config) {
     $router->post('/register', [AuthController::class, 'doRegister']);
 
     
-    $router->group('/clients', function (Router $router) {
-        $router->get('', [ClientController::class, 'index']);
+    $router->group('/clients', function (Router $router) use ($app) {
+    $router->get('', [ClientController::class, 'index']);
+    $router->get('/@id:[0-9]+', [ClientController::class, 'detail']);
+
+    $router->group('', function (Router $router) {
         $router->get('/creer', [ClientController::class, 'creer']);
         $router->post('', [ClientController::class, 'enregistrer']);
-        $router->get('/@id:[0-9]+', [ClientController::class, 'detail']);
         $router->get('/@id:[0-9]+/modifier', [ClientController::class, 'modifier']);
         $router->post('/@id:[0-9]+', [ClientController::class, 'mettreAJour']);
         $router->get('/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
         $router->post('/@id:[0-9]+/supprimer', [ClientController::class, 'supprimer']);
-    });
+    }, [new AuthMiddleware($app, ['admin'])]);
+
+}, [new AuthMiddleware($app, ['utilisateur', 'admin'])]);
 
 }, [SecurityHeadersMiddleware::class]);
