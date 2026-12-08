@@ -206,7 +206,7 @@ Messages : toujours en haut de la page, sous le menu.
 
 **Adresse du dernier commit : …**
 
----
+5d6d3737c554864cda35ab864e19f871e2fbc74d
 
 ## Journal de séance
 
