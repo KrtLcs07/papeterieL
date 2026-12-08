@@ -53,9 +53,12 @@
             border-radius: 4px;
             font-size: 0.9em;
         }
+        .ok { color: #22c55e; }
+.erreur { color: #ef4444; }
     </style>
     {% block head %}{% endblock %}
 </head>
+
 <body>
     <header>
         <div class="brand">FlightPHP</div>
@@ -68,5 +71,13 @@
     <main>
         {% block body %}{% endblock %}
     </main>
+    <script nonce="{{ csp_nonce }}">
+        document.querySelectorAll('form').forEach(function (f) {
+        f.addEventListener('submit', function () {
+        f.querySelector('button').disabled = true;
+        f.querySelector('button').textContent = 'Veuillez patienter…';
+    });
+  });
+    </script>
 </body>
 </html>
