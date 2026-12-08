@@ -212,25 +212,29 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 | ---- | ----- | ------- | ------------- | -------- |
-| …    | …     | …       | …             | …        |
-
+| 07-12-2026 (après-midi) | 3h | Lucas : projet Flight initialisé, fichier d'avancement, étapes 1 à 3, droits et rôles | Cahier des charges, modèle de données | aucun |
+| 07-12-2026 (soir) | 3h | Étape 4 (note de recherche), `schema.sql`, `seeds.sql`, schéma du modèle, liste des clients avec pagination, détail, étape 6 complète | Maquettes, authentification | Écrire le SQL pour SQLite |
+| 08-12-2026 (matin) | … | Lucas : routes groupées, connexion, inscription, rôle en session, contrôle d'accès.  |
+|08-12-2026|2h30| étape 8 (messages, bouton désactivé), README dans `docs/` | Étape 7 à finir et à tester, étape 9 | PHPStan : 10 erreurs `Engine<object>` du squelette|
 ---
 
 ## Répartition globale du travail
 
 | Membre   | Principales contributions |
 | -------- | ------------------------- |
-| Membre 1 | …                         |
-| Membre 2 | …                         |
-
+| Membre 1 |initialisation du projet Flight, étapes 1 à 3 (organisation, environnement, premier « Hello »), droits et rôles, étape 7 (connexion, inscription, session, contrôle d'accès) |
+| Membre 2 | Étape 4 (cahier des charges, note de recherche), base de données (`schema.sql`, `seeds.sql`, schéma du modèle), étape 6 (gestion des clients : liste, pagination, détail, formulaire, modification, suppression), étape 8 (maquettes, messages de succès et d'erreur, retour après action), README |
 ---
 
 ## Bilan du binôme
 
-**Points réussis :** etapes 1-8
+**Points réussis :** étapes 1 à 6 et 9 terminées : environnement, base SQLite (schéma et données de démonstration), gestion complète des clients , maquettes et retours visuels. L'étape 7 (authentification et rôles)  en cours de finalisation.
 
-**Difficultés principales du projet :** faire la maquette , envisager qlq chose qui n'existe pas encore , creation des fonctions .
+**Difficultés principales du projet :** faire la maquette, envisager quelque chose qui n'existe pas encore, création des fonctions. Les messages de succès ne s'affichaient pas à cause des accents dans l'adresse. PHPStan signale 10 erreurs de commentaires `Engine<object>` venant du squelette.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** routes recupere le controller et envoie dans view, Difficultés rencontrées » : « PHPStan signale 10 erreurs de commentaires Engine<object> venant du squelette
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :**
+- Routes : la route récupère le contrôleur, qui envoie les données dans la vue.
+- Données envoyées : un formulaire envoie ses champs en POST, lus par le contrôleur, et validés côté serveur.
+- Accès à la base : les modèles lisent et écrivent dans SQLite, et la suppression est logique (`date_suppression`).
 
-**Points à reprendre avec l'enseignant :** creation de la base sqlite (ajout et modification comme dans mysql)
+**Points à reprendre avec l'enseignant :** création de la base SQLite (ajout et modification comme dans MySQL) : `php runway migrate` n'applique pas `schema.sql`, comment faire évoluer la base proprement ?
