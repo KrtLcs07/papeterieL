@@ -5,6 +5,8 @@
 {% block body %}
 <div class="card">
     <h1>Se connecter</h1>
+    <p>{{ message }}</p>
+    <p>{{ error }}</p>
     <form method="post" action="{{ base_url }}login">
         <div class="form-group">
             <label for="email">Email :</label>

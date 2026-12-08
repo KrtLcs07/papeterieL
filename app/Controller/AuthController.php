@@ -33,8 +33,8 @@ class AuthController
     {
         $this->app->render('auth/login', [
             'email' => $email,
-            'error' => '',
-            'message' => '',
+            'error' => $error,
+            'message' => $message,
         ]);
     }
 

@@ -5,6 +5,8 @@
 {% block body %}
 <div class="card">
     <h1>S'inscrire</h1>
+    <p>{{ message }}</p>
+    <p>{{ error }}</p>
     <form method="post" action="{{ base_url }}register">
         <div class="form-group">
             <label for="nom">Nom :</label>
