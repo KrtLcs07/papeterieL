@@ -75,8 +75,8 @@ class AuthController
     {
         $this->app->render('auth/register', [
             'email' => $email,
-            'error' => '',
-            'message' => '',
+            'error' => $error,
+            'message' => $message,
         ]);
     }
 
@@ -87,7 +87,7 @@ class AuthController
         $nom = $this->app->request()->data->nom ?? '';
         $prenom = $this->app->request()->data->prenom ?? '';
 
-        if (empty($email) || empty($password)) {
+        if (empty($nom) || empty($prenom) || empty($email) || empty($password)) {
             $this->afficherRegister($email, 'Veuillez remplir tous les champs.');
             return;
         }
@@ -95,7 +95,7 @@ class AuthController
         $userModel = new Utilisateur($this->db);
         /** @var Utilisateur $existingUser */
         $existingUser = $userModel->eq('email', $email)->findOne();
-        if ($existingUser) {
+        if ($existingUser->exists()) {
             $this->afficherRegister($email, 'Cet email est déjà utilisé.');
             return;
         }
