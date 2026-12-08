@@ -138,7 +138,7 @@ La route appel le controller associer, le controller fait ce qu'il a à faire et
 - [x] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
-
+Entités : utilisateur, client, categorie, produit, commandes, commandeslignes 
 clés : clé primaire `id` pour chaque table ; clés étrangères pour relier les tables (id_categorie, id_client, id_utilisateur, id_commande, id_produit)
 contraintes : NOT NULL, UNIQUE (email, nom de catégorie) et valeurs par défaut
 suppression logique : oui pour clients, produits et commandes (colonne date_suppression)
@@ -167,17 +167,18 @@ La suppression demande une confirmation et ne fait que marquer le client comme s
 
 ## Étape 7 : Authentification et rôles
 
-| Fonction                             | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-| ------------------------------------ | ---- | ---- | -------------------------------------- |
-| Inscription                          | [ ]  | …    | …                                      |
-| Connexion avec mot de passe haché    | [ ]  | …    | …                                      |
-| Déconnexion                          | [ ]  | …    | …                                      |
-| Protection des pages selon le rôle   | [ ]  | …    | …                                      |
-| Contrôle des droits sur chaque route | [ ]  | …    | …                                      |
+| Fonction                             | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ------------------------------------ | ---- | ---------- | -------------------------------------- |
+| Inscription                          | [x]  | 08-12-2026 | ETU003916                              |
+| Connexion avec mot de passe haché    | [x]  | 08-12-2026 | ETU003916                              |
+| Déconnexion                          | [x]  | 08-12-2026 | ETU003916                              |
+| Protection des pages selon le rôle   | [x]  | 08-12-2026 | ETU003916                              |
+| Contrôle des droits sur chaque route | [x]  | 08-12-2026 | ETU003916                              |
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
 
-…
+On a essayer de changer modifier directement l'adresse à un route uniquement accessible par un admin en étant connecté en tant qu'utilisateur
+simple, l'erreur 403 de non autorisation s'est affiché
 
 ---
 
@@ -189,6 +190,7 @@ La suppression demande une confirmation et ne fait que marquer le client comme s
 - [x] Indicateur de chargement ou retour après une action
 
 **Décisions de design prises (couleurs, polices, composants) :** …
+Les maquettes sont dans docs/maquettes.md
 Couleurs : bleu foncé pour le menu et les boutons, vert pour le succès, rouge pour l'erreur. Contraste d'au moins 4,5:1 entre texte et fond (WCAG 2.1, critère 1.4.3).
 Police : une seule police sans empattement, 16 px pour le texte, titres en gras.
 Composants réutilisés : bouton, champ, tableau, message, pagination.
@@ -210,19 +212,19 @@ Messages : toujours en haut de la page, sous le menu.
 
 Une ligne par séance de travail.
 
-| Date | Durée | Réalisé | Reste à faire | Blocages |
-| ---- | ----- | ------- | ------------- | -------- |
-| 07-12-2026 (après-midi) | 3h | Lucas : projet Flight initialisé, fichier d'avancement, étapes 1 à 3, droits et rôles | Cahier des charges, modèle de données | aucun |
-| 07-12-2026 (soir) | 3h | Étape 4 (note de recherche), `schema.sql`, `seeds.sql`, schéma du modèle, liste des clients avec pagination, détail, étape 6 complète | Maquettes, authentification | Écrire le SQL pour SQLite |
-| 08-12-2026 (matin) | … | Lucas : routes groupées, connexion, inscription, rôle en session, contrôle d'accès.  |
-|08-12-2026|2h30| étape 8 (messages, bouton désactivé), README dans `docs/` | Étape 7 à finir et à tester, étape 9 | PHPStan : 10 erreurs `Engine<object>` du squelette|
+| Date                    | Durée | Réalisé                                                                                                                               | Reste à faire                         | Blocages                                           |
+| ----------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | -------------------------------------------------- |
+| 07-12-2026 (après-midi) | 3h    | Lucas : projet Flight initialisé, fichier d'avancement, étapes 1 à 3, droits et rôles                                                 | Cahier des charges, modèle de données | aucun                                              |
+| 07-12-2026 (soir)       | 3h    | Étape 4 (note de recherche), `schema.sql`, `seeds.sql`, schéma du modèle, liste des clients avec pagination, détail, étape 6 complète | Maquettes, authentification           | Écrire le SQL pour SQLite                          |
+| 08-12-2026 (matin)      | …     | Lucas : routes groupées, connexion, inscription, rôle en session, contrôle d'accès.                                                   |
+| 08-12-2026              | 2h30  | étape 8 (messages, bouton désactivé), README dans `docs/`                                                                             | Étape 7 à finir et à tester, étape 9  | PHPStan : 10 erreurs `Engine<object>` du squelette |
 ---
 
 ## Répartition globale du travail
 
-| Membre   | Principales contributions |
-| -------- | ------------------------- |
-| Membre 1 |initialisation du projet Flight, étapes 1 à 3 (organisation, environnement, premier « Hello »), droits et rôles, étape 7 (connexion, inscription, session, contrôle d'accès) |
+| Membre   | Principales contributions                                                                                                                                                                                                                                                                          |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Membre 1 | initialisation du projet Flight, étapes 1 à 3 (organisation, environnement, premier « Hello »), droits et rôles, étape 7 (connexion, inscription, session, contrôle d'accès)                                                                                                                       |
 | Membre 2 | Étape 4 (cahier des charges, note de recherche), base de données (`schema.sql`, `seeds.sql`, schéma du modèle), étape 6 (gestion des clients : liste, pagination, détail, formulaire, modification, suppression), étape 8 (maquettes, messages de succès et d'erreur, retour après action), README |
 ---
 
