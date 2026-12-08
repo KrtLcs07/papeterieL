@@ -1,0 +1,47 @@
+{% extends 'layout.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>{{ titre }}</h1>
+    <form method="post" action="{{ base_url }}{{ action }}">
+        <p>
+            <label>Nom *<br>
+                <input type="text" name="nom" value="{{ produit.nom }}">
+            </label>
+            {% if erreurs.nom is defined %}<br><strong class="erreur">{{ erreurs.nom }}</strong>{% endif %}
+        </p>
+        <p>
+            <label>Description<br>
+                <input type="text" name="description" value="{{ produit.description }}">
+            </label>
+        </p>
+        <p>
+            <label>Prix *<br>
+                <input type="text" name="prix" value="{{ produit.prix }}">
+            </label>
+            {% if erreurs.prix is defined %}<br><strong class="erreur">{{ erreurs.prix }}</strong>{% endif %}
+        </p>
+        <p>
+            <label>Stock *<br>
+                <input type="text" name="stock" value="{{ produit.stock }}">
+            </label>
+            {% if erreurs.stock is defined %}<br><strong class="erreur">{{ erreurs.stock }}</strong>{% endif %}
+        </p>
+        <p>
+            <label>Catégorie *<br>
+                <select name="id_categorie">
+                    <option value="">-- Choisir --</option>
+                    {% for c in categories %}
+                    <option value="{{ c.id }}" {% if c.id == produit.id_categorie %}selected{% endif %}>{{ c.nom }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            {% if erreurs.id_categorie is defined %}<br><strong class="erreur">{{ erreurs.id_categorie }}</strong>{% endif %}
+        </p>
+        <button type="submit">Enregistrer</button>
+        <a href="{{ base_url }}produits">Annuler</a>
+    </form>
+</div>
+{% endblock %}

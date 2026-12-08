@@ -1,0 +1,15 @@
+{% extends 'layout.twig' %}
+
+{% block title %}{{ produit.nom }}{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>{{ produit.nom }}</h1>
+    <p>Catégorie : {{ produit.categorie }}</p>
+    <p>Prix : {{ produit.prix }}</p>
+    <p>Stock : {{ produit.stock }}</p>
+    <p>Description : {{ produit.description }}</p>
+    <p><a href="{{ base_url }}produits/{{ produit.id }}/modifier">Modifier</a></p>
+    <p><a href="{{ base_url }}produits">Retour à la liste</a></p>
+</div>
+{% endblock %}

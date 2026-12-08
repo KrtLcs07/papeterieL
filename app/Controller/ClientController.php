@@ -63,7 +63,6 @@ public function creer(): void
 }
 public function enregistrer(): void
 {
-    sleep(1);
     $r = $this->app->request()->data;
     $donnees = [
         'nom' => trim((string) ($r->nom ?? '')),
@@ -208,4 +207,5 @@ public function supprimer(string $id): void
 
         return $client;
     }
+
 }

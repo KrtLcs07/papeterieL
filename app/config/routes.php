@@ -14,6 +14,7 @@ use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 use App\Controller\ClientController;
+use App\Controller\ProduitController;
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
@@ -25,7 +26,12 @@ $router->get('/clients/@id:[0-9]+/modifier', [ClientController::class, 'modifier
 $router->post('/clients/@id:[0-9]+', [ClientController::class, 'mettreAJour']);
 $router->get('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
 $router->post('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'supprimer']);
-
+$router->get('/produits', [ProduitController::class, 'index']);
+$router->get('/produits/@id:[0-9]+', [ProduitController::class, 'detail']);
+$router->get('/produits/creer', [ProduitController::class, 'creer']);
+$router->post('/produits', [ProduitController::class, 'enregistrer']);
+$router->get('/produits/@id:[0-9]+/modifier', [ProduitController::class, 'modifier']);
+$router->post('/produits/@id:[0-9]+', [ProduitController::class, 'mettreAJour']);
     // Posts demo requires SimplePdo (PostController). Skip when DB is disabled.
     if (DatabaseFactory::isEnabled($config)) {
         $router->get('/posts', [PostController::class, 'index']);
