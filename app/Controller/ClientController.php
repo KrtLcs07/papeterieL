@@ -48,6 +48,7 @@ class ClientController
             }, $clients),
             'page' => $page,
             'pages' => max(1, (int) ceil($total / $parPage)),
+            'succes' => $this->app->request()->query->succes ?? '',
         ]);
     }
 public function creer(): void
@@ -62,6 +63,7 @@ public function creer(): void
 }
 public function enregistrer(): void
 {
+    sleep(1);
     $r = $this->app->request()->data;
     $donnees = [
         'nom' => trim((string) ($r->nom ?? '')),
@@ -85,7 +87,8 @@ public function enregistrer(): void
     $client->adresse = $donnees['adresse'] !== '' ? $donnees['adresse'] : null;
     $client->insert();
 
-    $this->app->redirect('/clients');
+    $this->app->redirect('/clients?succes=ajoute');
+    
 }
 /**
  * @param array<string,string> $donnees
@@ -99,8 +102,9 @@ private function afficherFormulaire(string $titre, string $action, array $donnee
         'client' => $donnees,
         'erreurs' => $erreurs,
     ]);
+
 }
-public function modifier($id): void
+public function modifier(string $id): void
 {
     $client = $this->trouver($id);
     if ($client === null) {
@@ -120,7 +124,7 @@ public function modifier($id): void
     $this->afficherFormulaire('Modifier le client', 'clients/' . (int) $id, $donnees, []);
 }
 
-public function mettreAJour($id): void
+public function mettreAJour(string $id): void
 {
     $client = $this->trouver($id);
     if ($client === null) {
@@ -150,9 +154,9 @@ public function mettreAJour($id): void
     $client->adresse = $donnees['adresse'] !== '' ? $donnees['adresse'] : null;
     $client->save();
 
-    $this->app->redirect('/clients/' . (int) $id);
+    $this->app->redirect('/clients/' . (int) $id . '?succes=modifie');
 }
-public function confirmerSuppression($id): void
+public function confirmerSuppression(string $id): void
 {
     $client = $this->trouver($id);
     if ($client === null) {
@@ -165,7 +169,7 @@ public function confirmerSuppression($id): void
     ]);
 }
 
-public function supprimer($id): void
+public function supprimer(string $id): void
 {
     $client = $this->trouver($id);
     if ($client === null) {
@@ -176,10 +180,10 @@ public function supprimer($id): void
     $client->date_suppression = date('Y-m-d H:i:s');
     $client->save();
 
-    $this->app->redirect('/clients');
+    $this->app->redirect('/clients?succes=supprime');
 }
 
-    public function detail($id): void
+    public function detail(string $id): void
     {
         $client = $this->trouver($id);
         if ($client === null) {
@@ -189,10 +193,11 @@ public function supprimer($id): void
 
         $this->app->render('clients/detail', [
             'client' => $client->toArray(),
+            'succes' => $this->app->request()->query->succes ?? '',
         ]);
     }
 
-    private function trouver($id): ?Client
+    private function trouver(string $id): ?Client
     {
         $client = new Client($this->db);
         $client->find((int) $id);
