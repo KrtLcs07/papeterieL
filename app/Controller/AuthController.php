@@ -37,7 +37,7 @@ class AuthController
         ]);
     }
 
-    private function login():void
+    public function login():void
     {
         $email = $this->app->request()->data->email ?? '';
         $password = $this->app->request()->data->password ?? '';
@@ -64,5 +64,19 @@ class AuthController
         ];
 
         $this->app->redirect('/clients');
+    }
+
+    public function register(): void
+    {
+        $this->afficherRegister('', '', '');
+    }
+
+    private function afficherRegister(string $email, string $error = '', string $message = ''): void
+    {
+        $this->app->render('auth/register', [
+            'email' => $email,
+            'error' => '',
+            'message' => '',
+        ]);
     }
 }
