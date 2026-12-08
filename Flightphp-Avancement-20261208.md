@@ -54,12 +54,15 @@
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
 | Tables `Category` et `Product` ajoutées au schéma | [x] | 08/12/2026 | ETU2 |
-| Liste des produits avec leur catégorie | [x] | 08/12/2026| ETU2 |
-| Détail d'un produit | [x] | 08/12/2026 | ETU 2 |
-| Création et modification d'un produit (prix, stock, catégorie) | [x] |  |  08/12/2026 |
+| Liste des produits avec leur catégorie | [x] | 08/12/2026 | ETU2 |
+| Détail d'un produit | [x] | 08/12/2026 | ETU2 |
+| Création et modification d'un produit (prix, stock, catégorie) | [x] | 08/12/2026 | ETU2 |
 | Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
+
+Chaque produit référence sa catégorie par une clé étrangère `id_categorie` vers `categories(id)`, pour ne stocker le nom de la catégorie qu'une seule fois. Le prix est un réel `NOT NULL` et le stock un entier `NOT NULL` avec `0` par défaut. Les valeurs négatives sont refusées par la validation côté serveur (`ValidationProduit`). La suppression est logique (colonne `date_suppression`) pour garder l'historique des commandes.
+
 
 …
 
