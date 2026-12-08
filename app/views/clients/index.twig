@@ -4,6 +4,9 @@
 
 {% block body %}
 <div class="card">
+    {% if succes == 'ajoute' %}<p class="ok">Client ajouté.</p>{% endif %}
+    {% if succes == 'modifie' %}<p class="ok">Client modifié.</p>{% endif %}
+    {% if succes == 'supprime' %}<p class="ok">Client supprimé.</p>{% endif %}
     <h1>Clients</h1>
     <p><a href="{{ base_url }}clients/creer">Nouveau client</a></p>
     {% if clients is empty %}

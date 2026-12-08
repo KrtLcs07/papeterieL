@@ -183,13 +183,16 @@ La suppression demande une confirmation et ne fait que marquer le client comme s
 
 ## Étape 8 : Maquettes et retours visuels
 
-- [ ] Croquis ou maquettes des écrans principaux ajoutés au dépôt
-- [ ] Messages de succès et d'erreur présents
-- [ ] État « liste vide » présent
-- [ ] Indicateur de chargement ou retour après une action
+- [x] Croquis ou maquettes des écrans principaux ajoutés au dépôt
+- [x] Messages de succès et d'erreur présents
+- [x] État « liste vide » présent
+- [x] Indicateur de chargement ou retour après une action
 
 **Décisions de design prises (couleurs, polices, composants) :** …
-
+Couleurs : bleu foncé pour le menu et les boutons, vert pour le succès, rouge pour l'erreur. Contraste d'au moins 4,5:1 entre texte et fond (WCAG 2.1, critère 1.4.3).
+Police : une seule police sans empattement, 16 px pour le texte, titres en gras.
+Composants réutilisés : bouton, champ, tableau, message, pagination.
+Messages : toujours en haut de la page, sous le menu.
 ---
 
 ## Étape 9 : Jalon de fin de séance
@@ -224,10 +227,10 @@ Une ligne par séance de travail.
 
 ## Bilan du binôme
 
-**Points réussis :** …
+**Points réussis :** etapes 1-8
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** faire la maquette , envisager qlq chose qui n'existe pas encore , creation des fonctions .
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** routes recupere le controller et envoie dans view, Difficultés rencontrées » : « PHPStan signale 10 erreurs de commentaires Engine<object> venant du squelette
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** creation de la base sqlite (ajout et modification comme dans mysql)
