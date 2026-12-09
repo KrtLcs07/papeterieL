@@ -102,24 +102,30 @@ Chaque produit référence sa catégorie par une clé étrangère `id_categorie`
 | Message clair quand aucun résultat ne correspond | [x] | 09/12/1016 | ETU 2 |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
-
-…
+Le menu envoie son choix dans l'adresse (`?categorie=2`), car le formulaire utilise la méthode GET.
+Le contrôleur convertit ce paramètre en entier, ajoute `AND p.id_categorie = ?` à la requête SQL et passe la valeur à part, en paramètre.
+SQLite ne renvoie que les produits de cette catégorie, et la vue réaffiche la liste avec le même choix sélectionné.
 
 **Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** …
 
----
+Test sur une copie de la base avec 10 000 puis 100 000 clients (requêtes de la liste des clients, mesurées sous PHP 8.5.8 avec SQLite).
+Avec 100 000 clients, le cas courant (page 1, tri par id) prend 0,2 ms, la page 1 triée par nom 13 ms, et une recherche 45 ms.
+Le pire cas est la dernière page triée par nom : 654 ms, car il n'y a pas d'index sur `nom` et SQLite doit trier toute la table puis sauter 100 000 lignes (`OFFSET`).
 
 ## Étape 4 : Formulaires complets
 
-- [ ] Message d'erreur affiché près du champ concerné
-- [ ] Saisie conservée après une erreur
-- [ ] Protection contre le double envoi (bouton désactivé ou jeton)
-- [ ] Validation côté serveur au moins aussi stricte que côté client
-- [ ] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
+- [x] Message d'erreur affiché près du champ concerné
+- [x] Saisie conservée après une erreur
+- [x] Protection contre le double envoi (bouton désactivé ou jeton)
+- [x] Validation côté serveur au moins aussi stricte que côté client
+- [x] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
 
 | Formulaire | Règles de validation | Message d'erreur affiché |
 | ---------- | -------------------- | ------------------------ |
-| …          | …                    | …                        |
+| Client | Nom obligatoire (≤ 100) ; prénom ≤ 100 ; email valide (≤ 150) ; téléphone 6 à 20 caractères ; adresse ≤ 255 | Le nom est obligatoire. / L'adresse e-mail n'est pas valide. / Le téléphone n'est pas valide |
+| Produit | Nom obligatoire (≤ 100) ; prix ≥ 0 ; stock entier ≥ 0 ; catégorie existante ; description ≤ 500 | Le prix doit être un nombre positif ou nul. / Choisissez une catégorie valide. |
+| Connexion | Email et mot de passe obligatoires | Veuillez remplir tous les champs. / Email ou mot de passe incorrect. |
+| Inscription | Nom, prénom, email, mot de passe obligatoires ; email unique | Veuillez remplir tous les champs. / Cet email est déjà utilisé. |
 
 ---
 

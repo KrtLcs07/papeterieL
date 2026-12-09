@@ -14,8 +14,9 @@
         </p>
         <p>
             <label>Description<br>
-                <input type="text" name="description" value="{{ produit.description }}">
+                <input type="text" name="description" maxlength="500" value="{{ produit.description }}">
             </label>
+            {% if erreurs.description is defined %}
         </p>
         <p>
             <label>Prix *<br>
@@ -29,6 +30,7 @@
             </label>
             {% if erreurs.stock is defined %}<br><strong class="erreur">{{ erreurs.stock }}</strong>{% endif %}
         </p>
+        
         <p>
             <label>Catégorie *<br>
                 <select name="id_categorie">
@@ -39,6 +41,7 @@
                 </select>
             </label>
             {% if erreurs.id_categorie is defined %}<br><strong class="erreur">{{ erreurs.id_categorie }}</strong>{% endif %}
+    
         </p>
         <button type="submit">Enregistrer</button>
         <a href="{{ base_url }}produits">Annuler</a>

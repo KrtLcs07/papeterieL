@@ -6,33 +6,36 @@
 <div class="card">
     <h1>{{ titre }}</h1>
 <form method="post" action="{{ base_url }}{{ action }}">
-        <p>
-            <label>Nom *<br>
-                <input type="text" name="nom" value="{{ client.nom }}">
-            </label>
-            {% if erreurs.nom is defined %}<br><strong>{{ erreurs.nom }}</strong>{% endif %}
-        </p>
-        <p>
-            <label>Prénom<br>
-                <input type="text" name="prenom" value="{{ client.prenom }}">
-            </label>
-        </p>
-        <p>
-            <label>Email<br>
-                <input type="text" name="email" value="{{ client.email }}">
-            </label>
-            {% if erreurs.email is defined %}<br><strong>{{ erreurs.email }}</strong>{% endif %}
-        </p>
-        <p>
-            <label>Téléphone<br>
-                <input type="text" name="telephone" value="{{ client.telephone }}">
-            </label>
-        </p>
-        <p>
-            <label>Adresse<br>
-                <input type="text" name="adresse" value="{{ client.adresse }}">
-            </label>
-        </p>
+       <p>
+    <label>Nom *<br>
+        <input type="text" name="nom" maxlength="100" value="{{ client.nom }}">
+    </label>
+    {% if erreurs.nom is defined %}<br><strong class="erreur">{{ erreurs.nom }}</strong>{% endif %}
+</p>
+<p>
+    <label>Prénom<br>
+        <input type="text" name="prenom" maxlength="100" value="{{ client.prenom }}">
+    </label>
+    {% if erreurs.prenom is defined %}<br><strong class="erreur">{{ erreurs.prenom }}</strong>{% endif %}
+</p>
+<p>
+    <label>Email<br>
+        <input type="text" name="email" maxlength="150" value="{{ client.email }}">
+    </label>
+    {% if erreurs.email is defined %}<br><strong class="erreur">{{ erreurs.email }}</strong>{% endif %}
+</p>
+<p>
+    <label>Téléphone<br>
+        <input type="text" name="telephone" maxlength="20" value="{{ client.telephone }}">
+    </label>
+    {% if erreurs.telephone is defined %}<br><strong class="erreur">{{ erreurs.telephone }}</strong>{% endif %}
+</p>
+<p>
+    <label>Adresse<br>
+        <input type="text" name="adresse" maxlength="255" value="{{ client.adresse }}">
+    </label>
+    {% if erreurs.adresse is defined %}<br><strong class="erreur">{{ erreurs.adresse }}</strong>{% endif %}
+</p>
         <button type="submit">Enregistrer</button>
         <a href="{{ base_url }}clients">Annuler</a>
     </form>

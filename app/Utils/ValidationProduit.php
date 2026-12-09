@@ -33,7 +33,9 @@ class ValidationProduit
         if (!in_array((int) $d['id_categorie'], $idsCategories, true)) {
             $erreurs['id_categorie'] = 'Choisissez une catégorie valide.';
         }
-
+        if (mb_strlen($d['description']) > 500) {
+        $erreurs['description'] = 'La description est trop longue (500 caractères maximum).';
+        }
         return $erreurs;
     }
 }
