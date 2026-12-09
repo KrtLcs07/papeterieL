@@ -9,9 +9,31 @@
     {% if succes == 'supprime' %}<p class="ok">Client supprimé.</p>{% endif %}
     <h1>Clients</h1>
     <p><a href="{{ base_url }}clients/creer">Nouveau client</a></p>
+    <form method="get" action="{{ base_url }}clients">
+    <label for="q">Rechercher</label>
+    <input type="search" name="q" id="q" value="{{ q }}" placeholder="Nom, prénom ou e-mail…">
+
+    <label for="tri">Trier par</label>
+    <select name="tri" id="tri">
+        <option value="id" {% if tri == 'id' %}selected{% endif %}>Plus récents</option>
+        <option value="nom" {% if tri == 'nom' %}selected{% endif %}>Nom</option>
+        <option value="prenom" {% if tri == 'prenom' %}selected{% endif %}>Prénom</option>
+        <option value="email" {% if tri == 'email' %}selected{% endif %}>E-mail</option>
+        <option value="telephone" {% if tri == 'telephone' %}selected{% endif %}>Téléphone</option>
+    </select>
+    <select name="ordre" aria-label="Ordre du tri">
+        <option value="asc" {% if ordre == 'asc' %}selected{% endif %}>Croissant</option>
+        <option value="desc" {% if ordre == 'desc' %}selected{% endif %}>Décroissant</option>
+    </select>
+    <button type="submit">Trier</button>
+</form>
     {% if clients is empty %}
-        <p>Aucun client pour le moment.</p>
+    {% if q != '' %}
+        <p role="status">Aucun résultat pour « {{ q }} ». <a href="{{ base_url }}clients">Effacer la recherche</a></p>
     {% else %}
+        <p>Aucun client pour le moment.</p>
+    {% endif %}
+{% else %}
         <table>
             <tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Téléphone</th></tr>
             {% for c in clients %}
@@ -24,10 +46,26 @@
             {% endfor %}
         </table>
     {% endif %}
-            <p>
-            {% if page > 1 %}<a href="?page={{ page - 1 }}">Précédent</a>{% endif %}
+    {% set params = '&q=' ~ (q|url_encode) ~ '&tri=' ~ tri ~ '&ordre=' ~ ordre %}
+        <p>
+        {% if page > 1 %}<a href="?page={{ page - 1 }}{{ params }}">Précédent</a>{% endif %}
             Page {{ page }} / {{ pages }}
-            {% if page < pages %}<a href="?page={{ page + 1 }}">Suivant</a>{% endif %}
+            {% if page < pages %}<a href="?page={{ page + 1 }}{{ params }}">Suivant</a>{% endif %}
         </p>
 </div>
+
+<script nonce="{{ csp_nonce }}">
+    var champ = document.getElementById('q');
+    var minuteur;
+    champ.addEventListener('input', function () {
+        clearTimeout(minuteur);
+        minuteur = setTimeout(function () {
+            champ.form.submit();
+        }, 400);
+    });
+    if (champ.value !== '') {
+        champ.focus();
+        champ.setSelectionRange(champ.value.length, champ.value.length);
+    }
+</script>
 {% endblock %}

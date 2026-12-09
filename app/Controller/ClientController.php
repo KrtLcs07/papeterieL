@@ -26,31 +26,56 @@ class ClientController
         $this->db = $db;
     }
 
-    public function index(): void
-    {
-        $parPage = 10;
-        $page = max(1, (int) ($this->app->request()->query->page ?? 1));
+   public function index(): void
+{
+    $parPage = 10;
+    $page = max(1, (int) ($this->app->request()->query->page ?? 1));
 
-        $total = (new Client($this->db))
-            ->isNull('date_suppression')
-            ->count();
-
-        $clients = (new Client($this->db))
-            ->isNull('date_suppression')
-            ->orderByColumn('id', 'DESC')
-            ->limit($parPage)
-            ->offset(($page - 1) * $parPage)
-            ->findAll();
-
-        $this->app->render('clients/index', [
-            'clients' => array_map(function ($c) {
-                return $c->toArray();
-            }, $clients),
-            'page' => $page,
-            'pages' => max(1, (int) ceil($total / $parPage)),
-            'succes' => $this->app->request()->query->succes ?? '',
-        ]);
+    $colonnes = ['id', 'nom', 'prenom', 'email', 'telephone'];
+    $tri = (string) ($this->app->request()->query->tri ?? 'id');
+    if (!in_array($tri, $colonnes, true)) {
+        $tri = 'id';
     }
+    $ordre = strtolower((string) ($this->app->request()->query->ordre ?? 'desc')) === 'asc' ? 'ASC' : 'DESC';
+    $q = trim((string) ($this->app->request()->query->q ?? ''));
+
+    $total = $this->filtrer($q)->count();
+
+    $clients = $this->filtrer($q)
+        ->orderByColumn($tri, $ordre)
+        ->limit($parPage)
+        ->offset(($page - 1) * $parPage)
+        ->findAll();
+
+    $this->app->render('clients/index', [
+        'clients' => array_map(function ($c) {
+            return $c->toArray();
+        }, $clients),
+        'page' => $page,
+        'pages' => max(1, (int) ceil($total / $parPage)),
+        'succes' => $this->app->request()->query->succes ?? '',
+        'tri' => $tri,
+        'ordre' => strtolower($ordre),
+        'q' => $q,
+    ]);
+}
+
+private function filtrer(string $q): Client
+{
+    $requete = new Client($this->db);
+    $requete->isNull('date_suppression');
+    if ($q !== '') {
+        $motif = '%' . $q . '%';
+        $requete->startWrap()
+            ->like('nom', $motif)
+            ->like('prenom', $motif)
+            ->like('email', $motif)
+            ->endWrap('or');
+    }
+
+    return $requete;
+}
+
 public function creer(): void
 {
     $this->afficherFormulaire('Nouveau client', 'clients', [
