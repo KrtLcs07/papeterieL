@@ -5,15 +5,15 @@
 
 ## Identité du binôme
 
-| Champ                                       | Valeur                                           |
-| ------------------------------------------- | ------------------------------------------------ |
-| Membre 1 (nom, prénom)                      | RAKOTOMILIARISON Lucas                           |
-| ETU 1 (numéro étudiant du membre 1)         | ETU003916                                        |
-| Membre 2 (nom, prénom)                      | laeticiaran1029-dev                              |
-| ETU 2 (numéro étudiant du membre 2)         | ETU004386                                        |
-| Contexte choisi (gargote, papeterie, autre) | papeterie                                        |
-| Nom du projet                               | PapeterieL                                       |
-| Adresse du dépôt Git                        | https://github.com/laeticiaran1029-dev/PAPETERIE |
+| Champ                                       | Valeur                                 |
+| ------------------------------------------- | -------------------------------------- |
+| Membre 1 (nom, prénom)                      | RAKOTOMILIARISON Lucas                 |
+| ETU 1 (numéro étudiant du membre 1)         | ETU003916                              |
+| Membre 2 (nom, prénom)                      | laeticiaran1029-dev                    |
+| ETU 2 (numéro étudiant du membre 2)         | ETU004386                              |
+| Contexte choisi (gargote, papeterie, autre) | papeterie                              |
+| Nom du projet                               | PapeterieL                             |
+| Adresse du dépôt Git                        | https://github.com/KrtLcs07/papeterieL |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -27,11 +27,11 @@
 | 2   | Environnement installé                               | Terminé | 07-12-2026  |
 | 3   | Premier « Hello » avec Flight                        | Terminé | 07-12-2026  |
 | 4   | Cahier des charges lu et note de recherche commencée | Terminé | 07-12-2026  |
-| 5   | Modèle de données et base SQLite                     | À faire | 07-12-2026  |
-| 6   | Première entité de bout en bout (clients)            | À faire | 07-12-2026  |
-| 7   | Authentification et rôles                            | À faire | 08-12-2026  |
-| 8   | Maquettes et retours visuels                         | À faire | 08-12-2026  |
-| 9   | Jalon de fin de séance                               | À faire | …           |
+| 5   | Modèle de données et base SQLite                     | Terminé | 07-12-2026  |
+| 6   | Première entité de bout en bout (clients)            | Terminé | 07-12-2026  |
+| 7   | Authentification et rôles                            | Terminé | 08-12-2026  |
+| 8   | Maquettes et retours visuels                         | Terminé | 08-12-2026  |
+| 9   | Jalon de fin de séance                               | Terminé | 08-12-2026  |
 
 ---
 
