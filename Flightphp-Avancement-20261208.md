@@ -98,8 +98,8 @@ Chaque produit référence sa catégorie par une clé étrangère `id_categorie`
 | Tri par colonne sur l'ensemble des données (côté serveur) | [x] | 09/12/2026| ETU 2 |
 | Recherche textuelle avec délai de déclenchement | [x] | 09/12/2026 | ETU 2|
 | Filtres (statut, date, catégorie) | [ ] | … | … |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
-| Message clair quand aucun résultat ne correspond | [ ] | … | … |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x] | 09/12/2026 | ETU 2 |
+| Message clair quand aucun résultat ne correspond | [x] | 09/12/1016 | ETU 2 |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
