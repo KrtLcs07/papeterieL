@@ -49,7 +49,13 @@ public function index(): void
         $where .= ' AND (p.nom LIKE ? OR c.nom LIKE ?)';
         $params = ['%' . $q . '%', '%' . $q . '%'];
     }
+        $categorie = (int) ($this->app->request()->query->categorie ?? 0);
+    if ($categorie > 0) {
+        $where .= ' AND p.id_categorie = ?';
+        $params[] = $categorie;
+    }
 
+    $categories = $this->db->fetchAll('SELECT id, nom FROM categories ORDER BY nom');
 $produits = $this->db->fetchAll(
     'SELECT p.id, p.nom, p.prix, p.stock, c.nom AS categorie
         FROM produits p
@@ -64,6 +70,8 @@ $produits = $this->db->fetchAll(
         'tri' => $tri,
         'ordre' => strtolower($ordre),
         'q' => $q,
+        'categories' => $categories,
+        'categorie' => $categorie,
     ]);
 }
 public function detail(string $id): void

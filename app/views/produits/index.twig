@@ -23,8 +23,20 @@
 
     <label for="q">Rechercher</label>
         <input type="search" name="q" id="q" value="{{ q }}" placeholder="Nom ou catégorie…">
+            <label for="categorie">Catégorie</label>
+    <select name="categorie" id="categorie">
+        <option value="">Toutes</option>
+        {% for c in categories %}
+        <option value="{{ c.id }}" {% if categorie == c.id %}selected{% endif %}>{{ c.nom }}</option>
+        {% endfor %}
+    </select>
+
     {% if produits is empty %}
+       {% if q != '' or categorie > 0 %}
+        <p role="status">Aucun résultat pour ces critères. <a href="{{ base_url }}produits">Effacer la recherche et les filtres</a></p>
+    {% else %}
         <p>Aucun produit pour le moment.</p>
+    {% endif %}
     {% else %}
   
         <table>
@@ -53,6 +65,9 @@
         champ.focus();
         champ.setSelectionRange(champ.value.length, champ.value.length);
     }
+    document.getElementById('categorie').addEventListener('change', function () {
+    this.form.submit();
+});
 </script>
 </div>
 
