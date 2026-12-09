@@ -20,10 +20,13 @@
         <option value="desc" {% if ordre == 'desc' %}selected{% endif %}>Décroissant</option>
     </select>
     <button type="submit">Trier</button>
-</form>
+
+    <label for="q">Rechercher</label>
+        <input type="search" name="q" id="q" value="{{ q }}" placeholder="Nom ou catégorie…">
     {% if produits is empty %}
         <p>Aucun produit pour le moment.</p>
     {% else %}
+  
         <table>
             <tr><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Stock</th></tr>
             {% for p in produits %}
@@ -36,5 +39,21 @@
             {% endfor %}
         </table>
     {% endif %}
+  </form>
+    <script nonce="{{ csp_nonce }}">
+    var champ = document.getElementById('q');
+    var minuteur;
+    champ.addEventListener('input', function () {
+        clearTimeout(minuteur);
+        minuteur = setTimeout(function () {
+            champ.form.submit();
+        }, 400);
+    });
+    if (champ.value !== '') {
+        champ.focus();
+        champ.setSelectionRange(champ.value.length, champ.value.length);
+    }
+</script>
 </div>
+
 {% endblock %}

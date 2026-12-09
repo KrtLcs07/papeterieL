@@ -41,28 +41,38 @@ public function index(): void
         $tri = 'id';
     }
     $ordre = strtolower((string) ($this->app->request()->query->ordre ?? 'desc')) === 'asc' ? 'ASC' : 'DESC';
+    $q = trim((string) ($this->app->request()->query->q ?? ''));
 
-    $produits = $this->db->fetchAll(
+        $where = 'p.date_suppression IS NULL';
+        $params = [];
+    if ($q !== '') {
+        $where .= ' AND (p.nom LIKE ? OR c.nom LIKE ?)';
+        $params = ['%' . $q . '%', '%' . $q . '%'];
+    }
+
+$produits = $this->db->fetchAll(
     'SELECT p.id, p.nom, p.prix, p.stock, c.nom AS categorie
         FROM produits p
         JOIN categories c ON c.id = p.id_categorie
-        WHERE p.date_suppression IS NULL
-        ORDER BY ' . $colonnes[$tri] . ' ' . $ordre
-    );
+        WHERE ' . $where . '
+        ORDER BY ' . $colonnes[$tri] . ' ' . $ordre,
+    $params
+);
 
     $this->app->render('produits/index', [
         'produits' => $produits,
         'tri' => $tri,
         'ordre' => strtolower($ordre),
+        'q' => $q,
     ]);
 }
 public function detail(string $id): void
 {
     $produit = $this->db->fetchRow(
         'SELECT p.id, p.nom, p.description, p.prix, p.stock, c.nom AS categorie
-         FROM produits p
-         JOIN categories c ON c.id = p.id_categorie
-         WHERE p.id = ? AND p.date_suppression IS NULL',
+            FROM produits p
+            JOIN categories c ON c.id = p.id_categorie
+            WHERE p.id = ? AND p.date_suppression IS NULL',
         [(int) $id]
     );
 
