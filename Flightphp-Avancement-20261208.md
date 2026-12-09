@@ -131,15 +131,17 @@ Le pire cas est la dernière page triée par nom : 654 ms, car il n'y a pas d'in
 
 ## Étape 5 : Suppression logique et suppression définitive
 
-- [ ] Champ `deleted_at` présent sur les entités concernées
-- [ ] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
-- [ ] Les listes et les recherches ignorent les lignes supprimées
-- [ ] Suppression définitive réservée à l'administrateur
-- [ ] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
+- [x] Champ `deleted_at` présent sur les entités concernées
+- [x] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
+- [x] Les listes et les recherches ignorent les lignes supprimées
+- [x] Suppression définitive réservée à l'administrateur
+- [x] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
 
 **Règle choisie pour les données liées et justification :**
 
-…
+Un client ou un produit qui a des commandes ne peut pas être supprimé définitivement : un message d'erreur s'affiche. On peut seulement le supprimer « logiquement » (il disparaît des listes mais reste en base). Seul l'administrateur peut faire la suppression définitive.
+
+
 
 ---
 

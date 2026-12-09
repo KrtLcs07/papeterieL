@@ -30,14 +30,15 @@ $router->group('', function (Router $router) use ($app) {
         $router->get('', [ClientController::class, 'index']);
         $router->get('/@id:[0-9]+', [ClientController::class, 'detail']);
 
-        $router->group('', function (Router $router) {
+    $router->group('', function (Router $router) {
             $router->get('/creer', [ClientController::class, 'creer']);
             $router->post('', [ClientController::class, 'enregistrer']);
             $router->get('/@id:[0-9]+/modifier', [ClientController::class, 'modifier']);
-            $router->post('/@id:[0-9]+', [ClientController::class, 'mettreAJour']);
-            $router->get('/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
             $router->post('/@id:[0-9]+/supprimer', [ClientController::class, 'supprimer']);
-        }, [new AuthMiddleware($app, ['admin'])]);
+            $router->get('/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
+            $router->post('/@id:[0-9]+', [ClientController::class, 'mettreAJour']);
+            $router->post('/@id:[0-9]+/supprimer-definitivement', [ClientController::class, 'supprimerDefinitivement']);
+            }, [new AuthMiddleware($app, ['admin'])]);
     }, [new AuthMiddleware($app, ['utilisateur', 'admin'])]);
 
     $router->group('/produits', function (Router $router) use ($app) {
@@ -49,7 +50,12 @@ $router->group('', function (Router $router) use ($app) {
             $router->post('', [ProduitController::class, 'enregistrer']);
             $router->get('/@id:[0-9]+/modifier', [ProduitController::class, 'modifier']);
             $router->post('/@id:[0-9]+', [ProduitController::class, 'mettreAJour']);
+            $router->get('/@id:[0-9]+/supprimer', [ProduitController::class, 'confirmerSuppression']);
+            $router->post('/@id:[0-9]+/supprimer', [ProduitController::class, 'supprimer']);
         }, [new AuthMiddleware($app, ['gestionnaire'])]);
-    }, [new AuthMiddleware($app, ['utilisateur', 'gestionnaire', 'admin'])]);
 
+        $router->group('', function (Router $router) {
+            $router->post('/@id:[0-9]+/supprimer-definitivement', [ProduitController::class, 'supprimerDefinitivement']);
+        }, [new AuthMiddleware($app, ['admin'])]);
+    }, [new AuthMiddleware($app, ['utilisateur', 'gestionnaire', 'admin'])]);
 }, [SecurityHeadersMiddleware::class]);

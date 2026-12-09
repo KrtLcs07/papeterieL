@@ -72,6 +72,8 @@ $produits = $this->db->fetchAll(
         'q' => $q,
         'categories' => $categories,
         'categorie' => $categorie,
+        'succes' => $this->app->request()->query->succes ?? '',
+        'erreur' => (string) ($this->app->request()->query->erreur ?? ''),
     ]);
 }
 public function detail(string $id): void
@@ -89,7 +91,11 @@ public function detail(string $id): void
         return;
     }
 
-    $this->app->render('produits/detail', ['produit' => $produit->getData()]);
+    $this->app->render('produits/detail', [
+        'produit' => $produit->getData(),
+        'user' => \App\Security\AccessControl::currentUser(),
+        'erreur' => (string) ($this->app->request()->query->erreur ?? ''),
+    ]);
 }
 public function creer(): void
 {
@@ -201,6 +207,50 @@ public function mettreAJour(string $id): void
 
     $this->app->redirect('/produits/' . (int) $id);
 }
+
+public function confirmerSuppression(string $id): void
+{
+    $produit = $this->trouver($id);
+    if ($produit === null) {
+        $this->app->halt(404, 'Produit introuvable');
+        return;
+    }
+    $this->app->render('produits/suppression', ['produit' => $produit->toArray()]);
+}
+
+public function supprimer(string $id): void
+{
+    $produit = $this->trouver($id);
+    if ($produit === null) {
+        $this->app->halt(404, 'Produit introuvable');
+        return;
+    }
+    $produit->date_suppression = date('Y-m-d H:i:s');
+    $produit->save();
+    $this->app->redirect('/produits?succes=supprime');
+}
+
+public function supprimerDefinitivement(string $id): void
+{
+    $produit = $this->db->fetchRow('SELECT id FROM produits WHERE id = ?', [(int) $id]);
+    if ($produit === null) {
+        $this->app->halt(404, 'Produit introuvable');
+        return;
+    }
+
+    $liees = $this->db->fetchRow(
+        'SELECT COUNT(*) AS n FROM lignes_commande WHERE id_produit = ?',
+        [(int) $id]
+    );
+    if ($liees !== null && (int) $liees['n'] > 0) {
+        $this->app->redirect('/produits/' . (int) $id . '?erreur=lie');
+        return;
+    }
+
+    $this->db->runQuery('DELETE FROM produits WHERE id = ?', [(int) $id]);
+    $this->app->redirect('/produits?succes=definitif');
+}
+
 private function trouver(string $id): ?Produit
 {
     $produit = new Produit($this->db);

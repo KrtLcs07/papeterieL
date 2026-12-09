@@ -218,7 +218,30 @@ public function supprimer(string $id): void
         $this->app->render('clients/detail', [
             'client' => $client->toArray(),
             'succes' => $this->app->request()->query->succes ?? '',
+            'erreur' => (string) ($this->app->request()->query->erreur ?? ''),
+            'user' => \App\Security\AccessControl::currentUser(),
         ]);
+    }
+
+    public function supprimerDefinitivement(string $id): void
+    {
+        $client = $this->db->fetchRow('SELECT id FROM clients WHERE id = ?', [(int) $id]);
+        if ($client === null) {
+            $this->app->halt(404, 'Client introuvable');
+            return;
+        }
+
+        $liees = $this->db->fetchRow(
+            'SELECT COUNT(*) AS n FROM commandes WHERE id_client = ?',
+            [(int) $id]
+        );
+        if ($liees !== null && (int) $liees['n'] > 0) {
+            $this->app->redirect('/clients/' . (int) $id . '?erreur=lie');
+            return;
+        }
+
+        $this->db->runQuery('DELETE FROM clients WHERE id = ?', [(int) $id]);
+        $this->app->redirect('/clients?succes=definitif');
     }
 
     private function trouver(string $id): ?Client

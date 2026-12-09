@@ -1,0 +1,14 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Supprimer le produit{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>Supprimer ce produit ?</h1>
+    <p>{{ produit.nom }}</p>
+    <form method="post" action="{{ base_url }}produits/{{ produit.id }}/supprimer">
+        <button type="submit">Oui, supprimer</button>
+        <a href="{{ base_url }}produits/{{ produit.id }}">Non, annuler</a>
+    </form>
+</div>
+{% endblock %}

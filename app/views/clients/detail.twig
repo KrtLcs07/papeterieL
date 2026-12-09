@@ -7,12 +7,19 @@
      {% if succes == 'ajoute' %}<p class="ok">Client ajouté.</p>{% endif %}
      {% if succes == 'modifie' %}<p class="ok">Client modifié.</p>{% endif %}
      {% if succes == 'supprime' %}<p class="ok">Client supprimé.</p>{% endif %}
+     {% if erreur == 'lie' %}<p class="erreur">Suppression impossible : ce client a des commandes.</p>{% endif %}
     <h1>{{ client.nom }} {{ client.prenom }}</h1>
     <p>Email : {{ client.email }}</p>
     <p>Téléphone : {{ client.telephone }}</p>
     <p>Adresse : {{ client.adresse }}</p>
     <p><a href="{{ base_url }}clients/{{ client.id }}/modifier">Modifier</a></p>
     <p><a href="{{ base_url }}clients/{{ client.id }}/supprimer">Supprimer</a></p>
+    {% if user.role == 'admin' %}
+    <form method="post" action="{{ base_url }}clients/{{ client.id }}/supprimer-definitivement"
+          onsubmit="return confirm('Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.');">
+        <button type="submit">Supprimer définitivement</button>
+    </form>
+    {% endif %}
     <p><a href="{{ base_url }}clients">Retour à la liste</a></p>
 </div>
 {% endblock %}

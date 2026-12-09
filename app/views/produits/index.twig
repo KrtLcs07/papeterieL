@@ -5,6 +5,8 @@
 {% block body %}
 <div class="card">
     <h1>Produits</h1>
+    {% if succes == 'supprime' %}<p class="ok">Produit supprimé.</p>{% endif %}
+    {% if succes == 'definitif' %}<p class="ok">Produit supprimé définitivement.</p>{% endif %}
      <p><a href="{{ base_url }}produits/creer">Nouveau produit</a></p>
      <form method="get" action="{{ base_url }}produits">
     <label for="tri">Trier par</label>
