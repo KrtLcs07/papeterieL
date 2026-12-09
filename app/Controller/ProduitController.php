@@ -28,15 +28,33 @@ class ProduitController
 
 public function index(): void
 {
+    $colonnes = [
+        'id' => 'p.id',
+        'nom' => 'p.nom',
+        'categorie' => 'c.nom',
+        'prix' => 'p.prix',
+        'stock' => 'p.stock',
+    ];
+
+    $tri = (string) ($this->app->request()->query->tri ?? 'id');
+    if (!isset($colonnes[$tri])) {
+        $tri = 'id';
+    }
+    $ordre = strtolower((string) ($this->app->request()->query->ordre ?? 'desc')) === 'asc' ? 'ASC' : 'DESC';
+
     $produits = $this->db->fetchAll(
-        'SELECT p.id, p.nom, p.prix, p.stock, c.nom AS categorie
-         FROM produits p
-         JOIN categories c ON c.id = p.id_categorie
-         WHERE p.date_suppression IS NULL
-         ORDER BY p.id DESC'
+    'SELECT p.id, p.nom, p.prix, p.stock, c.nom AS categorie
+        FROM produits p
+        JOIN categories c ON c.id = p.id_categorie
+        WHERE p.date_suppression IS NULL
+        ORDER BY ' . $colonnes[$tri] . ' ' . $ordre
     );
 
-    $this->app->render('produits/index', ['produits' => $produits]);
+    $this->app->render('produits/index', [
+        'produits' => $produits,
+        'tri' => $tri,
+        'ordre' => strtolower($ordre),
+    ]);
 }
 public function detail(string $id): void
 {

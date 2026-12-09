@@ -10,7 +10,7 @@ use flight\ActiveRecord;
  * @property string      $nom
  * @property string|null $prenom
  * @property string|null $email
- * @property string|null $mot_de_passe
+ * @property string $mot_de_passe
  * @property string      $role
  */
 class Utilisateur extends ActiveRecord

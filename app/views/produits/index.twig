@@ -6,6 +6,21 @@
 <div class="card">
     <h1>Produits</h1>
      <p><a href="{{ base_url }}produits/creer">Nouveau produit</a></p>
+     <form method="get" action="{{ base_url }}produits">
+    <label for="tri">Trier par</label>
+    <select name="tri" id="tri">
+        <option value="id" {% if tri == 'id' %}selected{% endif %}>Plus récents</option>
+        <option value="nom" {% if tri == 'nom' %}selected{% endif %}>Nom</option>
+        <option value="categorie" {% if tri == 'categorie' %}selected{% endif %}>Catégorie</option>
+        <option value="prix" {% if tri == 'prix' %}selected{% endif %}>Prix</option>
+        <option value="stock" {% if tri == 'stock' %}selected{% endif %}>Stock</option>
+    </select>
+    <select name="ordre" aria-label="Ordre du tri">
+        <option value="asc" {% if ordre == 'asc' %}selected{% endif %}>Croissant</option>
+        <option value="desc" {% if ordre == 'desc' %}selected{% endif %}>Décroissant</option>
+    </select>
+    <button type="submit">Trier</button>
+</form>
     {% if produits is empty %}
         <p>Aucun produit pour le moment.</p>
     {% else %}
