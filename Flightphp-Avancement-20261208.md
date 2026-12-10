@@ -187,6 +187,7 @@ Un client ou un produit qui a des commandes ne peut pas être supprimé définit
 - [x] Messages accompagnés d'un texte ou d'une icône, pas seulement de la couleur
 
 **Écrans testés avec le bouton « retour » du navigateur et le rafraîchissement :** …
+apres le test , la barre de recherche suggere "client4" c est l exemple que j ai pris , quand j ecris client .
 
 ---
 
