@@ -69,13 +69,24 @@
     <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/statut">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <label for="statut">Nouveau statut</label>
-        <select id="statut" name="statut" required>
+        <select
+            id="statut"
+            name="statut"
+            required
+            {% if erreurs.statut is defined %}aria-invalid="true" aria-describedby="statut-error"{% endif %}
+        >
+            {% if statut_invalide %}
+                <option value="{{ statut_selectionne }}" selected>{{ statut_selectionne }}</option>
+            {% endif %}
             {% for valeur, libelle in statuts %}
-                <option value="{{ valeur }}" {% if commande.statut == valeur %}selected{% endif %}>
+                <option value="{{ valeur }}" {% if statut_selectionne == valeur %}selected{% endif %}>
                     {{ libelle }}
                 </option>
             {% endfor %}
         </select>
+        {% if erreurs.statut is defined %}
+            <p id="statut-error" class="erreur" role="alert">{{ erreurs.statut }}</p>
+        {% endif %}
         <button type="submit">Enregistrer le statut</button>
     </form>
 

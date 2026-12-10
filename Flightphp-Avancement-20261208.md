@@ -110,15 +110,21 @@ ActiveRecord ajoute les filtres SQL avec paramètres liés, applique `ORDER BY` 
 
 ## Étape 4 : Formulaires complets
 
-- [ ] Message d'erreur affiché près du champ concerné
-- [ ] Saisie conservée après une erreur
-- [ ] Protection contre le double envoi (bouton désactivé ou jeton)
-- [ ] Validation côté serveur au moins aussi stricte que côté client
-- [ ] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
+- [x] Message d'erreur affiché près du champ concerné
+- [x] Saisie conservée après une erreur
+- [x] Protection contre le double envoi (bouton désactivé ou jeton)
+- [x] Validation côté serveur au moins aussi stricte que côté client
+- [x] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
 
-| Formulaire | Règles de validation | Message d'erreur affiché |
-| ---------- | -------------------- | ------------------------ |
-| …          | …                    | …                        |
+| Formulaire (hors CRUD client) | Règles de validation | Message d'erreur affiché |
+| ----------------------------- | -------------------- | ------------------------ |
+| Connexion | E-mail obligatoire et valide; mot de passe obligatoire; identifiants vérifiés côté serveur | Sous l'e-mail ou le mot de passe |
+| Inscription | Nom/prénom non vides après trim; e-mail valide et unique; mot de passe obligatoire | Sous chaque champ invalide; nom, prénom et e-mail conservés |
+| Création de commande | Client actif facultatif; au moins un produit actif; quantité entière > 0; jeton CSRF valide | Sous le client, le produit ou la quantité concernés |
+| Filtres de commande | Recherche limitée à 100 caractères; statut autorisé; dates réelles au format AAAA-MM-JJ et plage cohérente | Sous recherche, statut et dates |
+| Statut manager | Statut dans la liste autorisée et jeton CSRF valide | Sous le sélecteur; choix conservé |
+| Décision utilisateur | Seulement « validée » ou « annulée » et jeton CSRF valide | Près des boutons de décision |
+| Déconnexion | Jeton CSRF de session vérifié; aucune donnée métier | Réponse 403 explicite si le jeton est invalide |
 
 ---
 

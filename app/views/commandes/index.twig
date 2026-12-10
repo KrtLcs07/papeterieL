@@ -39,33 +39,70 @@
     <h1>{{ is_manager ? 'Gestion des commandes' : 'Mes commandes en brouillon' }}</h1>
     <p><a href="{{ base_url }}commandes/creer">Créer une commande</a></p>
 
-    {% for error in errors %}
-        <p class="erreur" role="alert">{{ error }}</p>
-    {% endfor %}
-
     <form class="order-filters" method="get" action="{{ base_url }}{{ list_path }}" role="search">
         <label>
             Recherche
-            <input type="search" name="q" value="{{ filters.q }}" placeholder="N° commande, client, statut…" data-order-search>
+            <input
+                type="search"
+                name="q"
+                value="{{ filters.q }}"
+                maxlength="100"
+                placeholder="N° commande, client, statut…"
+                data-order-search
+                {% if errors.q is defined %}aria-invalid="true" aria-describedby="search-error"{% endif %}
+            >
+            {% if errors.q is defined %}
+                <span id="search-error" class="erreur" role="alert">{{ errors.q }}</span>
+            {% endif %}
         </label>
         {% if is_manager %}
             <label>
                 Statut
                 <select name="statut">
                     <option value="">Tous les statuts</option>
+                    {% if filters.statut != '' and statuts[filters.statut] is not defined %}
+                        <option value="{{ filters.statut }}" selected>Statut inconnu : {{ filters.statut }}</option>
+                    {% endif %}
                     {% for code, label in statuts %}
                         <option value="{{ code }}" {% if filters.statut == code %}selected{% endif %}>{{ label }}</option>
                     {% endfor %}
                 </select>
+                {% if errors.statut is defined %}
+                    <span class="erreur" role="alert">{{ errors.statut }}</span>
+                {% endif %}
             </label>
         {% endif %}
         <label>
             Du
-            <input type="date" name="date_debut" value="{{ filters.date_debut }}">
+            <input
+                type="text"
+                name="date_debut"
+                value="{{ filters.date_debut }}"
+                inputmode="numeric"
+                pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}"
+                maxlength="10"
+                placeholder="AAAA-MM-JJ"
+                {% if errors.date_debut is defined %}aria-invalid="true" aria-describedby="date-debut-error"{% endif %}
+            >
+            {% if errors.date_debut is defined %}
+                <span id="date-debut-error" class="erreur" role="alert">{{ errors.date_debut }}</span>
+            {% endif %}
         </label>
         <label>
             Au
-            <input type="date" name="date_fin" value="{{ filters.date_fin }}">
+            <input
+                type="text"
+                name="date_fin"
+                value="{{ filters.date_fin }}"
+                inputmode="numeric"
+                pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}"
+                maxlength="10"
+                placeholder="AAAA-MM-JJ"
+                {% if errors.date_fin is defined %}aria-invalid="true" aria-describedby="date-fin-error"{% endif %}
+            >
+            {% if errors.date_fin is defined %}
+                <span id="date-fin-error" class="erreur" role="alert">{{ errors.date_fin }}</span>
+            {% endif %}
         </label>
         <input type="hidden" name="tri" value="{{ sort_column }}">
         <input type="hidden" name="sens" value="{{ sort_direction }}">

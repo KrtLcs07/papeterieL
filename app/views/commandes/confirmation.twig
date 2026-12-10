@@ -39,6 +39,9 @@
     <p><strong>Total :</strong> {{ commande.total|number_format(2, ',', ' ') }} €</p>
 
     {% if commande.statut == 'brouillon' %}
+        {% if erreurs.statut is defined %}
+            <p class="erreur" role="alert">{{ erreurs.statut }}</p>
+        {% endif %}
         <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/decision">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="statut" value="validee">

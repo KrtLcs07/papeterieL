@@ -68,16 +68,12 @@ class CommandeController
             return;
         }
 
-        $details = $this->detailsCommande($commande);
-
-        $this->app->render('commandes/detail', [
-            'commande' => $commande->toArray(),
-            'client' => $details['client'],
-            'lignes' => $details['lignes'],
-            'statuts' => self::STATUTS,
-            'csrf_token' => $this->jetonCsrf(),
-            'succes' => (string) ($this->app->request()->query->succes ?? ''),
-        ]);
+        $this->afficherDetailCommande(
+            $commande,
+            [],
+            (string) $commande->statut,
+            (string) ($this->app->request()->query->succes ?? '')
+        );
     }
 
     public function confirmationUtilisateur(string $id): void
@@ -100,15 +96,10 @@ class CommandeController
             return;
         }
 
-        $details = $this->detailsCommande($commande);
-        $this->app->render('commandes/confirmation', [
-            'commande' => $commande->toArray(),
-            'client' => $details['client'],
-            'lignes' => $details['lignes'],
-            'statuts' => self::STATUTS,
-            'csrf_token' => $this->jetonCsrf(),
-            'succes' => (string) ($this->app->request()->query->succes ?? ''),
-        ]);
+        $this->afficherConfirmationCommande(
+            $commande,
+            (string) ($this->app->request()->query->succes ?? '')
+        );
     }
 
     public function deciderUtilisateur(string $id): void
@@ -127,11 +118,6 @@ class CommandeController
         }
 
         $statut = $this->valeurFormulaire($request->statut ?? '');
-        if (!in_array($statut, ['validee', 'annulee'], true)) {
-            $this->app->halt(422, 'Choix de statut invalide.');
-            return;
-        }
-
         $commande = new Commande($this->db);
         $commande->find((int) $id);
         if (!$commande->isHydrated() || $commande->date_suppression !== null) {
@@ -144,6 +130,15 @@ class CommandeController
         }
         if ($commande->statut !== 'brouillon') {
             $this->app->halt(409, 'Cette commande a déjà été traitée.');
+            return;
+        }
+        if (!in_array($statut, ['validee', 'annulee'], true)) {
+            $this->app->response()->status(422);
+            $this->afficherConfirmationCommande(
+                $commande,
+                '',
+                ['statut' => 'Choisissez Valider ou Annuler pour continuer.']
+            );
             return;
         }
 
@@ -161,15 +156,20 @@ class CommandeController
         }
 
         $statut = $this->valeurFormulaire($request->statut ?? '');
-        if (!array_key_exists($statut, self::STATUTS)) {
-            $this->app->halt(422, 'Statut de commande invalide.');
-            return;
-        }
-
         $commande = new Commande($this->db);
         $commande->find((int) $id);
         if (!$commande->isHydrated() || $commande->date_suppression !== null) {
             $this->app->halt(404, 'Commande introuvable.');
+            return;
+        }
+
+        if (!array_key_exists($statut, self::STATUTS)) {
+            $this->app->response()->status(422);
+            $this->afficherDetailCommande(
+                $commande,
+                ['statut' => 'Choisissez un statut valide.'],
+                $statut
+            );
             return;
         }
 
@@ -182,7 +182,7 @@ class CommandeController
     {
         $this->afficherFormulaire(
             [],
-            0,
+            '',
             [['id_produit' => '', 'quantite' => '1']],
             (string) ($this->app->request()->query->succes ?? '')
         );
@@ -202,17 +202,21 @@ class CommandeController
         $lignesSaisies = $request->lignes ?? [];
         $lignesFormulaire = $this->normaliserLignes($lignesSaisies);
         $clientSaisi = $request->id_client ?? '';
-        $selectedClient = $clientSaisi === '' ? null : $this->entierPositif($clientSaisi);
+        $clientSaisiEstScalaire = is_scalar($clientSaisi);
+        $selectedClientValue = $clientSaisiEstScalaire ? (string) $clientSaisi : '';
+        $selectedClient = $selectedClientValue === ''
+            ? null
+            : $this->entierPositif($selectedClientValue);
         $erreurs = [];
 
         if (!$this->jetonCsrfValide($request->csrf_token ?? null)) {
             $this->app->response()->status(403);
             $erreurs['csrf'] = 'Le formulaire a expiré. Veuillez le vérifier et le renvoyer.';
-            $this->afficherFormulaire($erreurs, $selectedClient, $lignesFormulaire);
+            $this->afficherFormulaire($erreurs, $selectedClientValue, $lignesFormulaire);
             return;
         }
 
-        if ($clientSaisi !== '' && $selectedClient === null) {
+        if (!$clientSaisiEstScalaire || ($selectedClientValue !== '' && $selectedClient === null)) {
             $erreurs['client'] = 'Le client sélectionné est invalide.';
         } elseif ($selectedClient !== null) {
             $client = new Client($this->db);
@@ -228,22 +232,27 @@ class CommandeController
 
         /** @var array<int, array{id_produit: int, quantite: int, prix_unitaire: float}> $lignesCommande */
         $lignesCommande = [];
-        foreach ($lignesFormulaire as $ligne) {
+        foreach ($lignesFormulaire as $index => $ligne) {
             if ($ligne['id_produit'] === '' && $ligne['quantite'] === '') {
                 continue;
             }
 
             $idProduit = $this->entierPositif($ligne['id_produit']);
             $quantite = $this->entierPositif($ligne['quantite']);
+            if ($idProduit === null) {
+                $erreurs['produit_' . $index] = 'Choisissez un produit valide.';
+            }
+            if ($quantite === null) {
+                $erreurs['quantite_' . $index] = 'Saisissez une quantité entière supérieure à zéro.';
+            }
             if ($idProduit === null || $quantite === null) {
-                $erreurs['lignes'] = 'Chaque ligne doit avoir un produit et une quantité entière supérieure à zéro.';
                 continue;
             }
 
             $produit = new Produit($this->db);
             $produit->find($idProduit);
             if (!$produit->isHydrated() || $produit->date_suppression !== null) {
-                $erreurs['lignes'] = 'Un des produits sélectionnés est introuvable.';
+                $erreurs['produit_' . $index] = 'Le produit sélectionné est introuvable ou indisponible.';
                 continue;
             }
 
@@ -254,13 +263,23 @@ class CommandeController
             ];
         }
 
-        if ($lignesCommande === []) {
-            $erreurs['lignes'] = 'Ajoutez au moins une ligne avec un produit et une quantité valide.';
+        if ($lignesCommande === [] && !isset($erreurs['lignes'])) {
+            $hasLineError = false;
+            foreach ($erreurs as $key => $_message) {
+                if (strpos($key, 'produit_') === 0 || strpos($key, 'quantite_') === 0) {
+                    $hasLineError = true;
+                    break;
+                }
+            }
+            if (!$hasLineError) {
+                $erreurs['produit_0'] = 'Choisissez au moins un produit.';
+                $erreurs['lignes'] = 'Ajoutez au moins une ligne avec un produit et une quantité valide.';
+            }
         }
 
         if ($erreurs !== []) {
             $this->app->response()->status(422);
-            $this->afficherFormulaire($erreurs, $selectedClient, $lignesFormulaire);
+            $this->afficherFormulaire($erreurs, $selectedClientValue, $lignesFormulaire);
             return;
         }
 
@@ -308,26 +327,43 @@ class CommandeController
     private function afficherListeCommandes(?int $userId, bool $isManager): void
     {
         $request = $this->app->request()->query;
-        $search = trim($this->valeurFormulaire($request->q ?? ''));
-        if (strlen($search) > 100) {
-            $search = substr($search, 0, 100);
+        $rawSearch = $request->q ?? '';
+        $searchInput = is_string($rawSearch) ? trim($rawSearch) : '';
+        $search = $searchInput;
+        $errors = [];
+        $searchLength = preg_match_all('/./us', $search);
+        if (!is_string($rawSearch) || $searchLength === false) {
+            $errors['q'] = 'La recherche est invalide.';
+            $search = '';
+            $searchInput = '';
+        } elseif ($searchLength > 100) {
+            $errors['q'] = 'La recherche ne peut pas dépasser 100 caractères.';
+            $search = '';
         }
 
-        $errors = [];
         $status = '';
+        $statusInput = '';
         if ($isManager) {
-            $requestedStatus = $this->valeurFormulaire($request->statut ?? '');
-            if ($requestedStatus !== '' && !array_key_exists($requestedStatus, self::STATUTS)) {
-                $errors[] = 'Le statut sélectionné est invalide.';
+            $rawStatus = $request->statut ?? '';
+            $statusInput = is_string($rawStatus) ? $rawStatus : '';
+            if (!is_string($rawStatus)) {
+                $errors['statut'] = 'Le statut sélectionné est invalide.';
+            } elseif ($statusInput !== '' && !array_key_exists($statusInput, self::STATUTS)) {
+                $errors['statut'] = 'Le statut sélectionné est invalide.';
             } else {
-                $status = $requestedStatus;
+                $status = $statusInput;
             }
         }
 
-        $dateFrom = $this->dateFiltre($request->date_debut ?? '', 'date de début', $errors);
-        $dateTo = $this->dateFiltre($request->date_fin ?? '', 'date de fin', $errors);
+        $rawDateFrom = $request->date_debut ?? '';
+        $rawDateTo = $request->date_fin ?? '';
+        $dateFromInput = is_string($rawDateFrom) ? trim($rawDateFrom) : '';
+        $dateToInput = is_string($rawDateTo) ? trim($rawDateTo) : '';
+        $dateFrom = $this->dateFiltre($rawDateFrom, 'date de début', 'date_debut', $errors);
+        $dateTo = $this->dateFiltre($rawDateTo, 'date de fin', 'date_fin', $errors);
         if ($dateFrom !== null && $dateTo !== null && $dateFrom > $dateTo) {
-            $errors[] = 'La date de début doit précéder ou égaler la date de fin.';
+            $errors['date_debut'] = 'La date de début doit précéder ou égaler la date de fin.';
+            $errors['date_fin'] = 'La date de fin doit suivre ou égaler la date de début.';
             $dateFrom = null;
             $dateTo = null;
         }
@@ -384,17 +420,17 @@ class CommandeController
         $commandes = $query->orderByColumn($columns[$sortColumn], $sortDirection)->findAll();
 
         $queryFilters = [];
-        if ($search !== '') {
-            $queryFilters['q'] = $search;
+        if ($searchInput !== '') {
+            $queryFilters['q'] = $searchInput;
         }
-        if ($status !== '') {
-            $queryFilters['statut'] = $status;
+        if ($statusInput !== '') {
+            $queryFilters['statut'] = $statusInput;
         }
-        if ($dateFrom !== null) {
-            $queryFilters['date_debut'] = $dateFrom;
+        if ($dateFromInput !== '') {
+            $queryFilters['date_debut'] = $dateFromInput;
         }
-        if ($dateTo !== null) {
-            $queryFilters['date_fin'] = $dateTo;
+        if ($dateToInput !== '') {
+            $queryFilters['date_fin'] = $dateToInput;
         }
 
         $listPath = $isManager ? 'commandes' : 'commandes/mes-brouillons';
@@ -420,20 +456,25 @@ class CommandeController
             'sort_direction' => $sortDirection,
             'sort_urls' => $sortUrls,
             'filters' => [
-                'q' => $search,
-                'statut' => $status,
-                'date_debut' => $dateFrom ?? '',
-                'date_fin' => $dateTo ?? '',
+                'q' => $searchInput,
+                'statut' => $statusInput,
+                'date_debut' => $dateFromInput,
+                'date_fin' => $dateToInput,
             ],
             'errors' => $errors,
         ]);
     }
 
     /**
-     * @param array<int, string> $errors
+     * @param array<string, string> $errors
      */
-    private function dateFiltre(mixed $value, string $label, array &$errors): ?string
+    private function dateFiltre(mixed $value, string $label, string $field, array &$errors): ?string
     {
+        if (!is_string($value)) {
+            $errors[$field] = 'La ' . $label . ' est invalide.';
+            return null;
+        }
+
         $date = trim($this->valeurFormulaire($value));
         if ($date === '') {
             return null;
@@ -446,11 +487,54 @@ class CommandeController
             || ($parseErrors !== false && ($parseErrors['warning_count'] > 0 || $parseErrors['error_count'] > 0))
             || $parsed->format('Y-m-d') !== $date
         ) {
-            $errors[] = 'La ' . $label . ' est invalide.';
+            $errors[$field] = 'La ' . $label . ' est invalide.';
             return null;
         }
 
         return $date;
+    }
+
+    /**
+     * @param array<string, string> $erreurs
+     */
+    private function afficherDetailCommande(
+        Commande $commande,
+        array $erreurs,
+        string $statutSelectionne,
+        string $succes = ''
+    ): void {
+        $details = $this->detailsCommande($commande);
+        $this->app->render('commandes/detail', [
+            'commande' => $commande->toArray(),
+            'client' => $details['client'],
+            'lignes' => $details['lignes'],
+            'statuts' => self::STATUTS,
+            'csrf_token' => $this->jetonCsrf(),
+            'succes' => $succes,
+            'erreurs' => $erreurs,
+            'statut_selectionne' => $statutSelectionne,
+            'statut_invalide' => !array_key_exists($statutSelectionne, self::STATUTS),
+        ]);
+    }
+
+    /**
+     * @param array<string, string> $erreurs
+     */
+    private function afficherConfirmationCommande(
+        Commande $commande,
+        string $succes = '',
+        array $erreurs = []
+    ): void {
+        $details = $this->detailsCommande($commande);
+        $this->app->render('commandes/confirmation', [
+            'commande' => $commande->toArray(),
+            'client' => $details['client'],
+            'lignes' => $details['lignes'],
+            'statuts' => self::STATUTS,
+            'csrf_token' => $this->jetonCsrf(),
+            'succes' => $succes,
+            'erreurs' => $erreurs,
+        ]);
     }
 
     /**
@@ -503,7 +587,7 @@ class CommandeController
      */
     private function afficherFormulaire(
         array $erreurs,
-        ?int $selectedClient,
+        string $selectedClient,
         array $lignes,
         string $succes = ''
     ): void {
