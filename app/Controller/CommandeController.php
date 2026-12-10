@@ -15,6 +15,13 @@ use Throwable;
 
 class CommandeController
 {
+    private const STATUTS = [
+        'brouillon' => 'Brouillon',
+        'validee' => 'Validée',
+        'livree' => 'Livrée',
+        'annulee' => 'Annulée',
+    ];
+
     /** @var Engine */
     private $app;
 
@@ -28,6 +35,143 @@ class CommandeController
     {
         $this->app = $app;
         $this->db = $db;
+    }
+
+    public function index(): void
+    {
+        $commandes = (new Commande($this->db))
+            ->isNull('date_suppression')
+            ->orderByColumn('date_commande', 'DESC')
+            ->findAll();
+
+        $this->app->render('commandes/index', [
+            'commandes' => array_map(
+                static function (ActiveRecord $commande): array {
+                    return $commande->toArray();
+                },
+                $commandes
+            ),
+            'statuts' => self::STATUTS,
+        ]);
+    }
+
+    public function detail(string $id): void
+    {
+        $commande = new Commande($this->db);
+        $commande->find((int) $id);
+        if (!$commande->isHydrated() || $commande->date_suppression !== null) {
+            $this->app->halt(404, 'Commande introuvable.');
+            return;
+        }
+
+        $details = $this->detailsCommande($commande);
+
+        $this->app->render('commandes/detail', [
+            'commande' => $commande->toArray(),
+            'client' => $details['client'],
+            'lignes' => $details['lignes'],
+            'statuts' => self::STATUTS,
+            'csrf_token' => $this->jetonCsrf(),
+            'succes' => (string) ($this->app->request()->query->succes ?? ''),
+        ]);
+    }
+
+    public function confirmationUtilisateur(string $id): void
+    {
+        $user = $_SESSION['user'] ?? null;
+        $userId = is_array($user) ? $this->entierPositif($user['id'] ?? null) : null;
+        if ($userId === null || ($user['role'] ?? '') !== 'utilisateur') {
+            $this->app->halt(403, 'Cette page est réservée à l’utilisateur qui a créé la commande.');
+            return;
+        }
+
+        $commande = new Commande($this->db);
+        $commande->find((int) $id);
+        if (!$commande->isHydrated() || $commande->date_suppression !== null) {
+            $this->app->halt(404, 'Commande introuvable.');
+            return;
+        }
+        if ((int) $commande->id_utilisateur !== $userId) {
+            $this->app->halt(403, 'Vous ne pouvez pas consulter cette commande.');
+            return;
+        }
+
+        $details = $this->detailsCommande($commande);
+        $this->app->render('commandes/confirmation', [
+            'commande' => $commande->toArray(),
+            'client' => $details['client'],
+            'lignes' => $details['lignes'],
+            'statuts' => self::STATUTS,
+            'csrf_token' => $this->jetonCsrf(),
+            'succes' => (string) ($this->app->request()->query->succes ?? ''),
+        ]);
+    }
+
+    public function deciderUtilisateur(string $id): void
+    {
+        $user = $_SESSION['user'] ?? null;
+        $userId = is_array($user) ? $this->entierPositif($user['id'] ?? null) : null;
+        if ($userId === null || ($user['role'] ?? '') !== 'utilisateur') {
+            $this->app->halt(403, 'Cette action est réservée aux utilisateurs.');
+            return;
+        }
+
+        $request = $this->app->request()->data;
+        if (!$this->jetonCsrfValide($request->csrf_token ?? null)) {
+            $this->app->halt(403, 'Le formulaire a expiré. Rechargez la page et réessayez.');
+            return;
+        }
+
+        $statut = $this->valeurFormulaire($request->statut ?? '');
+        if (!in_array($statut, ['validee', 'annulee'], true)) {
+            $this->app->halt(422, 'Choix de statut invalide.');
+            return;
+        }
+
+        $commande = new Commande($this->db);
+        $commande->find((int) $id);
+        if (!$commande->isHydrated() || $commande->date_suppression !== null) {
+            $this->app->halt(404, 'Commande introuvable.');
+            return;
+        }
+        if ((int) $commande->id_utilisateur !== $userId) {
+            $this->app->halt(403, 'Vous ne pouvez pas modifier cette commande.');
+            return;
+        }
+        if ($commande->statut !== 'brouillon') {
+            $this->app->halt(409, 'Cette commande a déjà été traitée.');
+            return;
+        }
+
+        $commande->statut = $statut;
+        $commande->save();
+        $this->app->redirect('/commandes/' . (int) $id . '/confirmation?succes=statut');
+    }
+
+    public function changerStatut(string $id): void
+    {
+        $request = $this->app->request()->data;
+        if (!$this->jetonCsrfValide($request->csrf_token ?? null)) {
+            $this->app->halt(403, 'Le formulaire a expiré. Rechargez la page et réessayez.');
+            return;
+        }
+
+        $statut = $this->valeurFormulaire($request->statut ?? '');
+        if (!array_key_exists($statut, self::STATUTS)) {
+            $this->app->halt(422, 'Statut de commande invalide.');
+            return;
+        }
+
+        $commande = new Commande($this->db);
+        $commande->find((int) $id);
+        if (!$commande->isHydrated() || $commande->date_suppression !== null) {
+            $this->app->halt(404, 'Commande introuvable.');
+            return;
+        }
+
+        $commande->statut = $statut;
+        $commande->save();
+        $this->app->redirect('/commandes/' . (int) $id . '?succes=statut');
     }
 
     public function creer(): void
@@ -146,7 +290,56 @@ class CommandeController
             throw $exception;
         }
 
-        $this->app->redirect('/commandes/creer?succes=cree');
+        if (($user['role'] ?? '') === 'manager') {
+            $this->app->redirect('/commandes/' . (int) $commande->id . '?succes=cree');
+            return;
+        }
+
+        $this->app->redirect('/commandes/' . (int) $commande->id . '/confirmation?succes=cree');
+    }
+
+    /**
+     * @return array{
+     *     client: array<string, mixed>|null,
+     *     lignes: array<int, array{produit_nom: string, quantite: int, prix_unitaire: float, sous_total: float}>
+     * }
+     */
+    private function detailsCommande(Commande $commande): array
+    {
+        $client = null;
+        if ($commande->id_client !== null) {
+            $clientModel = new Client($this->db);
+            $clientModel->find((int) $commande->id_client);
+            if ($clientModel->isHydrated()) {
+                $client = $clientModel->toArray();
+            }
+        }
+
+        $lignesCommande = (new LigneCommande($this->db))
+            ->eq('id_commande', (int) $commande->id)
+            ->findAll();
+        $lignes = [];
+        foreach ($lignesCommande as $ligneCommande) {
+            $ligne = $ligneCommande->toArray();
+            $produit = new Produit($this->db);
+            $produit->find((int) ($ligne['id_produit'] ?? 0));
+            $produitDonnees = $produit->toArray();
+            $quantite = (int) ($ligne['quantite'] ?? 0);
+            $prixUnitaire = (float) ($ligne['prix_unitaire'] ?? 0);
+            $lignes[] = [
+                'produit_nom' => $produit->isHydrated()
+                    ? (string) ($produitDonnees['nom'] ?? '')
+                    : 'Produit introuvable',
+                'quantite' => $quantite,
+                'prix_unitaire' => $prixUnitaire,
+                'sous_total' => $quantite * $prixUnitaire,
+            ];
+        }
+
+        return [
+            'client' => $client,
+            'lignes' => $lignes,
+        ];
     }
 
     /**
@@ -189,6 +382,7 @@ class CommandeController
             'lignes' => $lignes !== [] ? $lignes : [['id_produit' => '', 'quantite' => '1']],
             'csrf_token' => $this->jetonCsrf(),
             'succes' => $succes,
+            'role' => is_array($_SESSION['user'] ?? null) ? ($_SESSION['user']['role'] ?? '') : '',
         ]);
     }
 

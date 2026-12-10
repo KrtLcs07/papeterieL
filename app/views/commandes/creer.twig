@@ -9,6 +9,9 @@
     {% if succes == 'cree' %}
         <p class="ok" role="status">La commande a bien été créée.</p>
     {% endif %}
+    {% if role == 'manager' %}
+        <p><a href="{{ base_url }}commandes">Consulter les commandes</a></p>
+    {% endif %}
 
     {% if erreurs.csrf is defined %}
         <p class="erreur" role="alert">{{ erreurs.csrf }}</p>

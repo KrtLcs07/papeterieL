@@ -1,0 +1,54 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Confirmation de la commande #{{ commande.id }}{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>Commande #{{ commande.id }}</h1>
+
+    {% if succes == 'cree' %}
+        <p role="status">Votre commande est enregistrée. Souhaitez-vous la valider ou l’annuler ?</p>
+    {% elseif succes == 'statut' %}
+        <p role="status">Votre choix a été enregistré.</p>
+    {% endif %}
+
+    <p><strong>Date :</strong> {{ commande.date_commande }}</p>
+    <p>
+        <strong>Client :</strong>
+        {% if client %}
+            {{ client.nom }}{% if client.prenom %} {{ client.prenom }}{% endif %}
+        {% else %}
+            Sans client
+        {% endif %}
+    </p>
+    <p><strong>Statut :</strong> {{ statuts[commande.statut] ?? commande.statut }}</p>
+
+    <h2>Détail des articles</h2>
+    <ul>
+        {% for ligne in lignes %}
+            <li>
+                {{ ligne.produit_nom }} — {{ ligne.quantite }} ×
+                {{ ligne.prix_unitaire|number_format(2, ',', ' ') }} €
+                = {{ ligne.sous_total|number_format(2, ',', ' ') }} €
+            </li>
+        {% else %}
+            <li>Aucun article dans cette commande.</li>
+        {% endfor %}
+    </ul>
+
+    <p><strong>Total :</strong> {{ commande.total|number_format(2, ',', ' ') }} €</p>
+
+    {% if commande.statut == 'brouillon' %}
+        <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/decision">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="statut" value="validee">
+            <button type="submit">Valider la commande</button>
+        </form>
+        <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/decision">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="statut" value="annulee">
+            <button type="submit">Annuler la commande</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

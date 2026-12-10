@@ -64,7 +64,7 @@ class AuthController
             'role' => $user->role,
         ];
 
-        $this->app->redirect('/clients');
+        $this->app->redirect($user->role === 'manager' ? '/commandes' : '/clients');
     }
 
     public function register(): void

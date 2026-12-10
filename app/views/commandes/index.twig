@@ -1,0 +1,45 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Gestion des commandes{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>Gestion des commandes</h1>
+    <p><a href="{{ base_url }}commandes/creer">Créer une commande</a></p>
+
+    {% if commandes is empty %}
+        <p>Aucune commande enregistrée.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Commande</th>
+                    <th>Date</th>
+                    <th>Client</th>
+                    <th>Statut</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for commande in commandes %}
+                    <tr>
+                        <td>#{{ commande.id }}</td>
+                        <td>{{ commande.date_commande }}</td>
+                        <td>
+                            {% if commande.id_client %}
+                                Client #{{ commande.id_client }}
+                            {% else %}
+                                Sans client
+                            {% endif %}
+                        </td>
+                        <td>{{ statuts[commande.statut] ?? commande.statut }}</td>
+                        <td>{{ commande.total|number_format(2, ',', ' ') }} €</td>
+                        <td><a href="{{ base_url }}commandes/{{ commande.id }}">Détail</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}
