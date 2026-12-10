@@ -36,6 +36,7 @@
         </div>
 
         <h2>Produits commandés</h2>
+        <p>Total de la commande : <output id="total-commande" aria-live="polite">0,00 €</output></p>
         <div id="lignes-commande" data-next-index="{{ lignes|length }}">
             {% for ligne in lignes %}
                 <div class="ligne-commande">
@@ -43,7 +44,7 @@
                     <select id="produit-{{ loop.index0 }}" name="lignes[{{ loop.index0 }}][id_produit]" required>
                         <option value="">Choisir un produit</option>
                         {% for produit in produits %}
-                            <option value="{{ produit.id }}" {% if ligne.id_produit == produit.id %}selected{% endif %}>
+                            <option value="{{ produit.id }}" data-prix="{{ produit.prix }}" {% if ligne.id_produit == produit.id %}selected{% endif %}>
                                 {{ produit.nom }} — {{ produit.prix|number_format(2, ',', ' ') }} €
                                 (stock : {{ produit.stock }})
                             </option>
@@ -59,6 +60,7 @@
                         value="{{ ligne.quantite }}"
                         required
                     >
+                    <p>Sous-total de la ligne : <output class="sous-total-ligne" aria-live="polite">0,00 €</output></p>
                     <button type="button" class="supprimer-ligne">Retirer</button>
                 </div>
             {% endfor %}
@@ -77,7 +79,7 @@
             <select name="lignes[__INDEX__][id_produit]" required>
                 <option value="">Choisir un produit</option>
                 {% for produit in produits %}
-                    <option value="{{ produit.id }}">
+                    <option value="{{ produit.id }}" data-prix="{{ produit.prix }}">
                         {{ produit.nom }} — {{ produit.prix|number_format(2, ',', ' ') }} €
                         (stock : {{ produit.stock }})
                     </option>
@@ -85,6 +87,7 @@
             </select>
             <label>Quantité</label>
             <input type="number" name="lignes[__INDEX__][quantite]" min="1" step="1" value="1" required>
+            <p>Sous-total de la ligne : <output class="sous-total-ligne" aria-live="polite">0,00 €</output></p>
             <button type="button" class="supprimer-ligne">Retirer</button>
         </div>
     </template>
@@ -96,21 +99,51 @@
     document.addEventListener('DOMContentLoaded', function () {
         const container = document.getElementById('lignes-commande');
         const template = document.getElementById('modele-ligne');
+        const totalCommande = document.getElementById('total-commande');
+        const formateurPrix = new Intl.NumberFormat('fr-FR', {
+            style: 'currency',
+            currency: 'EUR'
+        });
         let nextIndex = Number(container.dataset.nextIndex);
+
+        function recalculerPrix() {
+            let total = 0;
+
+            container.querySelectorAll('.ligne-commande').forEach(function (ligne) {
+                const produit = ligne.querySelector('select');
+                const quantiteSaisie = Number(ligne.querySelector('input[type="number"]').value);
+                const quantite = Number.isFinite(quantiteSaisie) ? Math.max(0, quantiteSaisie) : 0;
+                const prixUnitaire = Number(produit.selectedOptions[0].dataset.prix || 0);
+                const sousTotal = Number.isFinite(quantite * prixUnitaire)
+                    ? quantite * prixUnitaire
+                    : 0;
+
+                ligne.querySelector('.sous-total-ligne').textContent = formateurPrix.format(sousTotal);
+                total += sousTotal;
+            });
+
+            totalCommande.textContent = formateurPrix.format(total);
+        }
 
         document.getElementById('ajouter-ligne').addEventListener('click', function () {
             const html = template.innerHTML.replaceAll('__INDEX__', String(nextIndex++));
             container.insertAdjacentHTML('beforeend', html);
+            recalculerPrix();
         });
 
+        container.addEventListener('change', recalculerPrix);
+        container.addEventListener('input', recalculerPrix);
         container.addEventListener('click', function (event) {
             if (event.target.classList.contains('supprimer-ligne')) {
                 const lignes = container.querySelectorAll('.ligne-commande');
                 if (lignes.length > 1) {
                     event.target.closest('.ligne-commande').remove();
+                    recalculerPrix();
                 }
             }
         });
+
+        recalculerPrix();
     });
 </script>
 {% endblock %}
