@@ -92,15 +92,17 @@
 
 | Fonction                                                              | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 | --------------------------------------------------------------------- | ---- | ---- | -------------------------------------- |
-| Tri par colonne sur l'ensemble des données (côté serveur)             | [ ]  | …    | …                                      |
-| Recherche textuelle avec délai de déclenchement                       | [ ]  | …    | …                                      |
+| Tri par colonne sur l'ensemble des données (côté serveur)             | [x]  | …    | …                                      |
+| Recherche textuelle avec délai de déclenchement                       | [x]  | …    | …                                      |
 | Filtres (statut, date, catégorie)                                     | [ ]  | …    | …                                      |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ]  | …    | …                                      |
-| Message clair quand aucun résultat ne correspond                      | [ ]  | …    | …                                      |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x]  | …    | …                                      |
+| Message clair quand aucun résultat ne correspond                      | [x]  | …    | …                                      |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
-…
+Le formulaire GET transmet la recherche, le statut et les dates dans l'URL; les liens d'en-tête y conservent aussi le tri.
+`CommandeController` valide ces valeurs, limite les colonnes de tri à une liste autorisée et impose au simple utilisateur ses propres brouillons.
+ActiveRecord ajoute les filtres SQL avec paramètres liés, applique `ORDER BY` en base, puis transmet les résultats à la vue Twig.
 
 **Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** …
 

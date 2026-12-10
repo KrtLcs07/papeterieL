@@ -35,6 +35,10 @@ $router->group('', function (Router $router) use ($app) {
         $router->post('/@id:[0-9]+/decision', [CommandeController::class, 'deciderUtilisateur']);
 
         $router->group('', function (Router $router) {
+            $router->get('/mes-brouillons', [CommandeController::class, 'brouillonsUtilisateur']);
+        }, [new AuthMiddleware($app, ['utilisateur'])]);
+
+        $router->group('', function (Router $router) {
             $router->get('', [CommandeController::class, 'index']);
             $router->get('/@id:[0-9]+', [CommandeController::class, 'detail']);
             $router->post('/@id:[0-9]+/statut', [CommandeController::class, 'changerStatut']);

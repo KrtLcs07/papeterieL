@@ -1,45 +1,125 @@
 {% extends 'layout.twig' %}
 
-{% block title %}Gestion des commandes{% endblock %}
+{% block title %}{{ is_manager ? 'Gestion des commandes' : 'Mes commandes en brouillon' }}{% endblock %}
+
+{% block head %}
+    <style nonce="{{ csp_nonce }}">
+        .order-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin: 1.25rem 0; }
+        .order-filters label { display: flex; flex-direction: column; gap: 0.25rem; }
+        .order-filters input, .order-filters select, .order-filters button { padding: 0.45rem; }
+        .order-table-wrap { overflow-x: auto; }
+        .order-table { width: 100%; border-collapse: collapse; }
+        .order-table th, .order-table td { padding: 0.6rem; border-bottom: 1px solid var(--border); text-align: left; }
+    </style>
+    <script nonce="{{ csp_nonce }}">
+        document.addEventListener('DOMContentLoaded', function () {
+            var input = document.querySelector('[data-order-search]');
+            var form = input ? input.form : null;
+            if (!form) {
+                return;
+            }
+
+            var timer;
+            input.addEventListener('input', function () {
+                window.clearTimeout(timer);
+                timer = window.setTimeout(function () {
+                    if (typeof form.requestSubmit === 'function') {
+                        form.requestSubmit();
+                    } else {
+                        form.submit();
+                    }
+                }, 500);
+            });
+        });
+    </script>
+{% endblock %}
 
 {% block body %}
 <div class="card">
-    <h1>Gestion des commandes</h1>
+    <h1>{{ is_manager ? 'Gestion des commandes' : 'Mes commandes en brouillon' }}</h1>
     <p><a href="{{ base_url }}commandes/creer">Créer une commande</a></p>
 
+    {% for error in errors %}
+        <p class="erreur" role="alert">{{ error }}</p>
+    {% endfor %}
+
+    <form class="order-filters" method="get" action="{{ base_url }}{{ list_path }}" role="search">
+        <label>
+            Recherche
+            <input type="search" name="q" value="{{ filters.q }}" placeholder="N° commande, client, statut…" data-order-search>
+        </label>
+        {% if is_manager %}
+            <label>
+                Statut
+                <select name="statut">
+                    <option value="">Tous les statuts</option>
+                    {% for code, label in statuts %}
+                        <option value="{{ code }}" {% if filters.statut == code %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        {% endif %}
+        <label>
+            Du
+            <input type="date" name="date_debut" value="{{ filters.date_debut }}">
+        </label>
+        <label>
+            Au
+            <input type="date" name="date_fin" value="{{ filters.date_fin }}">
+        </label>
+        <input type="hidden" name="tri" value="{{ sort_column }}">
+        <input type="hidden" name="sens" value="{{ sort_direction }}">
+        <button type="submit">Filtrer</button>
+        <a href="{{ base_url }}{{ list_path }}">Effacer les filtres</a>
+    </form>
+
     {% if commandes is empty %}
-        <p>Aucune commande enregistrée.</p>
+        <p>Aucune commande ne correspond aux critères.</p>
     {% else %}
-        <table>
-            <thead>
-                <tr>
-                    <th>Commande</th>
-                    <th>Date</th>
-                    <th>Client</th>
-                    <th>Statut</th>
-                    <th>Total</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for commande in commandes %}
+        <div class="order-table-wrap">
+            <table class="order-table">
+                <thead>
                     <tr>
-                        <td>#{{ commande.id }}</td>
-                        <td>{{ commande.date_commande }}</td>
-                        <td>
-                            {% if commande.id_client %}
-                                Client #{{ commande.id_client }}
-                            {% else %}
-                                Sans client
-                            {% endif %}
-                        </td>
-                        <td>{{ statuts[commande.statut] ?? commande.statut }}</td>
-                        <td>{{ commande.total|number_format(2, ',', ' ') }} €</td>
-                        <td><a href="{{ base_url }}commandes/{{ commande.id }}">Détail</a></td>
+                        <th><a href="{{ base_url }}{{ sort_urls.id }}">Commande</a>{% if sort_column == 'id' %} ({{ sort_direction }}){% endif %}</th>
+                        <th><a href="{{ base_url }}{{ sort_urls.date_commande }}">Date</a>{% if sort_column == 'date_commande' %} ({{ sort_direction }}){% endif %}</th>
+                        <th><a href="{{ base_url }}{{ sort_urls.id_client }}">Client</a>{% if sort_column == 'id_client' %} ({{ sort_direction }}){% endif %}</th>
+                        {% if is_manager %}
+                            <th><a href="{{ base_url }}{{ sort_urls.id_utilisateur }}">Utilisateur</a>{% if sort_column == 'id_utilisateur' %} ({{ sort_direction }}){% endif %}</th>
+                        {% endif %}
+                        <th><a href="{{ base_url }}{{ sort_urls.statut }}">Statut</a>{% if sort_column == 'statut' %} ({{ sort_direction }}){% endif %}</th>
+                        <th><a href="{{ base_url }}{{ sort_urls.total }}">Total</a>{% if sort_column == 'total' %} ({{ sort_direction }}){% endif %}</th>
+                        <th>Action</th>
                     </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    {% for commande in commandes %}
+                        <tr>
+                            <td>#{{ commande.id }}</td>
+                            <td>{{ commande.date_commande }}</td>
+                            <td>
+                                {% if commande.id_client %}
+                                    Client #{{ commande.id_client }}
+                                {% else %}
+                                    Sans client
+                                {% endif %}
+                            </td>
+                            {% if is_manager %}
+                                <td>#{{ commande.id_utilisateur }}</td>
+                            {% endif %}
+                            <td>{{ statuts[commande.statut] ?? commande.statut }}</td>
+                            <td>{{ commande.total|number_format(2, ',', ' ') }} €</td>
+                            <td>
+                                {% if is_manager %}
+                                    <a href="{{ base_url }}commandes/{{ commande.id }}">Détail</a>
+                                {% else %}
+                                    <a href="{{ base_url }}commandes/{{ commande.id }}/confirmation">Consulter</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     {% endif %}
 </div>
 {% endblock %}

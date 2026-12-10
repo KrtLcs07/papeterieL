@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use DateInterval;
+use DateTimeImmutable;
 use App\Model\Client;
 use App\Model\Commande;
 use App\Model\LigneCommande;
@@ -39,20 +41,22 @@ class CommandeController
 
     public function index(): void
     {
-        $commandes = (new Commande($this->db))
-            ->isNull('date_suppression')
-            ->orderByColumn('date_commande', 'DESC')
-            ->findAll();
+        $this->afficherListeCommandes(null, true);
+    }
 
-        $this->app->render('commandes/index', [
-            'commandes' => array_map(
-                static function (ActiveRecord $commande): array {
-                    return $commande->toArray();
-                },
-                $commandes
-            ),
-            'statuts' => self::STATUTS,
-        ]);
+    public function brouillonsUtilisateur(): void
+    {
+        $user = $_SESSION['user'] ?? null;
+        $userId = is_array($user) && ($user['role'] ?? '') === 'utilisateur'
+            ? $this->entierPositif($user['id'] ?? null)
+            : null;
+
+        if ($userId === null) {
+            $this->app->halt(403, 'Cette liste est réservée aux utilisateurs.');
+            return;
+        }
+
+        $this->afficherListeCommandes($userId, false);
     }
 
     public function detail(string $id): void
@@ -296,6 +300,157 @@ class CommandeController
         }
 
         $this->app->redirect('/commandes/' . (int) $commande->id . '/confirmation?succes=cree');
+    }
+
+    /**
+     * @param int|null $userId Restrict the list to this user's draft orders when set.
+     */
+    private function afficherListeCommandes(?int $userId, bool $isManager): void
+    {
+        $request = $this->app->request()->query;
+        $search = trim($this->valeurFormulaire($request->q ?? ''));
+        if (strlen($search) > 100) {
+            $search = substr($search, 0, 100);
+        }
+
+        $errors = [];
+        $status = '';
+        if ($isManager) {
+            $requestedStatus = $this->valeurFormulaire($request->statut ?? '');
+            if ($requestedStatus !== '' && !array_key_exists($requestedStatus, self::STATUTS)) {
+                $errors[] = 'Le statut sélectionné est invalide.';
+            } else {
+                $status = $requestedStatus;
+            }
+        }
+
+        $dateFrom = $this->dateFiltre($request->date_debut ?? '', 'date de début', $errors);
+        $dateTo = $this->dateFiltre($request->date_fin ?? '', 'date de fin', $errors);
+        if ($dateFrom !== null && $dateTo !== null && $dateFrom > $dateTo) {
+            $errors[] = 'La date de début doit précéder ou égaler la date de fin.';
+            $dateFrom = null;
+            $dateTo = null;
+        }
+
+        $columns = [
+            'id' => 'id',
+            'date_commande' => 'date_commande',
+            'id_client' => 'id_client',
+            'statut' => 'statut',
+            'total' => 'total',
+        ];
+        if ($isManager) {
+            $columns['id_utilisateur'] = 'id_utilisateur';
+        }
+
+        $sortColumn = $this->valeurFormulaire($request->tri ?? 'date_commande');
+        if (!array_key_exists($sortColumn, $columns)) {
+            $sortColumn = 'date_commande';
+        }
+        $sortDirection = strtoupper($this->valeurFormulaire($request->sens ?? 'DESC'));
+        if (!in_array($sortDirection, ['ASC', 'DESC'], true)) {
+            $sortDirection = 'DESC';
+        }
+
+        $query = (new Commande($this->db))->isNull('date_suppression');
+        if ($userId !== null) {
+            $query->eq('id_utilisateur', $userId)->eq('statut', 'brouillon');
+        } elseif ($status !== '') {
+            $query->eq('statut', $status);
+        }
+
+        if ($search !== '') {
+            $searchPattern = '%' . $search . '%';
+            $query->startWrap()
+                ->like('id', $searchPattern)
+                ->like('id_client', $searchPattern, 'OR')
+                ->like('statut', $searchPattern, 'OR');
+            if ($isManager) {
+                $query->like('id_utilisateur', $searchPattern, 'OR');
+            }
+            $query->endWrap('AND');
+        }
+
+        if ($dateFrom !== null) {
+            $query->gte('date_commande', $dateFrom . ' 00:00:00');
+        }
+        if ($dateTo !== null) {
+            $dateExclusive = (new DateTimeImmutable($dateTo))
+                ->add(new DateInterval('P1D'))
+                ->format('Y-m-d');
+            $query->lt('date_commande', $dateExclusive . ' 00:00:00');
+        }
+
+        $commandes = $query->orderByColumn($columns[$sortColumn], $sortDirection)->findAll();
+
+        $queryFilters = [];
+        if ($search !== '') {
+            $queryFilters['q'] = $search;
+        }
+        if ($status !== '') {
+            $queryFilters['statut'] = $status;
+        }
+        if ($dateFrom !== null) {
+            $queryFilters['date_debut'] = $dateFrom;
+        }
+        if ($dateTo !== null) {
+            $queryFilters['date_fin'] = $dateTo;
+        }
+
+        $listPath = $isManager ? 'commandes' : 'commandes/mes-brouillons';
+        $sortUrls = [];
+        foreach ($columns as $column => $databaseColumn) {
+            $params = $queryFilters;
+            $params['tri'] = $column;
+            $params['sens'] = $sortColumn === $column && $sortDirection === 'ASC' ? 'DESC' : 'ASC';
+            $sortUrls[$column] = $listPath . '?' . http_build_query($params);
+        }
+
+        $this->app->render('commandes/index', [
+            'commandes' => array_map(
+                static function (ActiveRecord $commande): array {
+                    return $commande->toArray();
+                },
+                $commandes
+            ),
+            'statuts' => self::STATUTS,
+            'is_manager' => $isManager,
+            'list_path' => $listPath,
+            'sort_column' => $sortColumn,
+            'sort_direction' => $sortDirection,
+            'sort_urls' => $sortUrls,
+            'filters' => [
+                'q' => $search,
+                'statut' => $status,
+                'date_debut' => $dateFrom ?? '',
+                'date_fin' => $dateTo ?? '',
+            ],
+            'errors' => $errors,
+        ]);
+    }
+
+    /**
+     * @param array<int, string> $errors
+     */
+    private function dateFiltre(mixed $value, string $label, array &$errors): ?string
+    {
+        $date = trim($this->valeurFormulaire($value));
+        if ($date === '') {
+            return null;
+        }
+
+        $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+        $parseErrors = DateTimeImmutable::getLastErrors();
+        if (
+            $parsed === false
+            || ($parseErrors !== false && ($parseErrors['warning_count'] > 0 || $parseErrors['error_count'] > 0))
+            || $parsed->format('Y-m-d') !== $date
+        ) {
+            $errors[] = 'La ' . $label . ' est invalide.';
+            return null;
+        }
+
+        return $date;
     }
 
     /**
