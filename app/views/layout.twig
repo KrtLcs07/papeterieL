@@ -33,7 +33,17 @@
             background: var(--panel);
         }
         header .brand { font-weight: 700; letter-spacing: 0.02em; }
-        header nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+        header nav { display: flex; flex: 1; gap: 1rem; align-items: center; font-size: 0.95rem; }
+        header nav form { margin: 0 0 0 auto; }
+        header nav button {
+            padding: 0.45rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+        }
+        header nav button:hover { background: var(--border); }
         main { max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; }
         .card {
             background: var(--panel);
@@ -67,6 +77,12 @@
             <a href="{{ base_url }}posts">Posts</a>
             <a href="{{ base_url }}api/posts">API</a>
             <a href="{{ base_url }}commandes/creer">Créer une commande</a>
+            {% if auth_user is not null %}
+                <form action="{{ base_url }}logout" method="post">
+                    <input type="hidden" name="logout_csrf_token" value="{{ logout_csrf_token }}">
+                    <button type="submit">Déconnexion</button>
+                </form>
+            {% endif %}
         </nav>
     </header>
     <main>

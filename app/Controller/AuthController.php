@@ -123,6 +123,18 @@ class AuthController
 
     public function logout() : void
     {
+        $submittedToken = $this->app->request()->data->logout_csrf_token ?? null;
+        $expectedToken = $_SESSION['logout_csrf_token'] ?? null;
+
+        if (
+            !is_string($submittedToken)
+            || !is_string($expectedToken)
+            || !hash_equals($expectedToken, $submittedToken)
+        ) {
+            $this->app->halt(403, 'Jeton de déconnexion invalide.');
+            return;
+        }
+
         session_destroy();
         $this->app->redirect('/login');
     }

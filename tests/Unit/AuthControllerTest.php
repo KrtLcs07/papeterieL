@@ -49,4 +49,38 @@ class AuthControllerTest extends TestCase
         $controller = new AuthController($app, $db);
         $controller->doRegister();
     }
+
+    public function testLogoutRejectsInvalidCsrfToken(): void
+    {
+        $previousSession = $_SESSION ?? null;
+        $_SESSION = ['logout_csrf_token' => 'expected-token'];
+
+        $app = $this->getMockBuilder(Engine::class)
+            ->disableOriginalConstructor()
+            ->addMethods(['request'])
+            ->onlyMethods(['_halt'])
+            ->getMock();
+        $app->expects($this->once())
+            ->method('request')
+            ->willReturn((object) [
+                'data' => (object) ['logout_csrf_token' => 'invalid-token'],
+            ]);
+        $app->expects($this->once())
+            ->method('_halt')
+            ->with(403, 'Jeton de déconnexion invalide.');
+
+        $db = $this->getMockBuilder(SimplePdo::class)
+            ->disableOriginalConstructor()
+            ->getMock();
+
+        try {
+            (new AuthController($app, $db))->logout();
+        } finally {
+            if ($previousSession === null) {
+                unset($_SESSION);
+            } else {
+                $_SESSION = $previousSession;
+            }
+        }
+    }
 }
