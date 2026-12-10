@@ -11,6 +11,8 @@
 use App\Middleware\AuthMiddleware;
 use flight\net\Router;
 use App\Controller\AuthController;
+use App\Controller\CommandeController;
+use App\Controller\DashboardController;
 use App\Controller\HomeController;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Controller\ClientController;
@@ -27,7 +29,28 @@ $router->group('', function (Router $router) use ($app) {
 
     $router->get('/register', [AuthController::class, 'register']);
     $router->post('/register', [AuthController::class, 'doRegister']);
-    $router->post('logout', [AuthController::class, 'logout']);
+    $router->post('/logout', [AuthController::class, 'logout']);
+
+    $router->group('/dashboard', function (Router $router) {
+        $router->get('', [DashboardController::class, 'index']);
+    }, [new AuthMiddleware($app, ['manager', 'gestionnaire', 'administrateur'])]);
+
+    $router->group('/commandes', function (Router $router) use ($app) {
+        $router->get('/creer', [CommandeController::class, 'creer']);
+        $router->post('/creer', [CommandeController::class, 'enregistrer']);
+        $router->get('/@id:[0-9]+/confirmation', [CommandeController::class, 'confirmationUtilisateur']);
+        $router->post('/@id:[0-9]+/decision', [CommandeController::class, 'deciderUtilisateur']);
+
+        $router->group('', function (Router $router) {
+            $router->get('/mes-brouillons', [CommandeController::class, 'brouillonsUtilisateur']);
+        }, [new AuthMiddleware($app, ['utilisateur'])]);
+
+        $router->group('', function (Router $router) {
+            $router->get('', [CommandeController::class, 'index']);
+            $router->get('/@id:[0-9]+', [CommandeController::class, 'detail']);
+            $router->post('/@id:[0-9]+/statut', [CommandeController::class, 'changerStatut']);
+        }, [new AuthMiddleware($app, ['manager'])]);
+    }, [new AuthMiddleware($app)]);
 
     $router->group('/clients', function (Router $router) use ($app) {
         $router->get('', [ClientController::class, 'index']);
@@ -41,8 +64,8 @@ $router->group('', function (Router $router) use ($app) {
             $router->get('/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
             $router->post('/@id:[0-9]+', [ClientController::class, 'mettreAJour']);
             $router->post('/@id:[0-9]+/supprimer-definitivement', [ClientController::class, 'supprimerDefinitivement']);
-            }, [new AuthMiddleware($app, ['admin'])]);
-    }, [new AuthMiddleware($app, ['utilisateur', 'admin'])]);
+            }, [new AuthMiddleware($app, ['administrateur'])]);
+    }, [new AuthMiddleware($app, ['utilisateur', 'administrateur'])]);
 
     $router->group('/produits', function (Router $router) use ($app) {
         $router->get('', [ProduitController::class, 'index']);
@@ -59,8 +82,8 @@ $router->group('', function (Router $router) use ($app) {
 
         $router->group('', function (Router $router) {
             $router->post('/@id:[0-9]+/supprimer-definitivement', [ProduitController::class, 'supprimerDefinitivement']);
-        }, [new AuthMiddleware($app, ['admin'])]);
-    }, [new AuthMiddleware($app, ['utilisateur', 'gestionnaire', 'admin'])]);
+        }, [new AuthMiddleware($app, ['administrateur'])]);
+    }, [new AuthMiddleware($app, ['utilisateur', 'gestionnaire', 'administrateur'])]);
 
     $router->group('/profil', function (Router $router) {
         $router->get('', [ProfilController::class, 'afficher']);

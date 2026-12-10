@@ -89,6 +89,18 @@ $app->map('render', function (string $template, array $data = []) use ($app, $tw
     if (substr($template, -5) !== '.twig') {
         $template .= '.twig';
     }
+
+    $currentUser = $_SESSION['user'] ?? null;
+    $data['auth_user'] = is_array($currentUser) && $currentUser !== [] ? $currentUser : null;
+    if ($data['auth_user'] !== null) {
+        $logoutToken = $_SESSION['logout_csrf_token'] ?? null;
+        if (!is_string($logoutToken) || $logoutToken === '') {
+            $logoutToken = bin2hex(random_bytes(32));
+            $_SESSION['logout_csrf_token'] = $logoutToken;
+        }
+        $data['logout_csrf_token'] = $logoutToken;
+    }
+
     $app->response()->write($twig->render($template, $data));
 });
 

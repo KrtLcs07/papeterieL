@@ -1,0 +1,73 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block head %}
+    <style nonce="{{ csp_nonce }}">
+        .dashboard-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-bottom: 1rem; }
+        .dashboard-filter label { display: flex; flex-direction: column; gap: 0.25rem; }
+        .dashboard-filter select, .dashboard-filter button { padding: 0.45rem; }
+        .dashboard-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+        .dashboard-metric { margin: 0; }
+        .dashboard-metric h2 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--muted); }
+        .dashboard-metric p { margin: 0; font-size: 1.75rem; font-weight: 700; }
+        .dashboard-chart { width: 100%; height: auto; overflow: visible; }
+        .dashboard-chart .axis { stroke: var(--border); stroke-width: 1; }
+        .dashboard-chart .bar { fill: var(--accent); }
+        .dashboard-chart text { fill: var(--muted); font: 12px system-ui, sans-serif; text-anchor: middle; }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>Tableau de bord</h1>
+
+    <form class="dashboard-filter" method="get" action="{{ base_url }}dashboard">
+        <label for="periode">Période du chiffre d'affaires et du graphique</label>
+        <select id="periode" name="periode" {% if period_error %}aria-invalid="true" aria-describedby="period-error"{% endif %}>
+            {% for value, label in period_options %}
+                <option value="{{ value }}" {% if period == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Appliquer</button>
+        {% if period_error %}
+            <span id="period-error" class="erreur" role="alert">{{ period_error }}</span>
+        {% endif %}
+    </form>
+
+    <p class="muted">Période : du {{ period_start }} au {{ period_end }}. Les commandes supprimées sont exclues.</p>
+
+    <section class="dashboard-metrics" aria-label="Indicateurs des commandes">
+        <article class="card dashboard-metric">
+            <h2>Commandes créées aujourd'hui</h2>
+            <p>{{ orders_today }}</p>
+        </article>
+        <article class="card dashboard-metric">
+            <h2>Chiffre d'affaires de la période</h2>
+            <p>{{ revenue|number_format(2, ',', ' ') }} €</p>
+        </article>
+        <article class="card dashboard-metric">
+            <h2>Commandes validées à livrer</h2>
+            <p>{{ pending_orders }}</p>
+        </article>
+    </section>
+</div>
+
+<div class="card">
+    <h2>Évolution quotidienne du chiffre d'affaires</h2>
+    <p class="muted">Commandes validées ou livrées uniquement. Les commandes en attente comptent toutes les commandes validées non livrées, quelle que soit leur date.</p>
+    <svg class="dashboard-chart" viewBox="0 0 960 310" role="img" aria-labelledby="dashboard-chart-title dashboard-chart-description">
+        <title id="dashboard-chart-title">Chiffre d'affaires par jour</title>
+        <desc id="dashboard-chart-description">Barres journalières du chiffre d'affaires entre le {{ period_start }} et le {{ period_end }}. La valeur maximale est de {{ chart_max|number_format(2, ',', ' ') }} euros.</desc>
+        <line class="axis" x1="52" y1="260" x2="948" y2="260"></line>
+        {% for bar in chart_bars %}
+            <rect class="bar" x="{{ bar.x }}" y="{{ bar.y }}" width="{{ bar.width }}" height="{{ bar.height }}" rx="2">
+                <title>{{ bar.date }} : {{ bar.amount|number_format(2, ',', ' ') }} €</title>
+            </rect>
+            {% if bar.label %}
+                <text x="{{ bar.x + (bar.width / 2) }}" y="284">{{ bar.label }}</text>
+            {% endif %}
+        {% endfor %}
+    </svg>
+</div>
+{% endblock %}

@@ -10,9 +10,9 @@ use flight\ActiveRecord;
  * @property int         $id
  * @property string      $nom
  * @property string|null $description
- * @property float|null   $prix
- * @property int|null    $stock
- * @property int|null $id_categorie
+ * @property float       $prix
+ * @property int         $stock
+ * @property int         $id_categorie
  * @property string|null $date_suppression
  */
 class Produit extends ActiveRecord

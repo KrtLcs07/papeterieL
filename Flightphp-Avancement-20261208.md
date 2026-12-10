@@ -51,13 +51,13 @@
 
 ## Étape 1 : Produits et catégories
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Tables `Category` et `Product` ajoutées au schéma | [x] | 08/12/2026 | ETU2 |
-| Liste des produits avec leur catégorie | [x] | 08/12/2026 | ETU2 |
-| Détail d'un produit | [x] | 08/12/2026 | ETU2 |
-| Création et modification d'un produit (prix, stock, catégorie) | [x] | 08/12/2026 | ETU2 |
-| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [] |  08/12/2026| ETU2 |
+| Fonction                                                           | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ------------------------------------------------------------------ | ---- | ---------- | -------------------------------------- |
+| Tables `Category` et `Product` ajoutées au schéma                  | [x]  | 08/12/2026 | ETU2                                   |
+| Liste des produits avec leur catégorie                             | [x]  | 08/12/2026 | ETU2                                   |
+| Détail d'un produit                                                | [x]  | 08/12/2026 | ETU2                                   |
+| Création et modification d'un produit (prix, stock, catégorie)     | [x]  | 08/12/2026 | ETU2                                   |
+| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | []   | 08/12/2026 | ETU2                                   |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 
@@ -70,36 +70,39 @@ Chaque produit référence sa catégorie par une clé étrangère `id_categorie`
 
 ## Étape 2 : Commandes et lignes de commande
 
-| Fonction                                                                  | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-| ------------------------------------------------------------------------- | ---- | ---- | -------------------------------------- |
-| Tables `Order` et `OrderLine` ajoutées au schéma                          | [ ]  | …    | …                                      |
-| Création d'une commande avec plusieurs lignes                             | [ ]  | …    | …                                      |
-| Prix unitaire copié dans la ligne (`unit_price`)                          | [ ]  | …    | …                                      |
-| Total de la commande recalculé à chaque modification des lignes           | [ ]  | …    | …                                      |
-| Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ]  | …    | …                                      |
-| Liste et détail d'une commande avec le client et les lignes               | [ ]  | …    | …                                      |
-| Un utilisateur ne modifie que ses propres commandes                       | [ ]  | …    | …                                      |
-| Annulation d'une commande par le gestionnaire                             | [ ]  | …    | …                                      |
+| Fonction                                                                  | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ------------------------------------------------------------------------- | ---- | ---------- | -------------------------------------- |
+| Tables `Order` et `OrderLine` ajoutées au schéma                          | [x]  | 10/12/2026 | ETU 1                                  |
+| Création d'une commande avec plusieurs lignes                             | [x]  | 10/12/2026 | ETU 1                                  |
+| Prix unitaire copié dans la ligne (`unit_price`)                          | [x]  | 10/12/2026 | ETU 1                                  |
+| Total de la commande recalculé à chaque modification des lignes           | [x]  | 10/12/2026 | ETU 1                                  |
+| Statuts (draft, validated, delivered, cancelled) et changements de statut | [x]  | 10/12/2026 | ETU 1                                  |
+| Liste et détail d'une commande avec le client et les lignes               | [x]  | 10/12/2026 | ETU 1                                  |
+| Un utilisateur ne modifie que ses propres commandes                       | [x]  | 10/12/2026 | ETU 1                                  |
+| Annulation d'une commande par le gestionnaire                             | [x]  | 10/12/2026 | ETU 1                                  |
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
 
-…
+Pour chaque ligne, le serveur lit le prix actuel du produit, le multiplie par la quantité, puis additionne les sous-totaux via js.
+Le total est recalculé côté serveur et enregistré sur la commande; il ne dépend donc pas du total affiché par le navigateur via js.
+Le prix unitaire est copié dans la ligne pour conserver le prix appliqué au moment de la commande, même si le prix change ensuite.
 
 **Test réalisé pour vérifier la règle des droits (exemple : un utilisateur ouvre la commande d'un autre) et résultat :**
 
-…
+Exemple de test manuel à réaliser : connecté comme utilisateur B, ouvrir `/commandes/42/confirmation`, une commande créée par l'utilisateur A.
+Résultat attendu : réponse HTTP 403 avec le message « Vous ne pouvez pas consulter cette commande »; aucune donnée de commande n'est affichée.
 
 ---
 
 ## Étape 3 : Tri, recherche et filtres
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Tri par colonne sur l'ensemble des données (côté serveur) | [x] | 09/12/2026| ETU 2 |
-| Recherche textuelle avec délai de déclenchement | [x] | 09/12/2026 | ETU 2|
-| Filtres (statut, date, catégorie) | [ ] | … | … |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x] | 09/12/2026 | ETU 2 |
-| Message clair quand aucun résultat ne correspond | [x] | 09/12/1016 | ETU 2 |
+| Fonction                                                              | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| --------------------------------------------------------------------- | ---- | ---------- | -------------------------------------- |
+| Tri par colonne sur l'ensemble des données (côté serveur)             | [x]  | 09/12/2026 | ETU 1 et ETU 2                         |
+| Recherche textuelle avec délai de déclenchement                       | [x]  | 09/12/2026 | ETU 1 et ETU 2                         |
+| Filtres (statut, date, catégorie)                                     | [ ]  | 10/12/2026 | ETU 1                                  |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x]  | 09/12/2026 | ETU 1 et ETU 2                         |
+| Message clair quand aucun résultat ne correspond                      | [x]  | 09/12/1016 | ETU 2                                  |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 Le menu envoie son choix dans l'adresse (`?categorie=2`), car le formulaire utilise la méthode GET.
@@ -120,12 +123,17 @@ Le pire cas est la dernière page triée par nom : 654 ms, car il n'y a pas d'in
 - [x] Validation côté serveur au moins aussi stricte que côté client
 - [x] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
 
-| Formulaire | Règles de validation | Message d'erreur affiché |
-| ---------- | -------------------- | ------------------------ |
-| Client | Nom obligatoire (≤ 100) ; prénom ≤ 100 ; email valide (≤ 150) ; téléphone 6 à 20 caractères ; adresse ≤ 255 | Le nom est obligatoire. / L'adresse e-mail n'est pas valide. / Le téléphone n'est pas valide |
-| Produit | Nom obligatoire (≤ 100) ; prix ≥ 0 ; stock entier ≥ 0 ; catégorie existante ; description ≤ 500 | Le prix doit être un nombre positif ou nul. / Choisissez une catégorie valide. |
-| Connexion | Email et mot de passe obligatoires | Veuillez remplir tous les champs. / Email ou mot de passe incorrect. |
-| Inscription | Nom, prénom, email, mot de passe obligatoires ; email unique | Veuillez remplir tous les champs. / Cet email est déjà utilisé. |
+| Formulaire           | Règles de validation                                                                                        | Message d'erreur affiché                                                                     |
+| -------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Client               | Nom obligatoire (≤ 100) ; prénom ≤ 100 ; email valide (≤ 150) ; téléphone 6 à 20 caractères ; adresse ≤ 255 | Le nom est obligatoire. / L'adresse e-mail n'est pas valide. / Le téléphone n'est pas valide |
+| Produit              | Nom obligatoire (≤ 100) ; prix ≥ 0 ; stock entier ≥ 0 ; catégorie existante ; description ≤ 500             | Le prix doit être un nombre positif ou nul. / Choisissez une catégorie valide.               |
+| Connexion            | Email et mot de passe obligatoires                                                                          | Veuillez remplir tous les champs. / Email ou mot de passe incorrect.                         |
+| Inscription          | Nom, prénom, email, mot de passe obligatoires ; email unique                                                | Veuillez remplir tous les champs. / Cet email est déjà utilisé.                              |
+| Création de commande | Client actif facultatif; au moins un produit actif; quantité entière > 0; jeton CSRF valide                 | Sous le client, le produit ou la quantité concernés                                          |
+| Filtres de commande  | Recherche limitée à 100 caractères; statut autorisé; dates réelles au format AAAA-MM-JJ et plage cohérente  | Sous recherche, statut et dates                                                              |
+| Statut manager       | Statut dans la liste autorisée et jeton CSRF valide                                                         | Sous le sélecteur; choix conservé                                                            |
+| Décision utilisateur | Seulement « validée » ou « annulée » et jeton CSRF valide                                                   | Près des boutons de décision                                                                 |
+| Déconnexion          | Jeton CSRF de session vérifié; aucune donnée métier                                                         | Réponse 403 explicite si le jeton est invalide                                               |
 
 ---
 
@@ -146,22 +154,31 @@ Un client ou un produit qui a des commandes ne peut pas être supprimé définit
 ---
 
 ## Étape 6 : Tableau de bord
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-| -------- | ---- | ---- | -------------------------------------- |
-| Commandes du jour (nombre de commandes créées aujourd'hui) | `Bloqué` : attend l'étape 2 | … | … |
-| Chiffre d'affaires (somme des commandes validées ou livrées) | `Bloqué` : attend l'étape 2 | … | … |
-| Commandes en attente (statut `validee`, pas encore livrées) | `Bloqué` : attend l'étape 2 | … | … |
-| Choix de la période (7, 30 ou 90 jours) | `Bloqué` : attend l'étape 2 | … | … |
-| Graphique d'évolution : barres par jour, en SVG | `Bloqué` : attend l'étape 2 | … | … |
-| Totaux identiques à ceux des listes (mêmes statuts, commandes supprimées exclues) | `Bloqué` : attend l'étape 2 | … | … |
+| Fonction                                                                          | Fait                        | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| --------------------------------------------------------------------------------- | --------------------------- | ---- | -------------------------------------- |
+| Commandes du jour (nombre de commandes créées aujourd'hui)                        | Fait                        | À renseigner | À renseigner                    |
+| Chiffre d'affaires (somme des commandes validées ou livrées)                      | Fait                        | À renseigner | À renseigner                    |
+| Commandes en attente (statut `validee`, pas encore livrées)                       | Fait                        | À renseigner | À renseigner                    |
+| Choix de la période (7, 30 ou 90 jours)                                           | Fait                        | À renseigner | À renseigner                    |
+| Graphique d'évolution : barres par jour, en SVG                                   | Fait                        | À renseigner | À renseigner                    |
+| Totaux identiques à ceux des listes (mêmes statuts, commandes supprimées exclues) | Fait                        | À renseigner | À renseigner                    |
 
-**Type de graphique choisi et justification :** …
+**Type de graphique choisi et justification :** barres SVG avec une barre par jour, pour comparer rapidement le chiffre d'affaires quotidien sans dépendance JavaScript externe.
 
 **Requête SQL principale du tableau de bord (à coller) :**
 
 ```sql
-…
+SELECT date(date_commande) AS jour, COALESCE(SUM(total), 0) AS chiffre_affaires
+FROM commandes
+WHERE date_suppression IS NULL
+  AND statut IN ('validee', 'livree')
+  AND date(date_commande) >= :date_debut
+  AND date(date_commande) < :date_fin_exclusive
+GROUP BY date(date_commande)
+ORDER BY jour ASC;
 ```
+
+Les paramètres sont liés à la requête ; les dates sont générées depuis la période choisie. Le chiffre d'affaires et le graphique couvrent les commandes validées ou livrées de la période, les commandes du jour couvrent tous les statuts, et les commandes en attente comptent toutes les commandes validées non livrées, sans limite de période. Toutes les métriques excluent les commandes supprimées logiquement.
 
 ---
 
