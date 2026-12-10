@@ -94,8 +94,7 @@ class AuthControllerTest extends TestCase
 
         $app = $this->getMockBuilder(Engine::class)
             ->disableOriginalConstructor()
-            ->addMethods(['request'])
-            ->onlyMethods(['_halt'])
+            ->addMethods(['request', 'halt'])
             ->getMock();
         $app->expects($this->once())
             ->method('request')
@@ -103,7 +102,7 @@ class AuthControllerTest extends TestCase
                 'data' => (object) ['logout_csrf_token' => 'invalid-token'],
             ]);
         $app->expects($this->once())
-            ->method('_halt')
+            ->method('halt')
             ->with(403, 'Jeton de déconnexion invalide.');
 
         $db = $this->getMockBuilder(SimplePdo::class)
