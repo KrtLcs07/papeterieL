@@ -11,6 +11,7 @@
 use App\Middleware\AuthMiddleware;
 use flight\net\Router;
 use App\Controller\AuthController;
+use App\Controller\CommandeController;
 use App\Controller\HomeController;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
@@ -26,6 +27,11 @@ $router->group('', function (Router $router) use ($app) {
     $router->get('/register', [AuthController::class, 'register']);
     $router->post('/register', [AuthController::class, 'doRegister']);
     $router->post('logout', [AuthController::class, 'logout']);
+
+    $router->group('/commandes', function (Router $router) {
+        $router->get('/creer', [CommandeController::class, 'creer']);
+        $router->post('/creer', [CommandeController::class, 'enregistrer']);
+    }, [AuthMiddleware::class]);
 
     
    $router->group('/clients', function (Router $router) use ($app) {

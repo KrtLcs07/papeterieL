@@ -49,8 +49,8 @@ class AuthController
         }
         
         $userModel = new Utilisateur($this->db);
-        $user = $userModel->eq('email', $email)->findOne();
-        if (!$user || !password_verify($password, $user->mot_de_passe)) {
+        $user = $userModel->eq('email', $email)->first();
+        if (!$user->isHydrated() || !password_verify($password, $user->mot_de_passe)) {
             $this->afficherLogin($email, 'Email ou mot de passe incorrect.');
             return;
         }
@@ -95,8 +95,8 @@ class AuthController
 
         $userModel = new Utilisateur($this->db);
         /** @var Utilisateur $existingUser */
-        $existingUser = $userModel->eq('email', $email)->findOne();
-        if ($existingUser->exists()) {
+        $existingUser = $userModel->eq('email', $email)->first();
+        if ($existingUser->isHydrated()) {
             $this->afficherRegister($email, 'Cet email est déjà utilisé.');
             return;
         }
