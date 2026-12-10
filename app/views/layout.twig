@@ -5,83 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}FlightPHP Skeleton{% endblock %}</title>
     <style nonce="{{ csp_nonce }}">
-        :root {
-            --bg: #0f1419;
-            --panel: #1a2332;
-            --text: #e7ecf3;
-            --muted: #8b9bb4;
-            --accent: #3d8bfd;
-            --border: #2a3548;
-        }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            min-height: 100vh;
-        }
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        header {
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 1.5rem;
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-            background: var(--panel);
-        }
-        header .brand { font-weight: 700; letter-spacing: 0.02em; }
-        header nav { display: flex; flex: 1; gap: 1rem; align-items: center; font-size: 0.95rem; }
-        header nav form { margin: 0 0 0 auto; }
-        header nav button {
-            padding: 0.45rem 0.75rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            background: transparent;
-            color: var(--text);
-            cursor: pointer;
-        }
-        header nav button:hover { background: var(--border); }
-        main { max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; }
-        .card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        h1 { margin-top: 0; font-size: 1.75rem; }
-        .muted { color: var(--muted); font-size: 0.9rem; }
-        ul.posts { list-style: none; padding: 0; margin: 0; }
-        ul.posts li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
-        ul.posts li:last-child { border-bottom: none; }
-        code {
-            background: #0b1018;
-            padding: 0.15rem 0.4rem;
-            border-radius: 4px;
-            font-size: 0.9em;
-        }
-        .ok { color: #22c55e; }
-.erreur { color: #ef4444; }
+:root { --noir:#111111; --accent:#1d4ed8; --accent-fonce:#1e40af; --fond:#f6f7f9;
+        --blanc:#ffffff; --gris:#555555; --bordure:#e3e5e8; --ok:#15803d; --danger:#b91c1c; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui, "Segoe UI", Roboto, sans-serif; font-size:15px; line-height:1.5; background:var(--fond); color:var(--noir); }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+header { background:var(--noir); display:flex; flex-wrap:wrap; align-items:center; gap:2rem; padding:0.7rem 2rem; }
+header .brand { display:flex; align-items:center; gap:0.6rem; color:var(--blanc); font-weight:800; letter-spacing:0.08em; text-transform:uppercase; }
+header .brand img { width:30px; height:30px; }
+header nav { display:flex; flex:1; flex-wrap:wrap; align-items:center; gap:0.25rem; }
+header nav a { color:#d9d9d9; padding:0.4rem 0.75rem; border-radius:6px; }
+header nav a:hover { background:#2a2a2a; color:var(--blanc); text-decoration:none; }
+header nav form { margin:0 0 0 auto; }
+
+main { max-width:920px; margin:2.5rem auto; padding:0 1rem; }
+.card { background:var(--blanc); border:1px solid var(--bordure); border-radius:12px; padding:2rem; margin-bottom:1rem; box-shadow:0 4px 16px rgba(0,0,0,0.05); overflow-x:auto; }
+h1 { margin:0 0 1.25rem; font-size:1.5rem; }
+h2 { margin:2rem 0 1rem; font-size:1.15rem; }
+.muted { color:var(--gris); font-size:0.85rem; margin-top:0; }
+
+input, select, textarea { height:40px; padding:0 0.75rem; margin:0.25rem 0.5rem 0.25rem 0; border:1px solid #b8bcc2; border-radius:8px; font:inherit; background:var(--blanc); max-width:100%; }
+textarea { height:auto; padding:0.6rem 0.75rem; }
+input:focus, select:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+p > label > input, p > label > select { width:360px; margin-top:0.3rem; }
+
+button { height:40px; padding:0 1.1rem; border:1px solid var(--accent); border-radius:8px; background:var(--accent); color:var(--blanc); font:inherit; font-weight:600; cursor:pointer; }
+button:hover { background:var(--accent-fonce); }
+button:disabled { opacity:0.6; cursor:wait; }
+.btn-secondaire { background:var(--blanc); color:var(--accent); }
+.btn-secondaire:hover { background:#eef2ff; }
+.btn-danger { background:var(--danger); border-color:var(--danger); }
+.btn-danger:hover { background:#991b1b; }
+header nav button { height:34px; background:transparent; border-color:#666; }
+header nav button:hover { background:#2a2a2a; }
+
+table { width:100%; border-collapse:collapse; margin-top:1.25rem; }
+th { text-align:left; padding:0.7rem 0.75rem; font-size:0.8rem; text-transform:uppercase; color:var(--gris); border-bottom:2px solid var(--noir); }
+td { padding:0.7rem 0.75rem; border-bottom:1px solid var(--bordure); }
+tr:hover td { background:#f9fafb; }
+
+.ok, .erreur { font-weight:600; }
+p.ok { color:var(--ok); background:#ecfdf3; padding:0.7rem 1rem; border-radius:8px; }
+.erreur { color:var(--danger); }
+p.erreur { background:#fef2f2; padding:0.7rem 1rem; border-radius:8px; }
+
+/* Connexion et inscription */
+.card:has(.form-group) { max-width:400px; margin:0 auto; }
+.card:has(.form-group) h1 { text-align:center; }
+.form-group { margin-bottom:1rem; }
+.form-group label { display:block; margin-bottom:0.3rem; font-weight:600; }
+.form-group input { width:100%; margin:0; }
+.card:has(.form-group) button { width:100%; margin-bottom:0.75rem; }
+.card:has(.form-group) form > a { display:block; text-align:center; }
+
+@media (max-width:600px) {
+  header { padding:0.7rem 1rem; gap:0.75rem; }
+  header nav form { margin:0; }
+  main { margin:1rem auto; }
+  .card { padding:1.1rem; }
+  input, select, p > label > input, p > label > select { width:100%; }
+}
     </style>
     {% block head %}{% endblock %}
 </head>
 
 <body>
     <header>
-        <div class="brand">PapeterieL</div>
+        <div class="brand"><img src="{{ base_url }}images/logo.svg" alt=""> Papeterie L</div>
         <nav>
-            <a href="{{ base_url }}clients">Clients</a>
-            <a href="{{ base_url }}produits">Produits</a>
-            <a href="{{ base_url }}profil">Mon profil</a>
-            <a href="{{ base_url }}">Home</a>
-            <a href="{{ base_url }}posts">Posts</a>
-            <a href="{{ base_url }}api/posts">API</a>
-            <a href="{{ base_url }}commandes/creer">Créer une commande</a>
-            {% if auth_user is not null and auth_user.role in ['manager', 'gestionnaire', 'admin', 'administrateur'] %}
-                <a href="{{ base_url }}dashboard">Tableau de bord</a>
+            {% if auth_user is not null %}
+                <a href="{{ base_url }}clients">Clients</a>
+                <a href="{{ base_url }}produits">Produits</a>
+                <a href="{{ base_url }}commandes/creer">Créer une commande</a>
+                <a href="{{ base_url }}profil">Mon profil</a>
             {% endif %}
             {% if auth_user is not null and auth_user.role == 'utilisateur' %}
                 <a href="{{ base_url }}commandes/mes-brouillons">Mes brouillons</a>

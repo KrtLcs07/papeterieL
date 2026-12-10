@@ -100,7 +100,7 @@ Résultat attendu : réponse HTTP 403 avec le message « Vous ne pouvez pas cons
 | --------------------------------------------------------------------- | ---- | ---------- | -------------------------------------- |
 | Tri par colonne sur l'ensemble des données (côté serveur)             | [x]  | 09/12/2026 | ETU 1 et ETU 2                         |
 | Recherche textuelle avec délai de déclenchement                       | [x]  | 09/12/2026 | ETU 1 et ETU 2                         |
-| Filtres (statut, date, catégorie)                                     | [ ]  | 10/12/2026 | ETU 1                                  |
+| Filtres (statut, date, catégorie)                                     | [x]  | 10/12/2026 | ETU 1                                  |
 | Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x]  | 09/12/2026 | ETU 1 et ETU 2                         |
 | Message clair quand aucun résultat ne correspond                      | [x]  | 09/12/1016 | ETU 2                                  |
 
