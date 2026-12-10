@@ -79,9 +79,7 @@ class DashboardController
         $dailyRevenue = [];
         foreach ($dailyRows as $row) {
             $day = $row instanceof Collection ? $row['jour'] : ($row['jour'] ?? null);
-            $amount = $row instanceof Collection
-                ? $row['chiffre_affaires']
-                : ($row['chiffre_affaires'] ?? null);
+            $amount = $row instanceof Collection ? $row['chiffre_affaires'] : ($row['chiffre_affaires'] ?? null);
             if (is_string($day) && is_numeric($amount)) {
                 $dailyRevenue[$day] = (float) $amount;
             }
