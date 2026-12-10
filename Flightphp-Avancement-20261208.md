@@ -70,24 +70,27 @@ Chaque produit référence sa catégorie par une clé étrangère `id_categorie`
 
 ## Étape 2 : Commandes et lignes de commande
 
-| Fonction                                                                  | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-| ------------------------------------------------------------------------- | ---- | ---- | -------------------------------------- |
-| Tables `Order` et `OrderLine` ajoutées au schéma                          | [ ]  | …    | …                                      |
-| Création d'une commande avec plusieurs lignes                             | [ ]  | …    | …                                      |
-| Prix unitaire copié dans la ligne (`unit_price`)                          | [ ]  | …    | …                                      |
-| Total de la commande recalculé à chaque modification des lignes           | [ ]  | …    | …                                      |
-| Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ]  | …    | …                                      |
-| Liste et détail d'une commande avec le client et les lignes               | [ ]  | …    | …                                      |
-| Un utilisateur ne modifie que ses propres commandes                       | [ ]  | …    | …                                      |
-| Annulation d'une commande par le gestionnaire                             | [ ]  | …    | …                                      |
+| Fonction                                                                  | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ------------------------------------------------------------------------- | ---- | ---------- | -------------------------------------- |
+| Tables `Order` et `OrderLine` ajoutées au schéma                          | [x]  | 10/12/2026 | ETU 1                                  |
+| Création d'une commande avec plusieurs lignes                             | [x]  | 10/12/2026 | ETU 1                                  |
+| Prix unitaire copié dans la ligne (`unit_price`)                          | [x]  | 10/12/2026 | ETU 1                                  |
+| Total de la commande recalculé à chaque modification des lignes           | [x]  | 10/12/2026 | ETU 1                                  |
+| Statuts (draft, validated, delivered, cancelled) et changements de statut | [x]  | 10/12/2026 | ETU 1                                  |
+| Liste et détail d'une commande avec le client et les lignes               | [x]  | 10/12/2026 | ETU 1                                  |
+| Un utilisateur ne modifie que ses propres commandes                       | [x]  | 10/12/2026 | ETU 1                                  |
+| Annulation d'une commande par le gestionnaire                             | [x]  | 10/12/2026 | ETU 1                                  |
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
 
-…
+Pour chaque ligne, le serveur lit le prix actuel du produit, le multiplie par la quantité, puis additionne les sous-totaux via js.
+Le total est recalculé côté serveur et enregistré sur la commande; il ne dépend donc pas du total affiché par le navigateur via js.
+Le prix unitaire est copié dans la ligne pour conserver le prix appliqué au moment de la commande, même si le prix change ensuite.
 
 **Test réalisé pour vérifier la règle des droits (exemple : un utilisateur ouvre la commande d'un autre) et résultat :**
 
-…
+Exemple de test manuel à réaliser : connecté comme utilisateur B, ouvrir `/commandes/42/confirmation`, une commande créée par l'utilisateur A.
+Résultat attendu : réponse HTTP 403 avec le message « Vous ne pouvez pas consulter cette commande »; aucune donnée de commande n'est affichée.
 
 ---
 
@@ -153,20 +156,29 @@ Un client ou un produit qui a des commandes ne peut pas être supprimé définit
 ## Étape 6 : Tableau de bord
 | Fonction                                                                          | Fait                        | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 | --------------------------------------------------------------------------------- | --------------------------- | ---- | -------------------------------------- |
-| Commandes du jour (nombre de commandes créées aujourd'hui)                        | `Bloqué` : attend l'étape 2 | …    | …                                      |
-| Chiffre d'affaires (somme des commandes validées ou livrées)                      | `Bloqué` : attend l'étape 2 | …    | …                                      |
-| Commandes en attente (statut `validee`, pas encore livrées)                       | `Bloqué` : attend l'étape 2 | …    | …                                      |
-| Choix de la période (7, 30 ou 90 jours)                                           | `Bloqué` : attend l'étape 2 | …    | …                                      |
-| Graphique d'évolution : barres par jour, en SVG                                   | `Bloqué` : attend l'étape 2 | …    | …                                      |
-| Totaux identiques à ceux des listes (mêmes statuts, commandes supprimées exclues) | `Bloqué` : attend l'étape 2 | …    | …                                      |
+| Commandes du jour (nombre de commandes créées aujourd'hui)                        | Fait                        | À renseigner | À renseigner                    |
+| Chiffre d'affaires (somme des commandes validées ou livrées)                      | Fait                        | À renseigner | À renseigner                    |
+| Commandes en attente (statut `validee`, pas encore livrées)                       | Fait                        | À renseigner | À renseigner                    |
+| Choix de la période (7, 30 ou 90 jours)                                           | Fait                        | À renseigner | À renseigner                    |
+| Graphique d'évolution : barres par jour, en SVG                                   | Fait                        | À renseigner | À renseigner                    |
+| Totaux identiques à ceux des listes (mêmes statuts, commandes supprimées exclues) | Fait                        | À renseigner | À renseigner                    |
 
-**Type de graphique choisi et justification :** …
+**Type de graphique choisi et justification :** barres SVG avec une barre par jour, pour comparer rapidement le chiffre d'affaires quotidien sans dépendance JavaScript externe.
 
 **Requête SQL principale du tableau de bord (à coller) :**
 
 ```sql
-…
+SELECT date(date_commande) AS jour, COALESCE(SUM(total), 0) AS chiffre_affaires
+FROM commandes
+WHERE date_suppression IS NULL
+  AND statut IN ('validee', 'livree')
+  AND date(date_commande) >= :date_debut
+  AND date(date_commande) < :date_fin_exclusive
+GROUP BY date(date_commande)
+ORDER BY jour ASC;
 ```
+
+Les paramètres sont liés à la requête ; les dates sont générées depuis la période choisie. Le chiffre d'affaires et le graphique couvrent les commandes validées ou livrées de la période, les commandes du jour couvrent tous les statuts, et les commandes en attente comptent toutes les commandes validées non livrées, sans limite de période. Toutes les métriques excluent les commandes supprimées logiquement.
 
 ---
 
