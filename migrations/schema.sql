@@ -35,7 +35,7 @@ CREATE TABLE produits (
 
 CREATE TABLE commandes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    id_client INTEGER NOT NULL,
+    id_client INTEGER,
     id_utilisateur INTEGER NOT NULL,
     date_commande TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     statut TEXT NOT NULL DEFAULT 'brouillon',

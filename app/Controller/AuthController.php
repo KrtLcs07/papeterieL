@@ -29,32 +29,44 @@ class AuthController
         $this->afficherLogin('');
     }
 
-    private function afficherLogin(string $email, string $error = '', string $message = ''): void
+    /**
+     * @param array<string, string> $erreurs
+     */
+    private function afficherLogin(string $email, array $erreurs = []): void
     {
         $this->app->render('auth/login', [
             'email' => $email,
-            'error' => $error,
-            'message' => $message,
+            'erreurs' => $erreurs,
         ]);
     }
 
     public function login():void
     {
-        $email = $this->app->request()->data->email ?? '';
-        $password = $this->app->request()->data->password ?? '';
+        $request = $this->app->request()->data;
+        $email = trim($this->valeurFormulaire($request->email ?? ''));
+        $password = $this->valeurFormulaire($request->password ?? '');
+        $erreurs = [];
 
-        if (empty($email) || empty($password)) {
-            $this->afficherLogin($email, 'Veuillez remplir tous les champs.');
+        if ($email === '') {
+            $erreurs['email'] = 'L’adresse e-mail est obligatoire.';
+        } elseif (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            $erreurs['email'] = 'Saisissez une adresse e-mail valide.';
+        }
+        if ($password === '') {
+            $erreurs['password'] = 'Le mot de passe est obligatoire.';
+        }
+
+        if ($erreurs !== []) {
+            $this->afficherLogin($email, $erreurs);
             return;
         }
         
         $userModel = new Utilisateur($this->db);
-        /** @var Utilisateur $user */
-
         $user = $userModel->eq('email', $email)->first();
-        // var_dump($user->nom);
-        if (!$user->exists() || !password_verify($password, $user->mot_de_passe)) {
-            $this->afficherLogin($email, 'Email ou mot de passe incorrect.');
+        if (!$user->isHydrated() || !password_verify($password, $user->mot_de_passe)) {
+            $this->afficherLogin($email, [
+                'password' => 'Adresse e-mail ou mot de passe incorrect.',
+            ]);
             return;
         }
 
@@ -67,7 +79,7 @@ class AuthController
             'role' => $user->role,
         ];
 
-        $this->app->redirect('/clients');
+        $this->app->redirect($user->role === 'manager' ? '/commandes' : '/clients');
     }
 
     public function register(): void
@@ -75,32 +87,60 @@ class AuthController
         $this->afficherRegister('', '', '');
     }
 
-    private function afficherRegister(string $email, string $error = '', string $message = ''): void
+    /**
+     * @param array<string, string> $erreurs
+     */
+    private function afficherRegister(
+        string $nom,
+        string $prenom,
+        string $email,
+        array $erreurs = []
+    ): void
     {
         $this->app->render('auth/register', [
+            'nom' => $nom,
+            'prenom' => $prenom,
             'email' => $email,
-            'error' => $error,
-            'message' => $message,
+            'erreurs' => $erreurs,
         ]);
     }
 
     public function doRegister(): void
     {
-        $email = $this->app->request()->data->email ?? '';
-        $password = $this->app->request()->data->password ?? '';
-        $nom = $this->app->request()->data->nom ?? '';
-        $prenom = $this->app->request()->data->prenom ?? '';
+        $request = $this->app->request()->data;
+        $email = trim($this->valeurFormulaire($request->email ?? ''));
+        $password = $this->valeurFormulaire($request->password ?? '');
+        $nom = trim($this->valeurFormulaire($request->nom ?? ''));
+        $prenom = trim($this->valeurFormulaire($request->prenom ?? ''));
+        $erreurs = [];
 
-        if (empty($nom) || empty($prenom) || empty($email) || empty($password)) {
-            $this->afficherRegister($email, 'Veuillez remplir tous les champs.');
+        if ($nom === '') {
+            $erreurs['nom'] = 'Le nom est obligatoire.';
+        }
+        if ($prenom === '') {
+            $erreurs['prenom'] = 'Le prénom est obligatoire.';
+        }
+        if ($email === '') {
+            $erreurs['email'] = 'L’adresse e-mail est obligatoire.';
+        } elseif (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            $erreurs['email'] = 'Saisissez une adresse e-mail valide.';
+        }
+        if ($password === '') {
+            $erreurs['password'] = 'Le mot de passe est obligatoire.';
+        }
+
+        if ($erreurs !== []) {
+            $this->afficherRegister($nom, $prenom, $email, $erreurs);
             return;
         }
 
         $userModel = new Utilisateur($this->db);
         /** @var Utilisateur $existingUser */
-        $existingUser = $userModel->eq('email', $email)->findOne();
-        if ($existingUser->exists()) {
-            $this->afficherRegister($email, 'Cet email est déjà utilisé.');
+        $existingUser = $userModel->eq('email', $email)->first();
+        if ($existingUser->isHydrated()) {
+            $this->afficherRegister($nom, $prenom, $email, [
+                'email' => 'Cette adresse e-mail est déjà utilisée.',
+            ]);
             return;
         }
 
@@ -124,8 +164,25 @@ class AuthController
         $this->app->redirect('/clients');
     }
 
+    private function valeurFormulaire(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
+    }
+
     public function logout() : void
     {
+        $submittedToken = $this->app->request()->data->logout_csrf_token ?? null;
+        $expectedToken = $_SESSION['logout_csrf_token'] ?? null;
+
+        if (
+            !is_string($submittedToken)
+            || !is_string($expectedToken)
+            || !hash_equals($expectedToken, $submittedToken)
+        ) {
+            $this->app->halt(403, 'Jeton de déconnexion invalide.');
+            return;
+        }
+
         session_destroy();
         $this->app->redirect('/login');
     }
