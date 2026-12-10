@@ -8,7 +8,7 @@ use flight\ActiveRecord;
 
 /**
  * @property int         $id
- * @property int         $id_client
+ * @property int|null    $id_client
  * @property int         $id_utilisateur
  * @property string      $date_commande
  * @property string      $statut

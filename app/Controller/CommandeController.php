@@ -11,7 +11,6 @@ use App\Model\Produit;
 use flight\ActiveRecord;
 use flight\database\SimplePdo;
 use flight\Engine;
-use flight\Session;
 use Throwable;
 
 class CommandeController
@@ -22,17 +21,13 @@ class CommandeController
     /** @var SimplePdo */
     private $db;
 
-    /** @var Session */
-    private $session;
-
     /**
      * @param Engine $app
      */
-    public function __construct(Engine $app, SimplePdo $db, Session $session)
+    public function __construct(Engine $app, SimplePdo $db)
     {
         $this->app = $app;
         $this->db = $db;
-        $this->session = $session;
     }
 
     public function creer(): void
@@ -48,7 +43,7 @@ class CommandeController
     public function enregistrer(): void
     {
         $request = $this->app->request()->data;
-        $user = $this->session->get('user');
+        $user = $_SESSION['user'] ?? null;
         $userId = is_array($user) ? $this->entierPositif($user['id'] ?? null) : null;
 
         if ($userId === null) {
@@ -58,7 +53,8 @@ class CommandeController
 
         $lignesSaisies = $request->lignes ?? [];
         $lignesFormulaire = $this->normaliserLignes($lignesSaisies);
-        $selectedClient = $this->entierPositif($request->id_client ?? null) ?? 0;
+        $clientSaisi = $request->id_client ?? '';
+        $selectedClient = $clientSaisi === '' ? null : $this->entierPositif($clientSaisi);
         $erreurs = [];
 
         if (!$this->jetonCsrfValide($request->csrf_token ?? null)) {
@@ -68,9 +64,9 @@ class CommandeController
             return;
         }
 
-        if ($selectedClient < 1) {
-            $erreurs['client'] = 'Veuillez choisir un client.';
-        } else {
+        if ($clientSaisi !== '' && $selectedClient === null) {
+            $erreurs['client'] = 'Le client sélectionné est invalide.';
+        } elseif ($selectedClient !== null) {
             $client = new Client($this->db);
             $client->find($selectedClient);
             if (!$client->isHydrated() || $client->date_suppression !== null) {
@@ -159,7 +155,7 @@ class CommandeController
      */
     private function afficherFormulaire(
         array $erreurs,
-        int $selectedClient,
+        ?int $selectedClient,
         array $lignes,
         string $succes = ''
     ): void {
@@ -237,10 +233,10 @@ class CommandeController
 
     private function jetonCsrf(): string
     {
-        $jeton = $this->session->get('commande_csrf_token');
+        $jeton = $_SESSION['commande_csrf_token'] ?? '';
         if (!is_string($jeton) || $jeton === '') {
             $jeton = bin2hex(random_bytes(32));
-            $this->session->set('commande_csrf_token', $jeton);
+            $_SESSION['commande_csrf_token'] = $jeton;
         }
 
         return $jeton;
@@ -248,7 +244,7 @@ class CommandeController
 
     private function jetonCsrfValide(mixed $jeton): bool
     {
-        $jetonAttendu = $this->session->get('commande_csrf_token');
+        $jetonAttendu = $_SESSION['commande_csrf_token'] ?? null;
 
         return is_string($jeton)
             && is_string($jetonAttendu)
