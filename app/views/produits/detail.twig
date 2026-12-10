@@ -4,7 +4,9 @@
 
 {% block body %}
 <div class="card">
+    <p class="muted"><a href="{{ base_url }}produits">Produits</a> › {{ produit.nom }}</p>
     <h1>{{ produit.nom }}</h1>
+    {% if succes == 'modifie' %}<p class="ok">Produit modifié.</p>{% endif %}
     {% if erreur == 'lie' %}<p class="erreur">Suppression impossible : ce produit est lié à des commandes.</p>{% endif %}
     <p>Catégorie : {{ produit.categorie }}</p>
     <p>Prix : {{ produit.prix }}</p>
@@ -14,7 +16,7 @@
     <p><a href="{{ base_url }}produits/{{ produit.id }}/supprimer">Supprimer</a></p>
     {% if user.role == 'admin' %}
     <form method="post" action="{{ base_url }}produits/{{ produit.id }}/supprimer-definitivement"
-          onsubmit="return confirm('Supprimer DÉFINITIVEMENT ce produit ? Cette action est irréversible.');">
+        data-confirm="Supprimer DÉFINITIVEMENT ce produit ? Cette action est irréversible.">
         <button type="submit">Supprimer définitivement</button>
     </form>
     {% endif %}

@@ -1,0 +1,56 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block body %}
+<div class="card">
+    <p class="muted">Mon compte › Mon profil</p>
+    <h1>Mon profil</h1>
+    {% if succes == 'modifie' %}<p class="ok">Profil modifié.</p>{% endif %}
+    {% if succes == 'mdp' %}<p class="ok">Mot de passe modifié.</p>{% endif %}
+    <form method="post" action="{{ base_url }}profil">
+        <p>
+            <label>Nom *<br>
+                <input type="text" name="nom" maxlength="100" value="{{ profil.nom }}">
+            </label>
+            {% if erreurs.nom is defined %}<br><strong class="erreur">{{ erreurs.nom }}</strong>{% endif %}
+        </p>
+        <p>
+            <label>Prénom *<br>
+                <input type="text" name="prenom" maxlength="100" value="{{ profil.prenom }}">
+            </label>
+            {% if erreurs.prenom is defined %}<br><strong class="erreur">{{ erreurs.prenom }}</strong>{% endif %}
+        </p>
+        <p>
+            <label>Email *<br>
+                <input type="text" name="email" maxlength="150" value="{{ profil.email }}">
+            </label>
+            {% if erreurs.email is defined %}<br><strong class="erreur">{{ erreurs.email }}</strong>{% endif %}
+        </p>
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <h2>Changer le mot de passe</h2>
+    <form method="post" action="{{ base_url }}profil/mot-de-passe">
+        <p>
+            <label>Mot de passe actuel *<br>
+                <input type="password" name="ancien" autocomplete="current-password">
+            </label>
+            {% if erreurs_mdp.ancien is defined %}<br><strong class="erreur">{{ erreurs_mdp.ancien }}</strong>{% endif %}
+        </p>
+        <p>
+            <label>Nouveau mot de passe *<br>
+                <input type="password" name="nouveau" autocomplete="new-password">
+            </label>
+            {% if erreurs_mdp.nouveau is defined %}<br><strong class="erreur">{{ erreurs_mdp.nouveau }}</strong>{% endif %}
+        </p>
+        <p>
+            <label>Confirmer le nouveau mot de passe *<br>
+                <input type="password" name="confirmation" autocomplete="new-password">
+            </label>
+            {% if erreurs_mdp.confirmation is defined %}<br><strong class="erreur">{{ erreurs_mdp.confirmation }}</strong>{% endif %}
+        </p>
+        <button type="submit">Changer le mot de passe</button>
+    </form>
+</div>
+{% endblock %}

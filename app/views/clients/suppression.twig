@@ -4,6 +4,7 @@
 
 {% block body %}
 <div class="card">
+    <p class="muted"><a href="{{ base_url }}clients">Clients</a> › Supprimer</p>
     <h1>Supprimer ce client ?</h1>
     <p>{{ client.nom }} {{ client.prenom }}</p>
     <form method="post" action="{{ base_url }}clients/{{ client.id }}/supprimer">

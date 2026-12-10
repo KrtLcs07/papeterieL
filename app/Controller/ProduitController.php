@@ -95,6 +95,7 @@ public function detail(string $id): void
         'produit' => $produit->getData(),
         'user' => \App\Security\AccessControl::currentUser(),
         'erreur' => (string) ($this->app->request()->query->erreur ?? ''),
+        'succes' => (string) ($this->app->request()->query->succes ?? ''),
     ]);
 }
 public function creer(): void
@@ -129,7 +130,7 @@ public function enregistrer(): void
     $produit->id_categorie = (int) $donnees['id_categorie'];
     $produit->insert();
 
-    $this->app->redirect('/produits');
+    $this->app->redirect('/produits?succes=ajoute');
 }
 /**
  * @param array<string,string> $donnees
@@ -205,7 +206,7 @@ public function mettreAJour(string $id): void
     $produit->id_categorie = (int) $donnees['id_categorie'];
     $produit->save();
 
-    $this->app->redirect('/produits/' . (int) $id);
+    $this->app->redirect('/produits/' . (int) $id . '?succes=modifie');
 }
 
 public function confirmerSuppression(string $id): void

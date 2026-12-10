@@ -146,15 +146,14 @@ Un client ou un produit qui a des commandes ne peut pas être supprimé définit
 ---
 
 ## Étape 6 : Tableau de bord
-
-| Fonction                                 | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-| ---------------------------------------- | ---- | ---- | -------------------------------------- |
-| Commandes du jour                        | [ ]  | …    | …                                      |
-| Chiffre d'affaires                       | [ ]  | …    | …                                      |
-| Commandes en attente                     | [ ]  | …    | …                                      |
-| Choix de la période                      | [ ]  | …    | …                                      |
-| Graphique d'évolution adapté à la donnée | [ ]  | …    | …                                      |
-| Totaux identiques à ceux des listes      | [ ]  | …    | …                                      |
+| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| -------- | ---- | ---- | -------------------------------------- |
+| Commandes du jour (nombre de commandes créées aujourd'hui) | `Bloqué` : attend l'étape 2 | … | … |
+| Chiffre d'affaires (somme des commandes validées ou livrées) | `Bloqué` : attend l'étape 2 | … | … |
+| Commandes en attente (statut `validee`, pas encore livrées) | `Bloqué` : attend l'étape 2 | … | … |
+| Choix de la période (7, 30 ou 90 jours) | `Bloqué` : attend l'étape 2 | … | … |
+| Graphique d'évolution : barres par jour, en SVG | `Bloqué` : attend l'étape 2 | … | … |
+| Totaux identiques à ceux des listes (mêmes statuts, commandes supprimées exclues) | `Bloqué` : attend l'étape 2 | … | … |
 
 **Type de graphique choisi et justification :** …
 
@@ -168,12 +167,12 @@ Un client ou un produit qui a des commandes ne peut pas être supprimé définit
 
 ## Étape 7 : Profil et paramètres
 
-- [ ] Modification du nom et de l'e-mail
-- [ ] Changement de mot de passe avec saisie de l'ancien
-- [ ] Aucun champ « rôle » accepté dans une requête de profil
-- [ ] Test réalisé pour vérifier que le rôle ne peut pas être modifié depuis le profil
+- [x] Modification du nom et de l'e-mail
+- [x] Changement de mot de passe avec saisie de l'ancien
+- [x] Aucun champ « rôle » accepté dans une requête de profil
+- [x] Test réalisé pour vérifier que le rôle ne peut pas être modifié depuis le profil
 
-**Résultat du test :** …
+**Résultat du test :** on envoie un champ role=admin dans les requêtes du profil et du mot de passe (test PHPUnit ProfilControllerTest). Le rôle en base reste utilisateur dans les deux cas.
 
 ---
 
@@ -181,11 +180,11 @@ Un client ou un produit qui a des commandes ne peut pas être supprimé définit
 
 - [ ] Fil d'Ariane sur les écrans de détail et de formulaire
 - [ ] Retour arrière et rafraîchissement sans perte de contexte
-- [ ] Message de succès et d'erreur après chaque action
-- [ ] Indicateur de chargement ou retour visuel après une action
-- [ ] État « liste vide » avec consigne
-- [ ] Aucune trace technique affichée à l'utilisateur
-- [ ] Messages accompagnés d'un texte ou d'une icône, pas seulement de la couleur
+- [x] Message de succès et d'erreur après chaque action
+- [x] Indicateur de chargement ou retour visuel après une action
+- [x] État « liste vide » avec consigne
+- [x] Aucune trace technique affichée à l'utilisateur
+- [x] Messages accompagnés d'un texte ou d'une icône, pas seulement de la couleur
 
 **Écrans testés avec le bouton « retour » du navigateur et le rafraîchissement :** …
 

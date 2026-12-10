@@ -4,6 +4,7 @@
 
 {% block body %}
 <div class="card">
+    <p class="muted"><a href="{{ base_url }}produits">Produits</a> › {{ titre }}</p>
     <h1>{{ titre }}</h1>
     <form method="post" action="{{ base_url }}{{ action }}">
         <p>
@@ -16,7 +17,7 @@
             <label>Description<br>
                 <input type="text" name="description" maxlength="500" value="{{ produit.description }}">
             </label>
-            {% if erreurs.description is defined %}
+            {% if erreurs.description is defined %}<br><strong class="erreur">{{ erreurs.description }}</strong>{% endif %}
         </p>
         <p>
             <label>Prix *<br>

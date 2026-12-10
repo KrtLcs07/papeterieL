@@ -9,7 +9,10 @@ use PHPUnit\Framework\TestCase;
 
 class ValidationClientTest extends TestCase
 {
-    /** @return array<string,string> */
+    /**
+     * @param array<string,string> $surcharge
+     * @return array<string,string>
+     */
     private function donnees(array $surcharge = []): array
     {
         return array_merge([

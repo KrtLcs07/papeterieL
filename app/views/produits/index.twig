@@ -5,6 +5,7 @@
 {% block body %}
 <div class="card">
     <h1>Produits</h1>
+    {% if succes == 'ajoute' %}<p class="ok">Produit ajouté.</p>{% endif %}
     {% if succes == 'supprime' %}<p class="ok">Produit supprimé.</p>{% endif %}
     {% if succes == 'definitif' %}<p class="ok">Produit supprimé définitivement.</p>{% endif %}
      <p><a href="{{ base_url }}produits/creer">Nouveau produit</a></p>
@@ -34,13 +35,13 @@
     </select>
 
     {% if produits is empty %}
-       {% if q != '' or categorie > 0 %}
+    {% if q != '' or categorie > 0 %}
         <p role="status">Aucun résultat pour ces critères. <a href="{{ base_url }}produits">Effacer la recherche et les filtres</a></p>
     {% else %}
-        <p>Aucun produit pour le moment.</p>
+        <p>Aucun produit pour le moment. Cliquez sur « Nouveau produit » pour en ajouter un.</p>
     {% endif %}
     {% else %}
-  
+
         <table>
             <tr><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Stock</th></tr>
             {% for p in produits %}

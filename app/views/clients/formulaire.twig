@@ -4,9 +4,10 @@
 
 {% block body %}
 <div class="card">
+    <p class="muted"><a href="{{ base_url }}clients">Clients</a> › {{ titre }}</p>
     <h1>{{ titre }}</h1>
 <form method="post" action="{{ base_url }}{{ action }}">
-       <p>
+    <p>
     <label>Nom *<br>
         <input type="text" name="nom" maxlength="100" value="{{ client.nom }}">
     </label>

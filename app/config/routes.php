@@ -15,9 +15,12 @@ use App\Controller\HomeController;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Controller\ClientController;
 use App\Controller\ProduitController;
+use App\Controller\ProfilController;
 
 $router->group('', function (Router $router) use ($app) {
-    $router->get('/', [HomeController::class, 'index']);
+    $router->get('/', function () use ($app) {
+        $app->redirect('/login');
+    });
 
     $router->get('/login', [AuthController::class, 'index']);
     $router->post('/login', [AuthController::class, 'login']);
@@ -58,4 +61,10 @@ $router->group('', function (Router $router) use ($app) {
             $router->post('/@id:[0-9]+/supprimer-definitivement', [ProduitController::class, 'supprimerDefinitivement']);
         }, [new AuthMiddleware($app, ['admin'])]);
     }, [new AuthMiddleware($app, ['utilisateur', 'gestionnaire', 'admin'])]);
+
+    $router->group('/profil', function (Router $router) {
+        $router->get('', [ProfilController::class, 'afficher']);
+        $router->post('', [ProfilController::class, 'enregistrer']);
+        $router->post('/mot-de-passe', [ProfilController::class, 'changerMotDePasse']);
+    }, [new AuthMiddleware($app)]);
 }, [SecurityHeadersMiddleware::class]);

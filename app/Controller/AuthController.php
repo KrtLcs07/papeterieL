@@ -52,7 +52,7 @@ class AuthController
         /** @var Utilisateur $user */
 
         $user = $userModel->eq('email', $email)->first();
-        var_dump($user->nom);
+        // var_dump($user->nom);
         if (!$user->exists() || !password_verify($password, $user->mot_de_passe)) {
             $this->afficherLogin($email, 'Email ou mot de passe incorrect.');
             return;
