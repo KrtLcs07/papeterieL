@@ -26,7 +26,7 @@ $router->group('', function (Router $router) use ($app) {
 
     $router->get('/register', [AuthController::class, 'register']);
     $router->post('/register', [AuthController::class, 'doRegister']);
-    $router->post('logout', [AuthController::class, 'logout']);
+    $router->post('/logout', [AuthController::class, 'logout']);
 
     $router->group('/commandes', function (Router $router) use ($app) {
         $router->get('/creer', [CommandeController::class, 'creer']);
