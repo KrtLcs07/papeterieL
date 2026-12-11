@@ -12,6 +12,7 @@ use App\Middleware\AuthMiddleware;
 use App\Middleware\EmailVerifieMiddleware;
 use flight\net\Router;
 use App\Controller\AdminController;
+use App\Controller\CorbeilleController;
 use App\Controller\AuthController;
 use App\Controller\CommandeController;
 use App\Controller\DashboardController;
@@ -104,6 +105,12 @@ $router->group('', function (Router $router) use ($app) {
         $router->get('', [VerificationEmailController::class, 'attente']);
         $router->post('', [VerificationEmailController::class, 'renvoyer']);
     }, [new AuthMiddleware($app)]);
+    $router->group('/corbeille', function (Router $router) {
+        $router->get('', [CorbeilleController::class, 'index']);
+        $router->post('/@type:[a-z]+/@id:[0-9]+/restaurer', [CorbeilleController::class, 'restaurer']);
+        $router->post('/@type:[a-z]+/@id:[0-9]+/supprimer', [CorbeilleController::class, 'supprimer']);
+    }, [new AuthMiddleware($app, ['administrateur'])]);
+
     $router->group('/admin', function (Router $router) {
         $router->get('/utilisateurs', [AdminController::class, 'utilisateurs']);
         $router->post('/utilisateurs/@id:[0-9]+/role', [AdminController::class, 'changerRole']);

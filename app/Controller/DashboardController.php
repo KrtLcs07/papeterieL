@@ -100,6 +100,16 @@ class DashboardController
             'orders_today' => $ordersToday,
             'revenue' => $revenue,
             'pending_orders' => $pendingOrders,
+            'late_limit_date' => $today->sub(new DateInterval('P4D'))->format('Y-m-d'),
+            'late_orders_count' => $this->fetchInt(
+                'SELECT COUNT(*) FROM commandes
+                 WHERE date_suppression IS NULL AND statut = ? AND date(date_commande) < ?',
+                ['validee', $today->sub(new DateInterval('P3D'))->format('Y-m-d')]
+            ),
+            'low_stock_count' => $this->fetchInt(
+                'SELECT COUNT(*) FROM produits WHERE date_suppression IS NULL AND stock <= ?',
+                [5]
+            ),
             'chart_bars' => $chartBars,
             'chart_max' => $chartBars === [] ? 0.0 : max(array_column($chartBars, 'amount')),
         ]);

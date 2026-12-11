@@ -8,7 +8,7 @@
     <form method="get" action="{{ base_url }}admin/journal">
         <select name="action" aria-label="Action">
             <option value="">Toutes les actions</option>
-            {% for a in ['connexion_echouee', 'suppression_logique', 'suppression_definitive', 'changement_role'] %}
+            {% for a in ['connexion_echouee', 'suppression_logique', 'suppression_definitive', 'restauration', 'changement_role'] %}
                 <option value="{{ a }}" {% if a == filtres.action %}selected{% endif %}>{{ a }}</option>
             {% endfor %}
         </select>
