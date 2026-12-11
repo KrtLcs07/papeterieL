@@ -61,7 +61,7 @@
         <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/statut">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="statut" value="annulee">
-            <button type="submit">Annuler la commande</button>
+            <button type="submit" class="btn-danger">Annuler la commande</button>
         </form>
     {% endif %}
 

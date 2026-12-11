@@ -8,7 +8,7 @@
     <h1>Supprimer ce client ?</h1>
     <p>{{ client.nom }} {{ client.prenom }}</p>
     <form method="post" action="{{ base_url }}clients/{{ client.id }}/supprimer">
-        <button type="submit">Oui, supprimer</button>
+   	<button type="submit" class="btn-danger">Oui, supprimer</button>
         <a href="{{ base_url }}clients/{{ client.id }}">Non, annuler</a>
     </form>
 </div>

@@ -18,7 +18,7 @@
     {% if user.role == 'admin' %}
         <form method="post" action="{{ base_url }}clients/{{ client.id }}/supprimer-definitivement"
         data-confirm="Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.">
-    <button type="submit">Supprimer définitivement</button>
+    <button type="submit" class="btn-danger">Supprimer définitivement</button>
     </form>
     {% endif %}
     <p><a href="{{ base_url }}clients">Retour à la liste</a></p>

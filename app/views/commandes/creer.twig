@@ -85,12 +85,12 @@
                         <p id="quantite-error-{{ loop.index0 }}" class="erreur" role="alert">{{ erreurs['quantite_' ~ loop.index0] }}</p>
                     {% endif %}
                     <p>Sous-total de la ligne : <output class="sous-total-ligne" aria-live="polite">0,00 €</output></p>
-                    <button type="button" class="supprimer-ligne">Retirer</button>
+                    <button type="button" class="supprimer-ligne btn-danger">Retirer</button>
                 </div>
             {% endfor %}
         </div>
 
-        <button type="button" id="ajouter-ligne">Ajouter un produit</button>
+        <button type="button" id="ajouter-ligne" class="btn-secondaire">Ajouter un produit</button>
         <p>
             <button type="submit">Enregistrer la commande</button>
             <a href="{{ base_url }}clients">Annuler</a>
@@ -112,7 +112,7 @@
             <label>Quantité</label>
             <input type="number" name="lignes[__INDEX__][quantite]" min="1" step="1" value="1" required>
             <p>Sous-total de la ligne : <output class="sous-total-ligne" aria-live="polite">0,00 €</output></p>
-            <button type="button" class="supprimer-ligne">Retirer</button>
+            <button type="button" class="supprimer-ligne btn-danger">Retirer</button>
         </div>
     </template>
 </div>

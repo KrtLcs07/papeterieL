@@ -26,7 +26,7 @@
         <option value="asc" {% if ordre == 'asc' %}selected{% endif %}>Croissant</option>
         <option value="desc" {% if ordre == 'desc' %}selected{% endif %}>Décroissant</option>
     </select>
-    <button type="submit">Trier</button>
+    <button type="submit" class="btn-secondaire">Trier</button>
 </form>
     {% if clients is empty %}
     {% if q != '' %}

@@ -7,6 +7,7 @@
     <style nonce="{{ csp_nonce }}">
 :root { --noir:#111111; --accent:#1d4ed8; --accent-fonce:#1e40af; --fond:#f6f7f9;
         --blanc:#ffffff; --gris:#555555; --bordure:#e3e5e8; --ok:#15803d; --danger:#b91c1c; }
+        :root { --border:var(--bordure); --muted:var(--gris); }
 * { box-sizing:border-box; }
 body { margin:0; font-family:system-ui, "Segoe UI", Roboto, sans-serif; font-size:15px; line-height:1.5; background:var(--fond); color:var(--noir); }
 a { color:var(--accent); text-decoration:none; }
@@ -66,6 +67,9 @@ p.erreur { background:#fef2f2; padding:0.7rem 1rem; border-radius:8px; }
   main { margin:1rem auto; }
   .card { padding:1.1rem; }
   input, select, p > label > input, p > label > select { width:100%; }
+  header nav { flex-basis:100%; gap:0; }
+  header nav a { padding:0.25rem 0.5rem; font-size:0.9rem; }
+  header nav button { height:30px; }
 }
     </style>
     {% block head %}{% endblock %}
