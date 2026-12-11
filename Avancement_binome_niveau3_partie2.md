@@ -34,12 +34,12 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Corbeille et restauration | terminé | … |
-| 2 | Alertes du tableau de bord | À faire | … |
-| 3 | Préférences de l'utilisateur | À faire | … |
-| 4 | Gestion de la perte de connexion | À faire | … |
-| 5 | Contrôle qualité final | À faire | … |
-| 6 | Jalon final du niveau 3 et démonstration | À faire | … |
+| 1 | Corbeille et restauration | Terminé | 11/12/2026 |
+| 2 | Alertes du tableau de bord | Terminé | 11/12/2026 |
+| 3 | Préférences de l'utilisateur | Terminé | 11/12/2026 |
+| 4 | Gestion de la perte de connexion | Terminé | 11/12/2026 |
+| 5 | Contrôle qualité final | Terminé | 11/12/2026 |
+| 6 | Jalon final du niveau 3 et démonstration | Terminé | 11/12/2026 |
 
 ---
 
@@ -60,13 +60,6 @@ Supprimer un client ne supprime pas ses commandes : elles restent en base, liée
 **Question à trancher et réponse du binôme : faut-il vider la corbeille automatiquement après un certain délai ? Pourquoi ?**
 
 Non. Un vidage automatique pourrait effacer pour toujours des données encore utiles, sans que personne s'en rende compte. L'administrateur décide lui-même, et chaque suppression est écrite dans le journal.
-**Règle retenue pour les données liées (exemple : restaurer un client restaure-t-il ses commandes ?) et justification :**
-
-…
-
-**Question à trancher et réponse du binôme : faut-il vider la corbeille automatiquement après un certain délai ? Pourquoi ?**
-
-…
 
 ---
 
@@ -157,25 +150,29 @@ Pour l'éviter, chaque formulaire porte un numéro unique, et le serveur refuse 
 - [x] Consulter le journal en tant qu'administrateur et y retrouver les actions précédentes
 - [x] Simuler une perte de connexion pendant un envoi de formulaire
 
-**Adresse du dernier commit : …**
+**Adresse du dernier commit :** https://github.com/KrtLcs07/papeterieL/commit/1765b68
 
 ---
-
 ## Usage de l'IA
 
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 1. Corbeille | claude | Écran de la corbeille, restauration, suppression définitive, journal | Tests automatisés et essai dans le navigateur | Suppression définitive refusée si l'élément figure dans une commande |
+| 2. Alertes | claude | Alertes de stock bas et de commandes en retard avec liens filtrés | Tests automatisés et essai des liens | Ajout d'un filtre « stock bas » sur la liste des produits |
+| 3. Préférences | claude | Table des préférences, choix de la langue et des notifications | Tests automatisés, affichage dans les deux langues | Traduction limitée aux libellés principaux |
+| 4. Perte de connexion | claude | Message d'erreur, bouton « Réessayer », protection contre les doublons | Tests automatisés et coupure du réseau dans le navigateur | Ajout d'un numéro unique par envoi, refusé s'il est déjà reçu |
+| 5. Qualité | claude | Vérifier les secrets, les droits des routes et la création de la base | Lecture des résultats, base recréée depuis les scripts | Faiblesses connues ajoutées au README |
+| Design | claude | Moderniser le CSS et les pages de détail | Aperçus et relecture dans le navigateur | Premier design refusé, refait avec les couleurs de la charte ; emojis remplacés par des icônes |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
-…
+Pour améliorer le CSS, l'IA a d'abord proposé un design avec des couleurs prises sur un modèle externe, différentes de notre charte graphique. Nous l'avons repéré en regardant le résultat et en le comparant à `charte.md`. Nous avons demandé de le refaire en suivant la charte.
 
 **Une notion comprise grâce à l'IA et expliquée ici avec les mots du binôme :**
 
-…
+Un doublon peut apparaître quand le serveur a bien enregistré la demande mais que la réponse s'est perdue : l'utilisateur réessaie et l'élément est créé deux fois. On l'évite en donnant à chaque formulaire un numéro unique : si le serveur reçoit deux fois le même numéro, il refuse le second envoi.
 
 ---
 
@@ -185,7 +182,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 11/12/2026 | environ 1 h | Corbeille, alertes, préférences, perte de connexion, contrôle qualité, nouveau design, fusion dans `main` | Protection CSRF sur les clients, les produits et le profil ; erreurs PHPStan ; traduction complète | Éditeur Vim ouvert pendant une fusion Git (fichier d'échange déjà présent) |
 
 ---
 
@@ -193,19 +190,19 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 (ETU 1) | … |
-| Membre 2 (ETU 2) | … |
+| Membre 1 (ETU003916) | Aucun commit sur la partie 2 ; la partie 2 s'appuie sur son travail antérieur (commandes, filtres, tableau de bord) |
+| Membre 2 (ETU004386) | Corbeille, alertes, préférences, perte de connexion, contrôle qualité, design et fusion dans `main` |
 
 ---
 
 ## Bilan final du projet
 
-**Points réussis :** …
+**Points réussis :** l'application couvre les clients, les produits et les commandes, avec des rôles, un journal des actions, une corbeille, des alertes et des préférences. Le design suit la charte et s'adapte au téléphone. Les 32 tests automatisés passent.
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** gérer les droits de chaque rôle sur chaque route, respecter la politique de sécurité qui bloque les scripts en ligne, et fusionner nos branches Git.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** une route relie une adresse et une méthode (GET pour lire, POST pour modifier) à une fonction d'un contrôleur. Les données envoyées par un formulaire doivent toujours être vérifiées côté serveur. Les requêtes préparées protègent la base contre les injections SQL.
 
-**Évolution de la façon de travailler avec l'IA entre le niveau 1 et le niveau 3 :** …
+**Évolution de la façon de travailler avec l'IA entre le niveau 1 et le niveau 3 :** au niveau 3, nous avançons point par point : l'IA explique ce qu'elle propose, nous validons avant qu'elle modifie le code, puis nous testons.
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** la protection CSRF à généraliser, l'envoi réel des e-mails en production et la correction des erreurs signalées par PHPStan.
