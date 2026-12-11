@@ -5,15 +5,15 @@
 > L'usage de l'IA est autorisé. Chaque usage se déclare dans la section « Usage de l'IA » et chaque code généré doit être compris, testé et expliqué par les deux membres.
 
 ## Identité du binôme
-| Champ | Valeur |
-|---|---|
-| Membre 1 (user git) | RAKOTOMILIARISON Lucas |
-| ETU 1 (numéro étudiant du membre 1) | ETU003916 |
-| Membre 2 (user git) | laeticiaran1029-dev |
-| ETU 2 (numéro étudiant du membre 2) | ETU004386 |
-| Contexte choisi (gargote, papeterie, autre) | papeterie |
-| Nom du projet | papeterieL |
-| Adresse du dépôt Git | https://github.com/KrtLcs07/papeterieL.git |
+| Champ                                       | Valeur                                     |
+| ------------------------------------------- | ------------------------------------------ |
+| Membre 1 (user git)                         | RAKOTOMILIARISON Lucas                     |
+| ETU 1 (numéro étudiant du membre 1)         | ETU003916                                  |
+| Membre 2 (user git)                         | laeticiaran1029-dev                        |
+| ETU 2 (numéro étudiant du membre 2)         | ETU004386                                  |
+| Contexte choisi (gargote, papeterie, autre) | papeterie                                  |
+| Nom du projet                               | papeterieL                                 |
+| Adresse du dépôt Git                        | https://github.com/KrtLcs07/papeterieL.git |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -32,26 +32,26 @@
 
 ## Vue d'ensemble
 
-| # | Étape | Statut | Date de fin |
-|---|---|---|---|
-| 1 | Corbeille et restauration | Terminé | 11/12/2026 |
-| 2 | Alertes du tableau de bord | Terminé | 11/12/2026 |
-| 3 | Préférences de l'utilisateur | Terminé | 11/12/2026 |
-| 4 | Gestion de la perte de connexion | Terminé | 11/12/2026 |
-| 5 | Contrôle qualité final | Terminé | 11/12/2026 |
-| 6 | Jalon final du niveau 3 et démonstration | Terminé | 11/12/2026 |
+| #   | Étape                                    | Statut  | Date de fin |
+| --- | ---------------------------------------- | ------- | ----------- |
+| 1   | Corbeille et restauration                | Terminé | 11/12/2026  |
+| 2   | Alertes du tableau de bord               | Terminé | 11/12/2026  |
+| 3   | Préférences de l'utilisateur             | Terminé | 11/12/2026  |
+| 4   | Gestion de la perte de connexion         | Terminé | 11/12/2026  |
+| 5   | Contrôle qualité final                   | Terminé | 11/12/2026  |
+| 6   | Jalon final du niveau 3 et démonstration | Terminé | 11/12/2026  |
 
 ---
 
 ## Étape 1 : Corbeille et restauration
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Écran de la corbeille (éléments dont `deleted_at` est rempli) | [x] | 11/12/2026 | ETU 2 |
-| Restauration d'un élément | [x] | 11/12/2026 | ETU 2 |
-| Suppression définitive depuis la corbeille, réservée à l'administrateur | [x] | 11/12/2026 | ETU 2 |
-| Restauration et suppression définitive écrites dans le journal | [x] | 11/12/2026 | ETU 2 |
-| Règle appliquée aux données liées lors d'une restauration | [x] | 11/12/2026 | ETU 2 |
+| Fonction                                                                | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ----------------------------------------------------------------------- | ---- | ---------- | -------------------------------------- |
+| Écran de la corbeille (éléments dont `deleted_at` est rempli)           | [x]  | 11/12/2026 | ETU 2                                  |
+| Restauration d'un élément                                               | [x]  | 11/12/2026 | ETU 2                                  |
+| Suppression définitive depuis la corbeille, réservée à l'administrateur | [x]  | 11/12/2026 | ETU 2                                  |
+| Restauration et suppression définitive écrites dans le journal          | [x]  | 11/12/2026 | ETU 2                                  |
+| Règle appliquée aux données liées lors d'une restauration               | [x]  | 11/12/2026 | ETU 2                                  |
 
 **Règle retenue pour les données liées (exemple : restaurer un client restaure-t-il ses commandes ?) et justification :**
 
@@ -65,13 +65,13 @@ Non. Un vidage automatique pourrait effacer pour toujours des données encore ut
 
 ## Étape 2 : Alertes du tableau de bord
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Alerte de stock bas, avec un seuil défini | [x] | 11/12/2026 | ETU 2 |
-| Alerte de commandes en retard | [x] | 11/12/2026 | ETU 2 |
-| Alertes affichées avec un texte et une icône, pas la couleur seule | [x] | 11/12/2026 | ETU 2 |
-| Lien de chaque alerte vers la liste filtrée correspondante | [x] | 11/12/2026 | ETU 2 |
-| Calcul des alertes réalisé côté base de données | [x] | 11/12/2026 | ETU 2 |
+| Fonction                                                           | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ------------------------------------------------------------------ | ---- | ---------- | -------------------------------------- |
+| Alerte de stock bas, avec un seuil défini                          | [x]  | 11/12/2026 | ETU 2                                  |
+| Alerte de commandes en retard                                      | [x]  | 11/12/2026 | ETU 2                                  |
+| Alertes affichées avec un texte et une icône, pas la couleur seule | [x]  | 11/12/2026 | ETU 2                                  |
+| Lien de chaque alerte vers la liste filtrée correspondante         | [x]  | 11/12/2026 | ETU 2                                  |
+| Calcul des alertes réalisé côté base de données                    | [x]  | 11/12/2026 | ETU 2                                  |
 
 **Définitions retenues :**
 
@@ -87,13 +87,13 @@ SELECT COUNT(*) FROM produits WHERE date_suppression IS NULL AND stock <= 5
 ---
 
 ## Étape 3 : Préférences de l'utilisateur
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Table des préférences (par exemple `UserPreference`) ajoutée au schéma | [x] | 11/12/2026 | ETU 2 |
-| Choix de la langue (au moins deux langues pour les libellés principaux) | [x] | 11/12/2026 | ETU 2 |
-| Activation et désactivation des notifications | [x] | 11/12/2026 | ETU 2 |
-| Préférences enregistrées côté serveur | [x] | 11/12/2026 | ETU 2 |
-| Préférences retrouvées après déconnexion puis connexion depuis un autre navigateur | [x] | 11/12/2026 | ETU 2 |
+| Fonction                                                                           | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ---------------------------------------------------------------------------------- | ---- | ---------- | -------------------------------------- |
+| Table des préférences (par exemple `UserPreference`) ajoutée au schéma             | [x]  | 11/12/2026 | ETU 2                                  |
+| Choix de la langue (au moins deux langues pour les libellés principaux)            | [x]  | 11/12/2026 | ETU 2                                  |
+| Activation et désactivation des notifications                                      | [x]  | 11/12/2026 | ETU 2                                  |
+| Préférences enregistrées côté serveur                                              | [x]  | 11/12/2026 | ETU 2                                  |
+| Préférences retrouvées après déconnexion puis connexion depuis un autre navigateur | [x]  | 11/12/2026 | ETU 2                                  |
 
 **Organisation retenue pour les textes traduits (fichiers de langue, tableau, autre) et justification :**
 
@@ -101,13 +101,13 @@ Un fichier par langue (`app/lang/fr.php` et `app/lang/en.php`), avec les mêmes 
 ---
 
 ## Étape 4 : Gestion de la perte de connexion
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Message clair lorsqu'une requête échoue faute de réseau | [x] | 11/12/2026 | ETU 2 |
-| Saisie du formulaire conservée après l'échec | [x] | 11/12/2026 | ETU 2 |
-| Bouton pour réessayer | [x] | 11/12/2026 | ETU 2 |
-| Détection de l'état en ligne ou hors ligne | [x] | 11/12/2026 | ETU 2 |
-| Aucun doublon créé lorsque l'utilisateur réessaie | [x] | 11/12/2026 | ETU 2 |
+| Fonction                                                | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ------------------------------------------------------- | ---- | ---------- | -------------------------------------- |
+| Message clair lorsqu'une requête échoue faute de réseau | [x]  | 11/12/2026 | ETU 2                                  |
+| Saisie du formulaire conservée après l'échec            | [x]  | 11/12/2026 | ETU 2                                  |
+| Bouton pour réessayer                                   | [x]  | 11/12/2026 | ETU 2                                  |
+| Détection de l'état en ligne ou hors ligne              | [x]  | 11/12/2026 | ETU 2                                  |
+| Aucun doublon créé lorsque l'utilisateur réessaie       | [x]  | 11/12/2026 | ETU 2                                  |
 
 **Méthode du test (par exemple coupure du réseau dans les outils du navigateur) et résultat :**
 
@@ -157,14 +157,14 @@ Pour l'éviter, chaque formulaire porte un numéro unique, et le serveur refuse 
 
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
-| Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
-|---|---|---|---|---|
-| 1. Corbeille | claude | Écran de la corbeille, restauration, suppression définitive, journal | Tests automatisés et essai dans le navigateur | Suppression définitive refusée si l'élément figure dans une commande |
-| 2. Alertes | claude | Alertes de stock bas et de commandes en retard avec liens filtrés | Tests automatisés et essai des liens | Ajout d'un filtre « stock bas » sur la liste des produits |
-| 3. Préférences | claude | Table des préférences, choix de la langue et des notifications | Tests automatisés, affichage dans les deux langues | Traduction limitée aux libellés principaux |
-| 4. Perte de connexion | claude | Message d'erreur, bouton « Réessayer », protection contre les doublons | Tests automatisés et coupure du réseau dans le navigateur | Ajout d'un numéro unique par envoi, refusé s'il est déjà reçu |
-| 5. Qualité | claude | Vérifier les secrets, les droits des routes et la création de la base | Lecture des résultats, base recréée depuis les scripts | Faiblesses connues ajoutées au README |
-| Design | claude | Moderniser le CSS et les pages de détail | Aperçus et relecture dans le navigateur | Premier design refusé, refait avec les couleurs de la charte ; emojis remplacés par des icônes |
+| Étape                 | Outil utilisé | Demande faite (résumée)                                                | Vérification effectuée                                    | Modifications apportées au résultat                                                            |
+| --------------------- | ------------- | ---------------------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 1. Corbeille          | claude        | Écran de la corbeille, restauration, suppression définitive, journal   | Tests automatisés et essai dans le navigateur             | Suppression définitive refusée si l'élément figure dans une commande                           |
+| 2. Alertes            | claude        | Alertes de stock bas et de commandes en retard avec liens filtrés      | Tests automatisés et essai des liens                      | Ajout d'un filtre « stock bas » sur la liste des produits                                      |
+| 3. Préférences        | claude        | Table des préférences, choix de la langue et des notifications         | Tests automatisés, affichage dans les deux langues        | Traduction limitée aux libellés principaux                                                     |
+| 4. Perte de connexion | claude        | Message d'erreur, bouton « Réessayer », protection contre les doublons | Tests automatisés et coupure du réseau dans le navigateur | Ajout d'un numéro unique par envoi, refusé s'il est déjà reçu                                  |
+| 5. Qualité            | claude        | Vérifier les secrets, les droits des routes et la création de la base  | Lecture des résultats, base recréée depuis les scripts    | Faiblesses connues ajoutées au README                                                          |
+| Design                | claude        | Moderniser le CSS et les pages de détail                               | Aperçus et relecture dans le navigateur                   | Premier design refusé, refait avec les couleurs de la charte ; emojis remplacés par des icônes |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
@@ -180,18 +180,18 @@ Un doublon peut apparaître quand le serveur a bien enregistré la demande mais 
 
 Une ligne par séance de travail.
 
-| Date | Durée | Réalisé | Reste à faire | Blocages |
-|---|---|---|---|---|
+| Date       | Durée       | Réalisé                                                                                                   | Reste à faire                                                                                      | Blocages                                                                   |
+| ---------- | ----------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | 11/12/2026 | environ 1 h | Corbeille, alertes, préférences, perte de connexion, contrôle qualité, nouveau design, fusion dans `main` | Protection CSRF sur les clients, les produits et le profil ; erreurs PHPStan ; traduction complète | Éditeur Vim ouvert pendant une fusion Git (fichier d'échange déjà présent) |
 
 ---
 
 ## Répartition du travail pour la partie 2
 
-| Membre | Principales contributions |
-|---|---|
-| Membre 1 (ETU003916) | Aucun commit sur la partie 2 ; la partie 2 s'appuie sur son travail antérieur (commandes, filtres, tableau de bord) |
-| Membre 2 (ETU004386) | Corbeille, alertes, préférences, perte de connexion, contrôle qualité, design et fusion dans `main` |
+| Membre               | Principales contributions                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Membre 1 (ETU003916) | Aucun commit sur la partie 2 ; Contrôle qualité final |
+| Membre 2 (ETU004386) | Corbeille, alertes, préférences, perte de connexion, contrôle qualité, design et fusion dans `main`                 |
 
 ---
 
