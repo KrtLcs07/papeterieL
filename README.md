@@ -62,3 +62,14 @@ composer test
 - [Maquettes](docs/maquettes.md)
 - [Charte graphique](charte.md)
 - [Modèle de données](dessin_modele.md)
+
+
+## Fonctions non terminées
+
+| Fonction | État |
+|---|---|
+| Envoi réel des e-mails | Non fait : les e-mails sont simulés dans un fichier |
+| Traduction anglaise | Partielle : seuls le menu et la page des préférences sont traduits |
+| Protection CSRF | Partielle : elle manque sur les formulaires des clients, des produits et du profil |
+| Rôles « gestionnaire » et « manager » | À harmoniser |
+| Analyse PHPStan | Des erreurs de types restent à corriger |
