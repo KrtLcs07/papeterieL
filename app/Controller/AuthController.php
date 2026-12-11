@@ -79,7 +79,7 @@ class AuthController
             'role' => $user->role,
         ];
 
-        $this->app->redirect($user->role === 'manager' ? '/commandes' : '/clients');
+        $this->app->redirect($user->role === 'utilisateur' ? '/commandes/creer' : '/dashboard');
     }
 
     public function register(): void
