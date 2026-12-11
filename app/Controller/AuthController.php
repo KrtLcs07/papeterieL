@@ -84,6 +84,13 @@ class AuthController
             'role' => $user->role,
         ];
 
+        $preferences = $this->db->fetchRow(
+            'SELECT langue, notifications FROM preferences_utilisateur WHERE utilisateur_id = ?',
+            [$user->id]
+        );
+        $_SESSION['langue'] = $preferences['langue'] ?? 'fr';
+        $_SESSION['notifications'] = $preferences['notifications'] ?? 1;
+
         $this->app->redirect($user->role === 'utilisateur' ? '/commandes/creer' : '/dashboard');
     }
 

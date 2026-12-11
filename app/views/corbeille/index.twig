@@ -1,0 +1,64 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Corbeille{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>Corbeille</h1>
+    {% if succes == 'restaure' %}<p class="ok">Élément restauré.</p>{% endif %}
+    {% if succes == 'definitif' %}<p class="ok">Élément supprimé définitivement.</p>{% endif %}
+    {% if succes == 'lie' %}<p class="erreur">Suppression impossible : cet élément figure dans une commande.</p>{% endif %}
+
+    <h2>Clients</h2>
+    <table>
+        <thead><tr><th>Nom</th><th>Supprimé le</th><th>Action</th></tr></thead>
+        <tbody>
+            {% for c in clients %}
+                <tr>
+                    <td>{{ c.nom }} {{ c.prenom }}</td>
+                    <td>{{ c.date_suppression }}</td>
+                    <td>
+                        <form method="post" action="{{ base_url }}corbeille/clients/{{ c.id }}/restaurer">
+                            <input type="hidden" name="csrf_token" value="{{ logout_csrf_token }}">
+                            <button type="submit">Restaurer</button>
+                        </form>
+                        <form method="post" action="{{ base_url }}corbeille/clients/{{ c.id }}/supprimer"
+                              data-confirm="Supprimer DÉFINITIVEMENT ce client ?">
+                            <input type="hidden" name="csrf_token" value="{{ logout_csrf_token }}">
+                            <button type="submit" class="btn-danger">Supprimer définitivement</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="3">Aucun client supprimé.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Produits</h2>
+    <table>
+        <thead><tr><th>Nom</th><th>Supprimé le</th><th>Action</th></tr></thead>
+        <tbody>
+            {% for p in produits %}
+                <tr>
+                    <td>{{ p.nom }}</td>
+                    <td>{{ p.date_suppression }}</td>
+                    <td>
+                        <form method="post" action="{{ base_url }}corbeille/produits/{{ p.id }}/restaurer">
+                            <input type="hidden" name="csrf_token" value="{{ logout_csrf_token }}">
+                            <button type="submit">Restaurer</button>
+                        </form>
+                        <form method="post" action="{{ base_url }}corbeille/produits/{{ p.id }}/supprimer"
+                              data-confirm="Supprimer DÉFINITIVEMENT ce produit ?">
+                            <input type="hidden" name="csrf_token" value="{{ logout_csrf_token }}">
+                            <button type="submit" class="btn-danger">Supprimer définitivement</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="3">Aucun produit supprimé.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

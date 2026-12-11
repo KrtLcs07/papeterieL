@@ -54,6 +54,9 @@ public function index(): void
         $where .= ' AND p.id_categorie = ?';
         $params[] = $categorie;
     }
+    if (($this->app->request()->query->stock_bas ?? '') === '1') {
+        $where .= ' AND p.stock <= 5';
+    }
 
     $categories = $this->db->fetchAll('SELECT id, nom FROM categories ORDER BY nom');
 $produits = $this->db->fetchAll(

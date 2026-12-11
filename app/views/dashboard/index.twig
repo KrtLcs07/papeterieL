@@ -21,6 +21,28 @@
 {% block body %}
 <div class="card">
     <h1>Tableau de bord</h1>
+    {% if notifications %}
+    {% if late_orders_count > 0 %}
+        <p class="erreur">
+            <span aria-hidden="true">⏰</span>
+            <strong>Commandes en retard :</strong>
+            {{ late_orders_count }} commande(s) validée(s) depuis plus de 3 jours et non livrée(s).
+            {% if auth_user.role == 'manager' %}
+                <a href="{{ base_url }}commandes?statut=validee&date_fin={{ late_limit_date }}">Voir les commandes</a>
+            {% endif %}
+        </p>
+    {% endif %}
+    {% if low_stock_count > 0 %}
+        <p class="erreur">
+            <span aria-hidden="true">📦</span>
+            <strong>Stock bas :</strong>
+            {{ low_stock_count }} produit(s) avec 5 unités ou moins.
+            {% if auth_user.role != 'manager' %}
+                <a href="{{ base_url }}produits?stock_bas=1">Voir les produits</a>
+            {% endif %}
+        </p>
+    {% endif %}
+    {% endif %}
 
     <form class="dashboard-filter" method="get" action="{{ base_url }}dashboard">
         <label for="periode">Période du chiffre d'affaires et du graphique</label>

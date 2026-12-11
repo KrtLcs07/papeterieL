@@ -95,3 +95,10 @@ CREATE TABLE historique_statuts (
     cree_le TEXT NOT NULL,
     FOREIGN KEY (commande_id) REFERENCES commandes(id)
 );
+
+CREATE TABLE preferences_utilisateur (
+    utilisateur_id INTEGER PRIMARY KEY,
+    langue TEXT NOT NULL DEFAULT 'fr',
+    notifications INTEGER NOT NULL DEFAULT 1,
+    FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id) ON DELETE CASCADE
+);

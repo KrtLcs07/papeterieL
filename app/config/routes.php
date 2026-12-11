@@ -12,6 +12,7 @@ use App\Middleware\AuthMiddleware;
 use App\Middleware\EmailVerifieMiddleware;
 use flight\net\Router;
 use App\Controller\AdminController;
+use App\Controller\CorbeilleController;
 use App\Controller\AuthController;
 use App\Controller\CommandeController;
 use App\Controller\DashboardController;
@@ -20,6 +21,7 @@ use App\Middleware\SecurityHeadersMiddleware;
 use App\Controller\ClientController;
 use App\Controller\ProduitController;
 use App\Controller\ProfilController;
+use App\Controller\PreferencesController;
 use App\Controller\VerificationEmailController;
 use App\Controller\MotDePasseOublieController;
 
@@ -95,6 +97,11 @@ $router->group('', function (Router $router) use ($app) {
         }, [new AuthMiddleware($app, ['administrateur'])]);
     }, [new AuthMiddleware($app, ['utilisateur', 'gestionnaire', 'administrateur'])]);
 
+    $router->group('/preferences', function (Router $router) {
+        $router->get('', [PreferencesController::class, 'afficher']);
+        $router->post('', [PreferencesController::class, 'enregistrer']);
+    }, [new AuthMiddleware($app)]);
+
     $router->group('/profil', function (Router $router) {
         $router->get('', [ProfilController::class, 'afficher']);
         $router->post('', [ProfilController::class, 'enregistrer']);
@@ -104,9 +111,15 @@ $router->group('', function (Router $router) use ($app) {
         $router->get('', [VerificationEmailController::class, 'attente']);
         $router->post('', [VerificationEmailController::class, 'renvoyer']);
     }, [new AuthMiddleware($app)]);
+    $router->group('/corbeille', function (Router $router) {
+        $router->get('', [CorbeilleController::class, 'index']);
+        $router->post('/@type:[a-z]+/@id:[0-9]+/restaurer', [CorbeilleController::class, 'restaurer']);
+        $router->post('/@type:[a-z]+/@id:[0-9]+/supprimer', [CorbeilleController::class, 'supprimer']);
+    }, [new AuthMiddleware($app, ['administrateur'])]);
+
     $router->group('/admin', function (Router $router) {
         $router->get('/utilisateurs', [AdminController::class, 'utilisateurs']);
         $router->post('/utilisateurs/@id:[0-9]+/role', [AdminController::class, 'changerRole']);
         $router->get('/journal', [AdminController::class, 'journal']);
     }, [new AuthMiddleware($app, ['administrateur'])]);
-}, [SecurityHeadersMiddleware::class]);
+}, [SecurityHeadersMiddleware::class, \App\Middleware\AntiDoublonMiddleware::class]);
