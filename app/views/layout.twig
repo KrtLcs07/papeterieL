@@ -92,28 +92,29 @@ p.erreur { background:#fef2f2; padding:0.7rem 1rem; border-radius:8px; }
         </a>
         <nav>
             {% if auth_user is not null %}
-                <a href="{{ base_url }}clients">Clients</a>
-                <a href="{{ base_url }}produits">Produits</a>
-                <a href="{{ base_url }}commandes/creer">Créer une commande</a>
-                <a href="{{ base_url }}profil">Mon profil</a>
+                <a href="{{ base_url }}clients">{{ t.clients }}</a>
+                <a href="{{ base_url }}produits">{{ t.produits }}</a>
+                <a href="{{ base_url }}commandes/creer">{{ t.creer_commande }}</a>
+                <a href="{{ base_url }}profil">{{ t.profil }}</a>
+                <a href="{{ base_url }}preferences">{{ t.preferences }}</a>
             {% endif %}
             {% if auth_user is not null and auth_user.role in ['manager', 'gestionnaire', 'administrateur'] %}
-                <a href="{{ base_url }}dashboard">Tableau de bord</a>
+                <a href="{{ base_url }}dashboard">{{ t.tableau_de_bord }}</a>
             {% endif %}
             {% if auth_user is not null and auth_user.role == 'administrateur' %}
-                <a href="{{ base_url }}admin/utilisateurs">Utilisateurs</a>
-                <a href="{{ base_url }}admin/journal">Journal</a>
-                <a href="{{ base_url }}corbeille">Corbeille</a>
+                <a href="{{ base_url }}admin/utilisateurs">{{ t.utilisateurs }}</a>
+                <a href="{{ base_url }}admin/journal">{{ t.journal }}</a>
+                <a href="{{ base_url }}corbeille">{{ t.corbeille }}</a>
             {% endif %}
             {% if auth_user is not null and auth_user.role == 'utilisateur' %}
-                <a href="{{ base_url }}commandes/mes-brouillons">Mes brouillons</a>
+                <a href="{{ base_url }}commandes/mes-brouillons">{{ t.brouillons }}</a>
             {% elseif auth_user is not null and auth_user.role == 'manager' %}
-                <a href="{{ base_url }}commandes">Commandes</a>
+                <a href="{{ base_url }}commandes">{{ t.commandes }}</a>
             {% endif %}
             {% if auth_user is not null %}
                 <form action="{{ base_url }}logout" method="post">
                     <input type="hidden" name="logout_csrf_token" value="{{ logout_csrf_token }}">
-                    <button type="submit">Déconnexion</button>
+                    <button type="submit">{{ t.deconnexion }}</button>
                 </form>
             {% endif %}
         </nav>

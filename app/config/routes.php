@@ -21,6 +21,7 @@ use App\Middleware\SecurityHeadersMiddleware;
 use App\Controller\ClientController;
 use App\Controller\ProduitController;
 use App\Controller\ProfilController;
+use App\Controller\PreferencesController;
 use App\Controller\VerificationEmailController;
 use App\Controller\MotDePasseOublieController;
 
@@ -95,6 +96,11 @@ $router->group('', function (Router $router) use ($app) {
             $router->post('/@id:[0-9]+/supprimer-definitivement', [ProduitController::class, 'supprimerDefinitivement']);
         }, [new AuthMiddleware($app, ['administrateur'])]);
     }, [new AuthMiddleware($app, ['utilisateur', 'gestionnaire', 'administrateur'])]);
+
+    $router->group('/preferences', function (Router $router) {
+        $router->get('', [PreferencesController::class, 'afficher']);
+        $router->post('', [PreferencesController::class, 'enregistrer']);
+    }, [new AuthMiddleware($app)]);
 
     $router->group('/profil', function (Router $router) {
         $router->get('', [ProfilController::class, 'afficher']);

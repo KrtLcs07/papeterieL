@@ -21,6 +21,7 @@
 {% block body %}
 <div class="card">
     <h1>Tableau de bord</h1>
+    {% if notifications %}
     {% if late_orders_count > 0 %}
         <p class="erreur">
             <span aria-hidden="true">⏰</span>
@@ -40,6 +41,7 @@
                 <a href="{{ base_url }}produits?stock_bas=1">Voir les produits</a>
             {% endif %}
         </p>
+    {% endif %}
     {% endif %}
 
     <form class="dashboard-filter" method="get" action="{{ base_url }}dashboard">

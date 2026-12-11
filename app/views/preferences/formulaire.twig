@@ -1,0 +1,27 @@
+{% extends 'layout.twig' %}
+
+{% block title %}{{ t.preferences }}{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>{{ t.preferences }}</h1>
+    {% if succes == '1' %}<p class="ok">{{ t.preferences_ok }}</p>{% endif %}
+    <form method="post" action="{{ base_url }}preferences">
+        <input type="hidden" name="csrf_token" value="{{ logout_csrf_token }}">
+        <div class="form-group">
+            <label for="langue">{{ t.langue }}</label>
+            <select id="langue" name="langue">
+                <option value="fr" {% if langue == 'fr' %}selected{% endif %}>Français</option>
+                <option value="en" {% if langue == 'en' %}selected{% endif %}>English</option>
+            </select>
+        </div>
+        <p>
+            <label>
+                <input type="checkbox" name="notifications" value="1" {% if notifications %}checked{% endif %}>
+                {{ t.notifications }}
+            </label>
+        </p>
+        <button type="submit">{{ t.enregistrer }}</button>
+    </form>
+</div>
+{% endblock %}

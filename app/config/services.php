@@ -101,6 +101,11 @@ $app->map('render', function (string $template, array $data = []) use ($app, $tw
         $data['logout_csrf_token'] = $logoutToken;
     }
 
+    $data['langue'] = ($_SESSION['langue'] ?? 'fr') === 'en' ? 'en' : 'fr';
+    $data['t'] = require __DIR__ . '/../lang/' . $data['langue'] . '.php';
+
+    $data['notifications'] = (bool) ($_SESSION['notifications'] ?? true);
+
     $app->response()->write($twig->render($template, $data));
 });
 
