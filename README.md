@@ -44,6 +44,13 @@ Mot de passe de tous les comptes : `Demo1234!`
 | manager@papeterie.test | manager (liste et statut des commandes) |
 | employe@papeterie.test | utilisateur (saisie de commandes) |
 
+
+## Envoi des e-mails (simulé)
+
+Aucun e-mail n'est réellement envoyé. Les liens (mot de passe oublié, vérification de l'adresse) sont écrits dans `app/log/emails.log`.
+
+Pour les consulter, ouvrir http://localhost:8000/emails-simules (uniquement en mode debug).
+
 ## Tests
 
 ```bat

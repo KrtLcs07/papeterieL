@@ -129,39 +129,41 @@ Tant que son adresse n'est pas vérifiée, l'utilisateur peut se connecter et co
 
 | Test | Résultat attendu | Résultat constaté |
 |---|---|---|
-| Jeton de réinitialisation expiré | Refusé avec un message clair | … |
-| Jeton de réinitialisation déjà utilisé | Refusé | … |
-| Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | … |
-| Plusieurs demandes rapprochées | Limite appliquée | … |
-| Accès au journal avec un compte non administrateur | Refus (403) | … |
-| Changement de statut non autorisé par un utilisateur | Refus | … |
+| Jeton de réinitialisation expiré | Refusé avec un message clair | Conforme : « Ce lien est invalide ou expiré » |
+| Jeton de réinitialisation déjà utilisé | Refusé | Conforme : lien refusé à la deuxième utilisation |
+| Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | Conforme : message identique, aucun lien créé |
+| Plusieurs demandes rapprochées | Limite appliquée | Conforme : 3 liens maximum par heure |
+| Accès au journal avec un compte non administrateur | Refus (403) | Conforme : page 403 |
+| Changement de statut non autorisé par un utilisateur | Refus | Conforme : page 403 |
 
-**Autres tests réalisés :** …
-
+**Autres tests réalisés :** tests PHPUnit (31 réussis), dont le changement de rôle journalisé et son refus avec un jeton de formulaire invalide.
 ---
 
 ## Étape 6 : Jalon de la partie 1
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` à jour (installation, lancement, comptes de démonstration, méthode d'envoi des e-mails)
-- [ ] `schema.sql` et `seed.sql` à jour
-- [ ] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
+- [x] Dépôt Git propre, avec un historique de commits lisible
+- [x] `README` à jour (installation, lancement, comptes de démonstration, méthode d'envoi des e-mails)
+- [x] `schema.sql` et `seed.sql` à jour
+- [x] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
 
 **Adresse du dernier commit : …**
 
 ---
-
 ## Usage de l'IA
 
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 1 | Claude Code | Mot de passe oublié, point par point | Essais dans le navigateur | Code recopié à la main ; fichier vide et vue mal nommée corrigés ; page des e-mails simulés ajoutée |
+| 2 | Claude Code | Vérification de l'adresse e-mail | Essais dans le navigateur, tests PHPUnit | Une partie recopiée à la main, une partie appliquée par l'IA à notre demande |
+| 3 | Claude Code | Journal des actions et écran de changement de rôle | Tests PHPUnit, essais dans le navigateur | Les lignes des suppressions ajoutées à la main, le reste appliqué par l'IA |
+| 4 | Claude Code | Historique des statuts et transitions autorisées | Tests PHPUnit, essais dans le navigateur | Code appliqué par l'IA après lecture de ses explications |
+| 5 | Claude Code | Liste des tests de sécurité à effectuer | Tests réalisés dans le navigateur | Résultats notés dans la fiche |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
-…
+Le code proposé fonctionnait dans le navigateur mais contenait des erreurs de types : par exemple, l'IA lisait les données du formulaire d'une manière que l'outil d'analyse PHPStan ne reconnaît pas. Nous l'avons repéré en lançant PHPStan, alors que les tests PHPUnit passaient tous.
 
 ---
 
@@ -171,7 +173,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 11/12 | 2 h | Mot de passe oublié, vérification de l'e-mail, journal des actions, historique des statuts, tests de sécurité | Erreurs PHPStan, partie 2 | Contrôleur resté vide, méthode introuvable, nom de vue incorrect |
 
 ---
 
@@ -179,17 +181,17 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 (ETU 1) | … |
-| Membre 2 (ETU 2) | … |
+| Membre 1 (ETU003916) | … |
+| Membre 2 (ETU004386) | Mot de passe oublié, vérification de l'adresse e-mail, journal des actions, historique des statuts, tests de sécurité et README |
 
 ---
 
 ## Bilan de la partie 1
 
-**Points réussis :** …
+**Points réussis :** Les quatre fonctions marchent : réinitialisation du mot de passe, vérification de l'adresse, journal réservé à l'administrateur et historique des commandes avec des changements de statut contrôlés.
 
-**Difficultés principales :** …
+**Difficultés principales :** Relier correctement les fichiers entre eux (route, contrôleur, vue) : un nom différent ou une fonction oubliée suffit à bloquer la page. Il fallait aussi mettre à jour la base existante en plus du fichier `schema.sql`.
 
-**Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** …
+**Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** Un lien de réinitialisation est comme une clé temporaire du compte. On ne garde que son empreinte dans la base, il expire vite et ne sert qu'une fois. On affiche aussi le même message que le compte existe ou non, pour ne pas révéler qui est inscrit.
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** Les erreurs restantes de PHPStan, la différence entre les rôles « gestionnaire » et « manager », et l'envoi réel des e-mails.
