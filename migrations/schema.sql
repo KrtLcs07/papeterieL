@@ -54,3 +54,13 @@ CREATE TABLE lignes_commande (
     FOREIGN KEY (id_commande) REFERENCES commandes(id),
     FOREIGN KEY (id_produit) REFERENCES produits(id)
 );
+
+CREATE TABLE reinitialisations_mdp (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    utilisateur_id INTEGER NOT NULL,
+    jeton_hash TEXT NOT NULL UNIQUE,
+    expire_le TEXT NOT NULL,
+    utilise_le TEXT,
+    cree_le TEXT NOT NULL,
+    FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id) ON DELETE CASCADE
+);

@@ -18,6 +18,7 @@ use App\Middleware\SecurityHeadersMiddleware;
 use App\Controller\ClientController;
 use App\Controller\ProduitController;
 use App\Controller\ProfilController;
+use App\Controller\MotDePasseOublieController;
 
 $router->group('', function (Router $router) use ($app) {
     $router->get('/', function () use ($app) {
@@ -30,6 +31,11 @@ $router->group('', function (Router $router) use ($app) {
     $router->get('/register', [AuthController::class, 'register']);
     $router->post('/register', [AuthController::class, 'doRegister']);
     $router->post('/logout', [AuthController::class, 'logout']);
+    $router->get('/mot-de-passe-oublie', [MotDePasseOublieController::class, 'demande']);
+    $router->post('/mot-de-passe-oublie', [MotDePasseOublieController::class, 'envoyer']);
+    $router->get('/emails-simules', [MotDePasseOublieController::class, 'emailsSimules']);
+    $router->get('/reinitialiser', [MotDePasseOublieController::class, 'formulaire']);
+    $router->post('/reinitialiser', [MotDePasseOublieController::class, 'changer']);
 
     $router->group('/dashboard', function (Router $router) {
         $router->get('', [DashboardController::class, 'index']);

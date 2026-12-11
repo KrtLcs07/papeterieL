@@ -1,0 +1,18 @@
+{% extends 'layout.twig' %}
+
+{% block title %}E-mails simulés{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>E-mails simulés</h1>
+    {% for email in emails %}
+        <p>
+            {{ email.date }} — {{ email.destinataire }}<br>
+            <a href="{{ email.lien }}">Réinitialiser mon mot de passe</a>
+        </p>
+    {% else %}
+        <p>Aucun e-mail envoyé.</p>
+    {% endfor %}
+    <p><a href="{{ base_url }}login">Retour à la connexion</a></p>
+</div>
+{% endblock %}
