@@ -144,7 +144,7 @@
                                 <td>#{{ commande.id_utilisateur }}</td>
                             {% endif %}
                             <td>{{ statuts[commande.statut] ?? commande.statut }}</td>
-                            <td>{{ commande.total|number_format(2, ',', ' ') }} €</td>
+                            <td>{{ commande.total|number_format(2, ',', ' ') }} Ar</td>
                             <td>
                                 {% if is_manager %}
                                     <a href="{{ base_url }}commandes/{{ commande.id }}">Détail</a>

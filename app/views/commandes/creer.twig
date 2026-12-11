@@ -45,7 +45,7 @@
         {% if erreurs.lignes is defined %}
             <p class="erreur" role="alert">{{ erreurs.lignes }}</p>
         {% endif %}
-        <p>Total de la commande : <output id="total-commande" aria-live="polite">0,00 €</output></p>
+        <p>Total de la commande : <output id="total-commande" aria-live="polite">0,00 Ar</output></p>
         <div id="lignes-commande" data-next-index="{{ lignes|length }}">
             {% for ligne in lignes %}
                 <div class="ligne-commande">
@@ -62,7 +62,7 @@
                         {% endif %}
                         {% for produit in produits %}
                             <option value="{{ produit.id }}" data-prix="{{ produit.prix }}" {% if ligne.id_produit == produit.id %}selected{% endif %}>
-                                {{ produit.nom }} — {{ produit.prix|number_format(2, ',', ' ') }} €
+                                {{ produit.nom }} — {{ produit.prix|number_format(2, ',', ' ') }} Ar
                                 (stock : {{ produit.stock }})
                             </option>
                         {% endfor %}
@@ -84,7 +84,7 @@
                     {% if erreurs['quantite_' ~ loop.index0] is defined %}
                         <p id="quantite-error-{{ loop.index0 }}" class="erreur" role="alert">{{ erreurs['quantite_' ~ loop.index0] }}</p>
                     {% endif %}
-                    <p>Sous-total de la ligne : <output class="sous-total-ligne" aria-live="polite">0,00 €</output></p>
+                    <p>Sous-total de la ligne : <output class="sous-total-ligne" aria-live="polite">0,00 Ar</output></p>
                     <button type="button" class="supprimer-ligne btn-danger">Retirer</button>
                 </div>
             {% endfor %}
@@ -104,14 +104,14 @@
                 <option value="">Choisir un produit</option>
                 {% for produit in produits %}
                     <option value="{{ produit.id }}" data-prix="{{ produit.prix }}">
-                        {{ produit.nom }} — {{ produit.prix|number_format(2, ',', ' ') }} €
+                        {{ produit.nom }} — {{ produit.prix|number_format(2, ',', ' ') }} Ar
                         (stock : {{ produit.stock }})
                     </option>
                 {% endfor %}
             </select>
             <label>Quantité</label>
             <input type="number" name="lignes[__INDEX__][quantite]" min="1" step="1" value="1" required>
-            <p>Sous-total de la ligne : <output class="sous-total-ligne" aria-live="polite">0,00 €</output></p>
+            <p>Sous-total de la ligne : <output class="sous-total-ligne" aria-live="polite">0,00 Ar</output></p>
             <button type="button" class="supprimer-ligne btn-danger">Retirer</button>
         </div>
     </template>

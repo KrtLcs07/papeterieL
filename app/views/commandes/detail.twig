@@ -40,16 +40,16 @@
                 {% for ligne in lignes %}
                     <tr>
                         <td>{{ ligne.produit_nom }}</td>
-                        <td>{{ ligne.prix_unitaire|number_format(2, ',', ' ') }} €</td>
+                        <td>{{ ligne.prix_unitaire|number_format(2, ',', ' ') }} Ar</td>
                         <td>{{ ligne.quantite }}</td>
-                        <td>{{ ligne.sous_total|number_format(2, ',', ' ') }} €</td>
+                        <td>{{ ligne.sous_total|number_format(2, ',', ' ') }} Ar</td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
     {% endif %}
 
-    <p><strong>Total :</strong> {{ commande.total|number_format(2, ',', ' ') }} €</p>
+    <p><strong>Total :</strong> {{ commande.total|number_format(2, ',', ' ') }} Ar</p>
 
     {% if commande.statut == 'brouillon' %}
         <h2>Décision sur la commande</h2>

@@ -44,7 +44,7 @@
         </article>
         <article class="card dashboard-metric">
             <h2>Chiffre d'affaires de la période</h2>
-            <p>{{ revenue|number_format(2, ',', ' ') }} €</p>
+            <p>{{ revenue|number_format(2, ',', ' ') }} Ar</p>
         </article>
         <article class="card dashboard-metric">
             <h2>Commandes validées à livrer</h2>
@@ -62,7 +62,7 @@
         <line class="axis" x1="52" y1="260" x2="948" y2="260"></line>
         {% for bar in chart_bars %}
             <rect class="bar" x="{{ bar.x }}" y="{{ bar.y }}" width="{{ bar.width }}" height="{{ bar.height }}" rx="2">
-                <title>{{ bar.date }} : {{ bar.amount|number_format(2, ',', ' ') }} €</title>
+                <title>{{ bar.date }} : {{ bar.amount|number_format(2, ',', ' ') }} Ar</title>
             </rect>
             {% if bar.label %}
                 <text x="{{ bar.x + (bar.width / 2) }}" y="284">{{ bar.label }}</text>

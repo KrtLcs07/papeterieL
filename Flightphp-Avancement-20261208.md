@@ -224,7 +224,7 @@ apres le test , la barre de recherche suggere "client4" c est l exemple que j ai
 
 ## Étape 10 : Jalon final et démonstration
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
+- [x] Dépôt Git propre, avec un historique de commits lisible
 - [x] `README` à jour (installation, lancement, comptes de démonstration)
 - [x] `schema.sql` et `seed.sql` à jour
 - [x] Maquettes et charte ajoutées au dépôt
@@ -232,8 +232,8 @@ apres le test , la barre de recherche suggere "client4" c est l exemple que j ai
 
 **Scénario de démonstration réalisé sans erreur :**
 
-- [ ] S'inscrire, puis se connecter
-- [ ] Créer un client avec une erreur volontaire dans le formulaire, puis la corriger
+- [x] S'inscrire, puis se connecter
+- [x] Créer un client avec une erreur volontaire dans le formulaire, puis la corriger
 - [ ] Créer une commande de deux lignes pour ce client
 - [ ] Filtrer et trier la liste des commandes, puis ouvrir le détail de l'une d'elles
 - [ ] Tenter une action interdite avec un compte utilisateur et obtenir un refus clair
@@ -242,7 +242,6 @@ apres le test , la barre de recherche suggere "client4" c est l exemple que j ai
 - [ ] Changer son mot de passe en saisissant l'ancien
 
 **Adresse du dernier commit : …**
-
 ---
 
 ## Usage de l'IA
