@@ -9,6 +9,7 @@
  */
 
 use App\Middleware\AuthMiddleware;
+use App\Middleware\EmailVerifieMiddleware;
 use flight\net\Router;
 use App\Controller\AuthController;
 use App\Controller\CommandeController;
@@ -18,6 +19,7 @@ use App\Middleware\SecurityHeadersMiddleware;
 use App\Controller\ClientController;
 use App\Controller\ProduitController;
 use App\Controller\ProfilController;
+use App\Controller\VerificationEmailController;
 use App\Controller\MotDePasseOublieController;
 
 $router->group('', function (Router $router) use ($app) {
@@ -36,6 +38,7 @@ $router->group('', function (Router $router) use ($app) {
     $router->get('/emails-simules', [MotDePasseOublieController::class, 'emailsSimules']);
     $router->get('/reinitialiser', [MotDePasseOublieController::class, 'formulaire']);
     $router->post('/reinitialiser', [MotDePasseOublieController::class, 'changer']);
+    $router->get('/verifier-email', [VerificationEmailController::class, 'verifier']);
 
     $router->group('/dashboard', function (Router $router) {
         $router->get('', [DashboardController::class, 'index']);
@@ -56,7 +59,7 @@ $router->group('', function (Router $router) use ($app) {
             $router->get('/@id:[0-9]+', [CommandeController::class, 'detail']);
             $router->post('/@id:[0-9]+/statut', [CommandeController::class, 'changerStatut']);
         }, [new AuthMiddleware($app, ['manager'])]);
-    }, [new AuthMiddleware($app)]);
+    }, [new AuthMiddleware($app), EmailVerifieMiddleware::class]);
 
     $router->group('/clients', function (Router $router) use ($app) {
         $router->get('', [ClientController::class, 'index']);
@@ -95,5 +98,9 @@ $router->group('', function (Router $router) use ($app) {
         $router->get('', [ProfilController::class, 'afficher']);
         $router->post('', [ProfilController::class, 'enregistrer']);
         $router->post('/mot-de-passe', [ProfilController::class, 'changerMotDePasse']);
+    }, [new AuthMiddleware($app)]);
+    $router->group('/verification', function (Router $router) {
+        $router->get('', [VerificationEmailController::class, 'attente']);
+        $router->post('', [VerificationEmailController::class, 'renvoyer']);
     }, [new AuthMiddleware($app)]);
 }, [SecurityHeadersMiddleware::class]);

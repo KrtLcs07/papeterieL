@@ -74,16 +74,15 @@ S'il ne sert qu'une fois, personne ne peut réutiliser le lien pour changer à n
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Champ de suivi de la vérification (par exemple `email_verified_at`) | [ ] | … | … |
-| Lien de vérification envoyé à l'inscription | [ ] | … | … |
-| Renvoi possible du lien | [ ] | … | … |
-| Accès limité tant que l'adresse n'est pas vérifiée | [ ] | … | … |
-| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [ ] | … | … |
-| Ancienne adresse conservée jusqu'à la confirmation | [ ] | … | … |
+| Champ de suivi de la vérification (par exemple `email_verified_at`) | [x] | 11/12/2026 | ETU 2 |
+| Lien de vérification envoyé à l'inscription | [x] | 11/12/2026 | ETU 2 |
+| Renvoi possible du lien | [x] | 11/12/2026 | ETU 2 |
+| Accès limité tant que l'adresse n'est pas vérifiée | [x] | 11/12/2026 | ETU 2 |
+| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [x] | 11/12/2026 | ETU 2 |
+| Ancienne adresse conservée jusqu'à la confirmation | [x] | 11/12/2026 | ETU 2 |
 
 **Règle retenue pour l'accès avant vérification (fonctions bloquées ou non) et justification :**
-
-…
+Tant que son adresse n'est pas vérifiée, l'utilisateur peut se connecter et consulter, mais ne peut pas passer de commande. Cela évite les commandes faites avec une fausse adresse, sans bloquer tout le site.
 
 ---
 

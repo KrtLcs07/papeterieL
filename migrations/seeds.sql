@@ -25,3 +25,6 @@ INSERT INTO commandes (id_client, id_utilisateur, statut, total) VALUES
 INSERT INTO lignes_commande (id_commande, id_produit, quantite, prix_unitaire) VALUES
 (1, 1, 2, 1500),
 (1, 2, 1, 500);
+
+
+UPDATE utilisateurs SET email_verifie_le = CURRENT_TIMESTAMP;

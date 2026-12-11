@@ -151,6 +151,7 @@ class AuthController
         $newUser->mot_de_passe = password_hash($password, PASSWORD_DEFAULT);
         $newUser->role = 'utilisateur';
         $newUser->insert();
+        (new \App\Utils\VerificationEmail($this->db))->envoyer((int) $newUser->id, $email);
 
         session_regenerate_id(true);
         $_SESSION['user'] = [
@@ -161,7 +162,7 @@ class AuthController
             'role' => $newUser->role,
         ];
 
-        $this->app->redirect('/clients');
+        $this->app->redirect('/verification');
     }
 
     private function valeurFormulaire(mixed $value): string

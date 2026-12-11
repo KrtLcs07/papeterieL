@@ -1,0 +1,15 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Vérification de l'e-mail{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>Vérification de l'e-mail</h1>
+    {% if succes %}
+        <p class="ok">Votre adresse e-mail est vérifiée.</p>
+    {% else %}
+        <p class="erreur" role="alert">Ce lien est invalide ou expiré.</p>
+    {% endif %}
+    <p><a href="{{ base_url }}login">Se connecter</a></p>
+</div>
+{% endblock %}

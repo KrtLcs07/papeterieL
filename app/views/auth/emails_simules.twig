@@ -8,7 +8,7 @@
     {% for email in emails %}
         <p>
             {{ email.date }} — {{ email.destinataire }}<br>
-            <a href="{{ email.lien }}">Réinitialiser mon mot de passe</a>
+            <a href="{{ email.lien }}">Ouvrir le lien</a>
         </p>
     {% else %}
         <p>Aucun e-mail envoyé.</p>

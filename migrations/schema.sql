@@ -4,7 +4,8 @@ CREATE TABLE utilisateurs (
     prenom TEXT NOT NULL,
     email TEXT NOT NULL UNIQUE,
     mot_de_passe TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'utilisateur'
+    role TEXT NOT NULL DEFAULT 'utilisateur',
+    email_verifie_le TEXT
 );
 
 CREATE TABLE clients (
@@ -58,6 +59,18 @@ CREATE TABLE lignes_commande (
 CREATE TABLE reinitialisations_mdp (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     utilisateur_id INTEGER NOT NULL,
+    jeton_hash TEXT NOT NULL UNIQUE,
+    expire_le TEXT NOT NULL,
+    utilise_le TEXT,
+    cree_le TEXT NOT NULL,
+    FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE verifications_email (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    utilisateur_id INTEGER NOT NULL,
+    email TEXT NOT NULL,
     jeton_hash TEXT NOT NULL UNIQUE,
     expire_le TEXT NOT NULL,
     utilise_le TEXT,

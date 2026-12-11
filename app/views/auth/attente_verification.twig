@@ -1,0 +1,15 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Vérifiez votre e-mail{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>Vérifiez votre e-mail</h1>
+    {% if message %}<p class="ok">{{ message }}</p>{% endif %}
+    <p>Cliquez sur le lien reçu pour confirmer votre adresse.</p>
+    <form method="post" action="{{ base_url }}verification">
+        <button type="submit">Renvoyer le lien</button>
+    </form>
+    <p><a href="{{ base_url }}emails-simules">Voir les e-mails simulés</a></p>
+</div>
+{% endblock %}

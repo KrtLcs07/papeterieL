@@ -27,7 +27,7 @@ class ProfilController
         $this->afficherFormulaire([
             'nom' => (string) ($user['nom'] ?? ''),
             'prenom' => (string) ($user['prenom'] ?? ''),
-            'email' => (string) ($user['email'] ?? ''),
+            'email' => (string) ($this->db->fetchRow('SELECT email FROM utilisateurs WHERE id = ?', [$user['id'] ?? 0])['email'] ?? ''),
         ], [], (string) ($this->app->request()->query->succes ?? ''));
     }
 
@@ -67,14 +67,21 @@ class ProfilController
             return;
         }
 
+        $emailChange = $donnees['email'] !== $utilisateur->email;
+
+        // L'e-mail n'est pas modifié ici : l'ancien reste jusqu'à la confirmation
         $utilisateur->nom = $donnees['nom'];
         $utilisateur->prenom = $donnees['prenom'];
-        $utilisateur->email = $donnees['email'];
         $utilisateur->save();
 
         $_SESSION['user']['nom'] = $donnees['nom'];
         $_SESSION['user']['prenom'] = $donnees['prenom'];
-        $_SESSION['user']['email'] = $donnees['email'];
+
+        if ($emailChange) {
+            (new \App\Utils\VerificationEmail($this->db))->envoyer($id, $donnees['email']);
+            $this->app->redirect('/profil?succes=email');
+            return;
+        }
 
         $this->app->redirect('/profil?succes=modifie');
     }

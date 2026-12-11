@@ -8,6 +8,7 @@
     <h1>Mon profil</h1>
     {% if succes == 'modifie' %}<p class="ok">Profil modifié.</p>{% endif %}
     {% if succes == 'mdp' %}<p class="ok">Mot de passe modifié.</p>{% endif %}
+    {% if succes == 'email' %}<p class="ok">Un lien a été envoyé à votre nouvelle adresse. L'ancienne reste active jusqu'à la confirmation.</p>{% endif %}
     <form method="post" action="{{ base_url }}profil">
         <p>
             <label>Nom *<br>
