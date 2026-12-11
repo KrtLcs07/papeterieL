@@ -239,7 +239,7 @@ apres le test , la barre de recherche suggere "client4" c est l exemple que j ai
 - [x] Consulter le tableau de bord et vérifier la cohérence des totaux avec les listes
 - [x] Changer son mot de passe en saisissant l'ancien
 
-**Adresse du dernier commit : f136ee662c71363893ccd34ab85437e48411a315**
+**Adresse du dernier commit :**Adresse du dernier commit : https://github.com/KrtLcs07/papeterieL/commit/ddde5010be1d15e8ff49826e20c5265dd04e8e51****
 ---
 ## Usage de l'IA
 
