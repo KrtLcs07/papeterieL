@@ -122,4 +122,4 @@ $router->group('', function (Router $router) use ($app) {
         $router->post('/utilisateurs/@id:[0-9]+/role', [AdminController::class, 'changerRole']);
         $router->get('/journal', [AdminController::class, 'journal']);
     }, [new AuthMiddleware($app, ['administrateur'])]);
-}, [SecurityHeadersMiddleware::class]);
+}, [SecurityHeadersMiddleware::class, \App\Middleware\AntiDoublonMiddleware::class]);

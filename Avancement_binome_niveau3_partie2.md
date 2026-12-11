@@ -108,22 +108,24 @@ Un fichier par langue (`app/lang/fr.php` et `app/lang/en.php`), avec les mêmes 
 ---
 
 ## Étape 4 : Gestion de la perte de connexion
-
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Message clair lorsqu'une requête échoue faute de réseau | [ ] | … | … |
-| Saisie du formulaire conservée après l'échec | [ ] | … | … |
-| Bouton pour réessayer | [ ] | … | … |
-| Détection de l'état en ligne ou hors ligne | [ ] | … | … |
-| Aucun doublon créé lorsque l'utilisateur réessaie | [ ] | … | … |
+| Message clair lorsqu'une requête échoue faute de réseau | [x] | 11/12/2026 | ETU 2 |
+| Saisie du formulaire conservée après l'échec | [x] | 11/12/2026 | ETU 2 |
+| Bouton pour réessayer | [x] | 11/12/2026 | ETU 2 |
+| Détection de l'état en ligne ou hors ligne | [x] | 11/12/2026 | ETU 2 |
+| Aucun doublon créé lorsque l'utilisateur réessaie | [x] | 11/12/2026 | ETU 2 |
 
 **Méthode du test (par exemple coupure du réseau dans les outils du navigateur) et résultat :**
 
-…
+Dans les outils du navigateur (F12, onglet Réseau, mode « Offline »), envoi du formulaire de création d'un client : un message s'affiche, rien n'est envoyé et la saisie reste. Après retour en ligne, le bouton « Réessayer » crée le client une seule fois.
 
 **Explication en 3 lignes : pourquoi un nouvel essai peut créer un doublon et comment l'éviter :**
+Le serveur peut recevoir la demande et créer l'élément, mais la réponse se perd à cause de la coupure.
+L'utilisateur croit que cela a échoué et réessaie : le serveur crée alors un second élément.
+Pour l'éviter, chaque formulaire porte un numéro unique, et le serveur refuse un numéro déjà reçu.
 
-…
+
 
 ---
 

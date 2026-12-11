@@ -81,6 +81,7 @@ p.erreur { background:#fef2f2; padding:0.7rem 1rem; border-radius:8px; }
   td::before { content:attr(data-label); color:var(--gris); font-size:0.85rem; }
   tr:hover td { background:transparent; }
 }
+[hidden] { display:none !important; }
     </style>
     {% block head %}{% endblock %}
 </head>
@@ -120,6 +121,11 @@ p.erreur { background:#fef2f2; padding:0.7rem 1rem; border-radius:8px; }
         </nav>
     </header>
     <main>
+        <p id="alerte-reseau" class="erreur" role="alert" hidden>
+            <span aria-hidden="true">📡</span>
+            <strong id="alerte-reseau-texte"></strong>
+            <button type="button" id="reessayer" hidden>Réessayer</button>
+        </p>
         {% block body %}{% endblock %}
     </main>
     <script nonce="{{ csp_nonce }}">
@@ -150,6 +156,70 @@ p.erreur { background:#fef2f2; padding:0.7rem 1rem; border-radius:8px; }
             });
         });
     });
+</script>
+<script nonce="{{ csp_nonce }}">
+(function () {
+    var alerte = document.getElementById('alerte-reseau');
+    var texte = document.getElementById('alerte-reseau-texte');
+    var bouton = document.getElementById('reessayer');
+    var enAttente = null;
+
+    function afficher(message) {
+        texte.textContent = message;
+        bouton.hidden = enAttente === null;
+        alerte.hidden = false;
+        alerte.scrollIntoView();
+    }
+
+    // On vérifie que le serveur répond avant d'envoyer
+    function envoyer(form, boutonClique) {
+        fetch('{{ base_url }}images/logo.svg', { method: 'HEAD', cache: 'no-store' })
+            .then(function () {
+                enAttente = null;
+                alerte.hidden = true;
+                form.dataset.verifie = '1';
+                form.requestSubmit(boutonClique);
+            })
+            .catch(function () {
+                enAttente = { form: form, bouton: boutonClique };
+                afficher('Pas de connexion : rien n’a été envoyé, votre saisie est conservée.');
+            });
+    }
+
+    document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (form.method !== 'post') { return; }
+        if (!form.querySelector('input[name="envoi_id"]')) {
+            var numero = document.createElement('input');
+            numero.type = 'hidden';
+            numero.name = 'envoi_id';
+            numero.value = Date.now() + '-' + Math.random().toString(36).slice(2);
+            form.appendChild(numero);
+        }
+        if (form.dataset.verifie) { delete form.dataset.verifie; return; }
+        e.preventDefault();
+        e.stopPropagation();
+        envoyer(form, e.submitter);
+    }, true);
+
+    bouton.addEventListener('click', function () {
+        if (enAttente) { envoyer(enAttente.form, enAttente.bouton); }
+    });
+
+    // Retour avec le bouton « précédent » : nouveau numéro au prochain envoi
+    window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+            document.querySelectorAll('input[name="envoi_id"]').forEach(function (i) { i.remove(); });
+        }
+    });
+
+    window.addEventListener('offline', function () {
+        afficher('Vous êtes hors ligne.');
+    });
+    window.addEventListener('online', function () {
+        afficher('Connexion rétablie.');
+    });
+})();
 </script>
 </body>
 </html>
