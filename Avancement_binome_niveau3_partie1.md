@@ -146,7 +146,7 @@ Tant que son adresse n'est pas vérifiée, l'utilisateur peut se connecter et co
 - [x] `schema.sql` et `seed.sql` à jour
 - [x] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
 
-**Adresse du dernier commit : …**
+**Adresse du dernier commit : a9ff2d793adbc435761631a0a7789675016cfe8b**
 
 ---
 ## Usage de l'IA
