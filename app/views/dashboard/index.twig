@@ -2,29 +2,13 @@
 
 {% block title %}Tableau de bord{% endblock %}
 
-{% block head %}
-    <style nonce="{{ csp_nonce }}">
-        .dashboard-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-bottom: 1rem; }
-        .dashboard-filter label { display: flex; flex-direction: column; gap: 0.25rem; }
-        .dashboard-filter select, .dashboard-filter button { padding: 0.45rem; }
-        .dashboard-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
-        .dashboard-metric { margin: 0; }
-        .dashboard-metric h2 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--muted); }
-        .dashboard-metric p { margin: 0; font-size: 1.75rem; font-weight: 700; }
-        .dashboard-chart { width: 100%; height: auto; overflow: visible; }
-        .dashboard-chart .axis { stroke: var(--border); stroke-width: 1; }
-        .dashboard-chart .bar { fill: var(--accent); }
-        .dashboard-chart text { fill: var(--muted); font: 12px system-ui, sans-serif; text-anchor: middle; }
-    </style>
-{% endblock %}
-
 {% block body %}
 <div class="card">
     <h1>Tableau de bord</h1>
     {% if notifications %}
     {% if late_orders_count > 0 %}
         <p class="erreur">
-            <span aria-hidden="true">⏰</span>
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
             <strong>Commandes en retard :</strong>
             {{ late_orders_count }} commande(s) validée(s) depuis plus de 3 jours et non livrée(s).
             {% if auth_user.role == 'manager' %}
@@ -34,7 +18,7 @@
     {% endif %}
     {% if low_stock_count > 0 %}
         <p class="erreur">
-            <span aria-hidden="true">📦</span>
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
             <strong>Stock bas :</strong>
             {{ low_stock_count }} produit(s) avec 5 unités ou moins.
             {% if auth_user.role != 'manager' %}

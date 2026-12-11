@@ -4,7 +4,12 @@
 
 {% block body %}
 <div class="card">
-    <h1>Commande #{{ commande.id }}</h1>
+    <p class="muted"><a href="{{ base_url }}commandes">Commandes</a> › #{{ commande.id }}</p>
+
+    <div class="detail-entete">
+        <h1>Commande #{{ commande.id }}</h1>
+        <span class="badge badge-{{ commande.statut }}">{{ statuts[commande.statut] ?? commande.statut }}</span>
+    </div>
 
     {% if succes == 'cree' %}
         <p class="ok" role="status">Commande enregistrée. Voulez-vous la valider ou l'annuler ?</p>
@@ -12,16 +17,19 @@
         <p class="ok" role="status">Le statut de la commande a été mis à jour.</p>
     {% endif %}
 
-    <p><strong>Date :</strong> {{ commande.date_commande }}</p>
-    <p>
-        <strong>Client :</strong>
-        {% if client %}
-            {{ client.nom }}{% if client.prenom %} {{ client.prenom }}{% endif %}
-        {% else %}
-            Sans client
-        {% endif %}
-    </p>
-    <p><strong>Statut actuel :</strong> {{ statuts[commande.statut] ?? commande.statut }}</p>
+    <dl class="fiche">
+        <div><dt>Date</dt><dd>{{ commande.date_commande }}</dd></div>
+        <div>
+            <dt>Client</dt>
+            <dd>
+                {% if client %}
+                    {{ client.nom }}{% if client.prenom %} {{ client.prenom }}{% endif %}
+                {% else %}
+                    Sans client
+                {% endif %}
+            </dd>
+        </div>
+    </dl>
 
     <h2>Articles</h2>
     {% if lignes is empty %}
@@ -49,10 +57,11 @@
         </table>
     {% endif %}
 
-    <p><strong>Total :</strong> {{ commande.total|number_format(2, ',', ' ') }} Ar</p>
+    <p class="cmd-total">Total : {{ commande.total|number_format(2, ',', ' ') }} Ar</p>
 
     {% if commande.statut == 'brouillon' %}
         <h2>Décision sur la commande</h2>
+        <div class="actions">
         <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/statut">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="statut" value="validee">
@@ -63,6 +72,7 @@
             <input type="hidden" name="statut" value="annulee">
             <button type="submit" class="btn-danger">Annuler la commande</button>
         </form>
+        </div>
     {% endif %}
 
     {% if transitions is not empty %}
@@ -114,7 +124,5 @@
             </tbody>
         </table>
     {% endif %}
-
-    <p><a href="{{ base_url }}commandes">Retour à la liste</a></p>
 </div>
 {% endblock %}

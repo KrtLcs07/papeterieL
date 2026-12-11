@@ -2,21 +2,6 @@
 
 {% block title %}Confirmation de la commande #{{ commande.id }}{% endblock %}
 
-{% block head %}
-    <style nonce="{{ csp_nonce }}">
-        .cmd-entete { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; }
-        .cmd-entete h1 { margin:0; }
-        .badge { padding:0.25rem 0.8rem; border-radius:999px; font-size:0.85rem; font-weight:600; background:#eef0f3; color:#333; }
-        .badge-validee { background:#ecfdf3; color:#15803d; }
-        .badge-annulee { background:#fef2f2; color:#b91c1c; }
-        .cmd-infos { display:flex; flex-wrap:wrap; gap:3rem; margin:1.25rem 0; padding:1rem 1.25rem; background:var(--fond); border-radius:8px; }
-        .cmd-infos span { display:block; font-size:0.8rem; color:var(--gris); text-transform:uppercase; }
-        .cmd-total { text-align:right; font-size:1.35rem; font-weight:700; margin:1rem 0; }
-        .cmd-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0.75rem; border-top:1px solid var(--bordure); padding-top:1.25rem; }
-        .cmd-actions form { margin:0; }
-    </style>
-{% endblock %}
-
 {% block body %}
 <div class="card">
     <div class="cmd-entete">

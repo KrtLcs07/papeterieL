@@ -5,21 +5,35 @@
 {% block body %}
 <div class="card">
     <p class="muted"><a href="{{ base_url }}produits">Produits</a> › {{ produit.nom }}</p>
-    <h1>{{ produit.nom }}</h1>
+
+    <div class="detail-entete">
+        <h1>{{ produit.nom }}</h1>
+        <div class="actions">
+            <a class="btn" href="{{ base_url }}produits/{{ produit.id }}/modifier">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                Modifier
+            </a>
+            <a class="btn btn-contour" href="{{ base_url }}produits/{{ produit.id }}/supprimer">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                Supprimer
+            </a>
+            {% if user.role == 'administrateur' %}
+            <form method="post" action="{{ base_url }}produits/{{ produit.id }}/supprimer-definitivement"
+                data-confirm="Supprimer DÉFINITIVEMENT ce produit ? Cette action est irréversible.">
+                <button type="submit" class="btn-danger">Supprimer définitivement</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+
     {% if succes == 'modifie' %}<p class="ok">Produit modifié.</p>{% endif %}
     {% if erreur == 'lie' %}<p class="erreur">Suppression impossible : ce produit est lié à des commandes.</p>{% endif %}
-    <p>Catégorie : {{ produit.categorie }}</p>
-    <p>Prix : {{ produit.prix }}</p>
-    <p>Stock : {{ produit.stock }}</p>
-    <p>Description : {{ produit.description }}</p>
-    <p><a href="{{ base_url }}produits/{{ produit.id }}/modifier">Modifier</a></p>
-    <p><a href="{{ base_url }}produits/{{ produit.id }}/supprimer">Supprimer</a></p>
-    {% if user.role == 'administrateur' %}
-    <form method="post" action="{{ base_url }}produits/{{ produit.id }}/supprimer-definitivement"
-        data-confirm="Supprimer DÉFINITIVEMENT ce produit ? Cette action est irréversible.">
-    <button type="submit" class="btn-danger">Supprimer définitivement</button>
-    </form>
-    {% endif %}
-    <p><a href="{{ base_url }}produits">Retour à la liste</a></p>
+
+    <dl class="fiche">
+        <div><dt>Catégorie</dt><dd>{{ produit.categorie }}</dd></div>
+        <div><dt>Prix</dt><dd>{{ produit.prix|number_format(2, ',', ' ') }} Ar</dd></div>
+        <div><dt>Stock</dt><dd>{{ produit.stock }}{% if produit.stock <= 5 %} <span class="badge badge-annulee">Stock bas</span>{% endif %}</dd></div>
+        <div class="large"><dt>Description</dt><dd>{{ produit.description ?: 'Aucune description.' }}</dd></div>
+    </dl>
 </div>
 {% endblock %}

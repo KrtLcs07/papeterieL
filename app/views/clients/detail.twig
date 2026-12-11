@@ -5,22 +5,36 @@
 {% block body %}
 <div class="card">
     <p class="muted"><a href="{{ base_url }}clients">Clients</a> › {{ client.nom }}</p>
+
+    <div class="detail-entete">
+        <h1>{{ client.nom }} {{ client.prenom }}</h1>
+        <div class="actions">
+            <a class="btn" href="{{ base_url }}clients/{{ client.id }}/modifier">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                Modifier
+            </a>
+            <a class="btn btn-contour" href="{{ base_url }}clients/{{ client.id }}/supprimer">
+                <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                Supprimer
+            </a>
+            {% if user.role == 'administrateur' %}
+            <form method="post" action="{{ base_url }}clients/{{ client.id }}/supprimer-definitivement"
+                data-confirm="Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.">
+                <button type="submit" class="btn-danger">Supprimer définitivement</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+
     {% if succes == 'ajoute' %}<p class="ok">Client ajouté.</p>{% endif %}
     {% if succes == 'modifie' %}<p class="ok">Client modifié.</p>{% endif %}
     {% if succes == 'supprime' %}<p class="ok">Client supprimé.</p>{% endif %}
     {% if erreur == 'lie' %}<p class="erreur">Suppression impossible : ce client a des commandes.</p>{% endif %}
-    <h1>{{ client.nom }} {{ client.prenom }}</h1>
-    <p>Email : {{ client.email }}</p>
-    <p>Téléphone : {{ client.telephone }}</p>
-    <p>Adresse : {{ client.adresse }}</p>
-    <p><a href="{{ base_url }}clients/{{ client.id }}/modifier">Modifier</a></p>
-    <p><a href="{{ base_url }}clients/{{ client.id }}/supprimer">Supprimer</a></p>
-    {% if user.role == 'administrateur' %}
-        <form method="post" action="{{ base_url }}clients/{{ client.id }}/supprimer-definitivement"
-        data-confirm="Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.">
-    <button type="submit" class="btn-danger">Supprimer définitivement</button>
-    </form>
-    {% endif %}
-    <p><a href="{{ base_url }}clients">Retour à la liste</a></p>
+
+    <dl class="fiche">
+        <div><dt>Email</dt><dd>{{ client.email ?: '—' }}</dd></div>
+        <div><dt>Téléphone</dt><dd>{{ client.telephone ?: '—' }}</dd></div>
+        <div class="large"><dt>Adresse</dt><dd>{{ client.adresse ?: '—' }}</dd></div>
+    </dl>
 </div>
 {% endblock %}
