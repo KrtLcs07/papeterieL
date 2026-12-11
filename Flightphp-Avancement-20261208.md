@@ -234,8 +234,8 @@ apres le test , la barre de recherche suggere "client4" c est l exemple que j ai
 
 - [x] S'inscrire, puis se connecter
 - [x] Créer un client avec une erreur volontaire dans le formulaire, puis la corriger
-- [ ] Créer une commande de deux lignes pour ce client
-- [ ] Filtrer et trier la liste des commandes, puis ouvrir le détail de l'une d'elles
+- [x] Créer une commande de deux lignes pour ce client
+- [x] Filtrer et trier la liste des commandes, puis ouvrir le détail de l'une d'elles
 - [ ] Tenter une action interdite avec un compte utilisateur et obtenir un refus clair
 - [ ] Supprimer un élément avec confirmation et vérifier le comportement des données liées
 - [ ] Consulter le tableau de bord et vérifier la cohérence des totaux avec les listes

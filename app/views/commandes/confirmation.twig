@@ -2,56 +2,84 @@
 
 {% block title %}Confirmation de la commande #{{ commande.id }}{% endblock %}
 
+{% block head %}
+    <style nonce="{{ csp_nonce }}">
+        .cmd-entete { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; }
+        .cmd-entete h1 { margin:0; }
+        .badge { padding:0.25rem 0.8rem; border-radius:999px; font-size:0.85rem; font-weight:600; background:#eef0f3; color:#333; }
+        .badge-validee { background:#ecfdf3; color:#15803d; }
+        .badge-annulee { background:#fef2f2; color:#b91c1c; }
+        .cmd-infos { display:flex; flex-wrap:wrap; gap:3rem; margin:1.25rem 0; padding:1rem 1.25rem; background:var(--fond); border-radius:8px; }
+        .cmd-infos span { display:block; font-size:0.8rem; color:var(--gris); text-transform:uppercase; }
+        .cmd-total { text-align:right; font-size:1.35rem; font-weight:700; margin:1rem 0; }
+        .cmd-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0.75rem; border-top:1px solid var(--bordure); padding-top:1.25rem; }
+        .cmd-actions form { margin:0; }
+    </style>
+{% endblock %}
+
 {% block body %}
 <div class="card">
-    <h1>Commande #{{ commande.id }}</h1>
+    <div class="cmd-entete">
+        <h1>Commande #{{ commande.id }}</h1>
+        <span class="badge badge-{{ commande.statut }}">{{ statuts[commande.statut] ?? commande.statut }}</span>
+    </div>
 
     {% if succes == 'cree' %}
-        <p role="status">Votre commande est enregistrée. Souhaitez-vous la valider ou l’annuler ?</p>
+        <p class="ok" role="status">Votre commande est enregistrée. Souhaitez-vous la valider ou l’annuler ?</p>
     {% elseif succes == 'statut' %}
-        <p role="status">Votre choix a été enregistré.</p>
+        <p class="ok" role="status">Votre choix a été enregistré.</p>
     {% endif %}
 
-    <p><strong>Date :</strong> {{ commande.date_commande }}</p>
-    <p>
-        <strong>Client :</strong>
-        {% if client %}
-            {{ client.nom }}{% if client.prenom %} {{ client.prenom }}{% endif %}
-        {% else %}
-            Sans client
-        {% endif %}
-    </p>
-    <p><strong>Statut :</strong> {{ statuts[commande.statut] ?? commande.statut }}</p>
+    <div class="cmd-infos">
+        <div>
+            <span>Client</span>
+            {% if client %}
+                {{ client.nom }}{% if client.prenom %} {{ client.prenom }}{% endif %}
+            {% else %}
+                Sans client
+            {% endif %}
+        </div>
+        <div>
+            <span>Date</span>
+            {{ commande.date_commande|date('d/m/Y à H:i') }}
+        </div>
+    </div>
 
-    <h2>Détail des articles</h2>
-    <ul>
-        {% for ligne in lignes %}
-            <li>
-                {{ ligne.produit_nom }} — {{ ligne.quantite }} ×
-                {{ ligne.prix_unitaire|number_format(2, ',', ' ') }} Ar
-                = {{ ligne.sous_total|number_format(2, ',', ' ') }} Ar
-            </li>
-        {% else %}
-            <li>Aucun article dans cette commande.</li>
-        {% endfor %}
-    </ul>
+    {% if lignes is empty %}
+        <p>Aucun article dans cette commande.</p>
+    {% else %}
+        <table>
+            <tr><th>Article</th><th>Quantité</th><th>Prix unitaire</th><th>Sous-total</th></tr>
+            {% for ligne in lignes %}
+                <tr>
+                    <td>{{ ligne.produit_nom }}</td>
+                    <td>{{ ligne.quantite }}</td>
+                    <td>{{ ligne.prix_unitaire|number_format(0, ',', ' ') }} Ar</td>
+                    <td>{{ ligne.sous_total|number_format(0, ',', ' ') }} Ar</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
 
-    <p><strong>Total :</strong> {{ commande.total|number_format(2, ',', ' ') }} Ar</p>
+    <p class="cmd-total">Total : {{ commande.total|number_format(0, ',', ' ') }} Ar</p>
 
     {% if commande.statut == 'brouillon' %}
         {% if erreurs.statut is defined %}
             <p class="erreur" role="alert">{{ erreurs.statut }}</p>
         {% endif %}
-        <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/decision">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <input type="hidden" name="statut" value="validee">
-            <button type="submit">Valider la commande</button>
-        </form>
-        <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/decision">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <input type="hidden" name="statut" value="annulee">
-            <button type="submit" class="btn-danger">Annuler la commande</button>
-        </form>
+        <div class="cmd-actions">
+            <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/decision"
+                data-confirm="Annuler cette commande ?">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="statut" value="annulee">
+                <button type="submit" class="btn-danger">Annuler la commande</button>
+            </form>
+            <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/decision">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="statut" value="validee">
+                <button type="submit">Valider la commande</button>
+            </form>
+        </div>
     {% endif %}
 </div>
 {% endblock %}
