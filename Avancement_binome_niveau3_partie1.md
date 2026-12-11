@@ -110,10 +110,10 @@ Tant que son adresse n'est pas vérifiée, l'utilisateur peut se connecter et co
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [x] | 11/12/2026 | ETU 2 |
-| Enregistrement automatique à chaque changement de statut | [x] | 11/12/2026 | ETU 2 |
-| Affichage chronologique dans le détail d'une commande | [x] | 11/12/2026 | ETU 2 |
-| Transitions de statut autorisées définies et contrôlées côté serveur | [x] | 11/12/2026 | ETU 2 |
+| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [x] | 10/12/2026 | ETU 1 |
+| Enregistrement automatique à chaque changement de statut | [x] | 10/12/2026 | ETU 1 |
+| Affichage chronologique dans le détail d'une commande | [x] | 10/12/2026 | ETU 1 |
+| Transitions de statut autorisées définies et contrôlées côté serveur | [x] | 10/12/2026 | ETU 1 |
 
 **Transitions autorisées (à compléter) :**
 
@@ -181,8 +181,8 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 (ETU003916) | … |
-| Membre 2 (ETU004386) | Mot de passe oublié, vérification de l'adresse e-mail, journal des actions, historique des statuts, tests de sécurité et README |
+| Membre 1 (ETU003916) | historique des statuts, tests de sécurité |
+| Membre 2 (ETU004386) | Mot de passe oublié, vérification de l'adresse e-mail, journal des actions, , tests de sécurité et README |
 
 ---
 
