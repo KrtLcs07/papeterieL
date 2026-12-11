@@ -1,8 +1,13 @@
 INSERT INTO utilisateurs (nom, prenom, email, mot_de_passe, role) VALUES
-('Rakoto', 'Jean', 'admin@papeterie.test', 'HASH', 'administrateur'),
-('Andry', 'Paul', 'employe@papeterie.test', 'HASH', 'utilisateur');
+('Rakoto', 'Jean', 'admin@papeterie.test', '$2y$12$mCIWPBDZmd6/UMoBBkAnlOVTeqWd5MsHB2dEPRjT7/gJW6ZHxNx0q', 'administrateur'),
+-- mot de passe : Demo1234!
+('Andry', 'Paul', 'employe@papeterie.test', '$2y$12$mCIWPBDZmd6/UMoBBkAnlOVTeqWd5MsHB2dEPRjT7/gJW6ZHxNx0q', 'utilisateur'),
+-- mot de passe : Demo1234!
+('Rasoa', 'Lina', 'gestionnaire@papeterie.test', '$2y$12$mCIWPBDZmd6/UMoBBkAnlOVTeqWd5MsHB2dEPRjT7/gJW6ZHxNx0q', 'gestionnaire'),
+-- mot de passe : Demo1234!
+('Randria', 'Marc', 'manager@papeterie.test', '$2y$12$mCIWPBDZmd6/UMoBBkAnlOVTeqWd5MsHB2dEPRjT7/gJW6ZHxNx0q', 'manager');
+-- mot de passe : Demo1234!
 
--- commande pour generer le hash dans terminal : php -r "echo password_hash('Admin123!', PASSWORD_DEFAULT);"
 
 INSERT INTO categories (nom) VALUES ('Cahiers'), ('Stylos');
 
