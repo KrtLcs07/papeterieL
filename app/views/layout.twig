@@ -87,7 +87,9 @@ p.erreur { background:#fef2f2; padding:0.7rem 1rem; border-radius:8px; }
 
 <body>
     <header>
-        <div class="brand"><img src="{{ base_url }}images/logo.svg" alt=""> Papeterie L</div>
+        <a class="brand" href="{{ base_url }}{% if auth_user is null %}login{% elseif auth_user.role == 'utilisateur' %}commandes/creer{% else %}dashboard{% endif %}">
+            <img src="{{ base_url }}images/logo.svg" alt=""> Papeterie L
+        </a>
         <nav>
             {% if auth_user is not null %}
                 <a href="{{ base_url }}clients">Clients</a>

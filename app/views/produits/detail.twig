@@ -14,7 +14,7 @@
     <p>Description : {{ produit.description }}</p>
     <p><a href="{{ base_url }}produits/{{ produit.id }}/modifier">Modifier</a></p>
     <p><a href="{{ base_url }}produits/{{ produit.id }}/supprimer">Supprimer</a></p>
-    {% if user.role == 'admin' %}
+    {% if user.role == 'administrateur' %}
     <form method="post" action="{{ base_url }}produits/{{ produit.id }}/supprimer-definitivement"
         data-confirm="Supprimer DÉFINITIVEMENT ce produit ? Cette action est irréversible.">
     <button type="submit" class="btn-danger">Supprimer définitivement</button>
