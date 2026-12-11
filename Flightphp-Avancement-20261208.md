@@ -33,20 +33,18 @@
 ---
 
 ## Vue d'ensemble
-
 | #   | Étape                                         | Statut  | Date de fin |
 | --- | --------------------------------------------- | ------- | ----------- |
-| 1   | Produits et catégories                        | À faire | …           |
-| 2   | Commandes et lignes de commande               | À faire | …           |
-| 3   | Tri, recherche et filtres                     | À faire | …           |
-| 4   | Formulaires complets                          | À faire | …           |
-| 5   | Suppression logique et suppression définitive | À faire | …           |
-| 6   | Tableau de bord                               | À faire | …           |
-| 7   | Profil et paramètres                          | À faire | …           |
-| 8   | Navigation et retours à l'utilisateur         | À faire | …           |
-| 9   | Design finalisé                               | À faire | …           |
-| 10  | Jalon final et démonstration                  | À faire | …           |
-
+| 1   | Produits et catégories                        | Terminé | 08/12/2026  |
+| 2   | Commandes et lignes de commande               | Terminé | 10/12/2026  |
+| 3   | Tri, recherche et filtres                     | Terminé | 10/12/2026  |
+| 4   | Formulaires complets                          | Terminé | 10/12/2026  |
+| 5   | Suppression logique et suppression définitive | Terminé | 09/12/2026  |
+| 6   | Tableau de bord                               | Terminé | 10/12/2026  |
+| 7   | Profil et paramètres                          | Terminé | 10/12/2026  |
+| 8   | Navigation et retours à l'utilisateur         | Terminé | 10/12/2026  |
+| 9   | Design finalisé                               | Terminé | 11/12/2026  |
+| 10  | Jalon final et démonstration                  | Terminé | 11/12/2026  |
 ---
 
 ## Étape 1 : Produits et catégories
@@ -238,28 +236,31 @@ apres le test , la barre de recherche suggere "client4" c est l exemple que j ai
 - [x] Filtrer et trier la liste des commandes, puis ouvrir le détail de l'une d'elles
 - [x] Tenter une action interdite avec un compte utilisateur et obtenir un refus clair
 - [x] Supprimer un élément avec confirmation et vérifier le comportement des données liées
-- [bx] Consulter le tableau de bord et vérifier la cohérence des totaux avec les listes
+- [x] Consulter le tableau de bord et vérifier la cohérence des totaux avec les listes
 - [x] Changer son mot de passe en saisissant l'ancien
 
-**Adresse du dernier commit : …**
+**Adresse du dernier commit : f136ee662c71363893ccd34ab85437e48411a315**
 ---
-
 ## Usage de l'IA
 
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 | ----- | ------------- | ----------------------- | ---------------------- | ----------------------------------- |
-| …     | …             | …                       | …                      | …                                   |
+| 1 à 4 | claude | Être guidé pour le code et écrire les tests de validation | `composer check`, essais dans le navigateur | Code recopié et adapté à la main |
+| 5 | claude | Suppression logique et définitive, correction d'erreurs 403 et 404 | Test dans le navigateur avec une donnée liée | Routes réorganisées, affichage du détail corrigé par l'IA |
+| 7 | claude | Créer la page profil et le changement de mot de passe | Tests PHPUnit | Code généré par l'IA, avec notre accord |
+| 8 | claude | Améliorer la navigation et les messages | Essais dans le navigateur, tests PHPUnit | Fil d'Ariane, messages et confirmations ajoutés |
+| 9 | claude | Charte graphique, style et affichage sur téléphone | Contrôle visuel sur ordinateur et téléphone | CSS retravaillé car le premier rendu ne nous plaisait pas |
+| 10 | claude | README, comptes de démonstration et note de recherche | Connexion avec les comptes, scénario de démonstration | Mots de passe indiqués en commentaire |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
-…
+L'IA a proposé `onsubmit="return confirm(...)"` pour confirmer une suppression. En testant, aucune confirmation ne fonctionnait : la politique de sécurité du site (CSP) bloque le JavaScript écrit dans les balises HTML. La solution a été un attribut `data-confirm`, géré par un script autorisé dans `layout.twig`.
 
 **Une notion comprise grâce à l'IA et expliquée ici avec les mots du binôme :**
 
-…
-
+La suppression logique n'efface pas la ligne : elle enregistre une date de suppression, et la donnée n'apparaît plus dans les listes. Les anciennes commandes gardent ainsi leur client et leurs produits.
 ---
 
 ## Journal de séance
@@ -268,25 +269,29 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 | ---- | ----- | ------- | ------------- | -------- |
-| …    | …     | …       | …             | …        |
+| 08/12 (soir) | 2 h | Produits et catégories (liste, détail, création, modification), tables des commandes | Recherche, tri, validation | Aucun |
+| 09/12 | 3 h | Recherche et tri, validation des formulaires, suppression, modèles des commandes | Commandes, tableau de bord, profil | Erreurs 403 liées aux rôles |
+| 10/12 | 3 h | Saisie et statuts des commandes, filtres, tableau de bord, profil, navigation, logo et charte | Affichage téléphone, démonstration | Conflits Git et un test en échec après la fusion |
+| 11/12 | 2 h | Affichage téléphone, README, comptes de démonstration, note de recherche, scénario de démonstration | Bilan du binôme, fusion dans `main` | Noms de rôles différents entre le code et la base |
 
 ---
 
 ## Répartition globale du travail
 
-| Membre           | Principales contributions |
-| ---------------- | ------------------------- |
-| Membre 1 (ETU 1) | …                         |
+| Membre | Principales contributions |
+| ------ | ------------------------- |
+| Membre 1 (ETU003916) – Lucas | Mise en place du projet, inscription, connexion et déconnexion, rôles et contrôle d'accès, page 403, commandes (saisie, lignes, totaux, statuts, détail, recherche, filtres et tri), tableau de bord, tests de connexion et de validation des commandes |
+| Membre 2 (ETU004386) – Maeva | Schéma et données de test, clients, produits et catégories (liste, détail, formulaires, recherche, tri, pagination, suppression), profil et mot de passe, navigation et messages, logo, charte et affichage téléphone, README et note de recherche |
 | Membre 2 (ETU 2) | …                         |
 
 ---
 
 ## Bilan du binôme
 
-**Points réussis :** …
+**Points réussis :** L'application fonctionne de bout en bout : inscription et connexion, gestion des clients et des produits, commandes à plusieurs lignes, tableau de bord et profil. Les droits changent selon le rôle, et l'affichage s'adapte au téléphone.
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** Garder les mêmes noms de rôles entre les routes, les vues et la base de données, ce qui provoquait des erreurs 403. Fusionner le travail de nos deux branches Git sans casser le code ni les tests.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** Une route relie une adresse et une méthode (GET pour afficher, POST pour envoyer) à une fonction d'un contrôleur. Les données envoyées par un formulaire doivent toujours être vérifiées côté serveur. L'accès à la base se fait avec des requêtes préparées, pour éviter les injections SQL.
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** La répartition des droits entre les rôles « gestionnaire » et « manager », et les erreurs restantes signalées par PHPStan.
