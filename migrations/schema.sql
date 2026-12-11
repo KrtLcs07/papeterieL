@@ -77,3 +77,21 @@ CREATE TABLE verifications_email (
     cree_le TEXT NOT NULL,
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id) ON DELETE CASCADE
 );
+
+CREATE TABLE audit_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    utilisateur_id INTEGER,
+    action TEXT NOT NULL,
+    details TEXT,
+    cree_le TEXT NOT NULL
+);
+
+CREATE TABLE historique_statuts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    commande_id INTEGER NOT NULL,
+    ancien_statut TEXT NOT NULL,
+    nouveau_statut TEXT NOT NULL,
+    utilisateur_id INTEGER,
+    cree_le TEXT NOT NULL,
+    FOREIGN KEY (commande_id) REFERENCES commandes(id)
+);

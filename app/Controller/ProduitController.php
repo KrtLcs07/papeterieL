@@ -228,6 +228,7 @@ public function supprimer(string $id): void
     }
     $produit->date_suppression = date('Y-m-d H:i:s');
     $produit->save();
+    (new \App\Utils\Journal($this->db))->ajouter('suppression_logique', 'Produit n°' . (int) $id, (int) ($_SESSION['user']['id'] ?? 0));
     $this->app->redirect('/produits?succes=supprime');
 }
 
@@ -249,6 +250,7 @@ public function supprimerDefinitivement(string $id): void
     }
 
     $this->db->runQuery('DELETE FROM produits WHERE id = ?', [(int) $id]);
+    (new \App\Utils\Journal($this->db))->ajouter('suppression_definitive', 'Produit n°' . (int) $id, (int) ($_SESSION['user']['id'] ?? 0));
     $this->app->redirect('/produits?succes=definitif');
 }
 

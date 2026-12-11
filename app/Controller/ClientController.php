@@ -203,6 +203,7 @@ public function supprimer(string $id): void
 
     $client->date_suppression = date('Y-m-d H:i:s');
     $client->save();
+    (new \App\Utils\Journal($this->db))->ajouter('suppression_logique', 'Client n°' . (int) $id, (int) ($_SESSION['user']['id'] ?? 0));
 
     $this->app->redirect('/clients?succes=supprime');
 }
@@ -241,6 +242,7 @@ public function supprimer(string $id): void
         }
 
         $this->db->runQuery('DELETE FROM clients WHERE id = ?', [(int) $id]);
+        (new \App\Utils\Journal($this->db))->ajouter('suppression_definitive', 'Client n°' . (int) $id, (int) ($_SESSION['user']['id'] ?? 0));
         $this->app->redirect('/clients?succes=definitif');
     }
 

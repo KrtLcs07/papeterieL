@@ -1,0 +1,43 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Journal{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1>Journal des actions</h1>
+    <form method="get" action="{{ base_url }}admin/journal">
+        <select name="action" aria-label="Action">
+            <option value="">Toutes les actions</option>
+            {% for a in ['connexion_echouee', 'suppression_logique', 'suppression_definitive', 'changement_role'] %}
+                <option value="{{ a }}" {% if a == filtres.action %}selected{% endif %}>{{ a }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" name="utilisateur" placeholder="E-mail" aria-label="Utilisateur" value="{{ filtres.utilisateur }}">
+        <input type="date" name="date" aria-label="Date" value="{{ filtres.date }}">
+        <button type="submit">Filtrer</button>
+        <a href="{{ base_url }}admin/journal">Effacer</a>
+    </form>
+    <table>
+        <thead>
+            <tr><th>Date</th><th>Action</th><th>Utilisateur</th><th>Détails</th></tr>
+        </thead>
+        <tbody>
+            {% for ligne in lignes %}
+                <tr>
+                    <td>{{ ligne.cree_le }}</td>
+                    <td>{{ ligne.action }}</td>
+                    <td>{{ ligne.email ?: 'inconnu' }}</td>
+                    <td>{{ ligne.details }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4">Aucune action enregistrée.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>
+        {% if page > 1 %}<a href="{{ base_url }}admin/journal?{{ filtres|url_encode }}&page={{ page - 1 }}">← Précédent</a>{% endif %}
+        Page {{ page }} / {{ pages }}
+        {% if page < pages %}<a href="{{ base_url }}admin/journal?{{ filtres|url_encode }}&page={{ page + 1 }}">Suivant →</a>{% endif %}
+    </p>
+</div>
+{% endblock %}

@@ -64,6 +64,11 @@ class AuthController
         $userModel = new Utilisateur($this->db);
         $user = $userModel->eq('email', $email)->first();
         if (!$user->isHydrated() || !password_verify($password, $user->mot_de_passe)) {
+            (new \App\Utils\Journal($this->db))->ajouter(
+                'connexion_echouee',
+                'Adresse saisie : ' . $email,
+                $user->isHydrated() ? (int) $user->id : null
+            );
             $this->afficherLogin($email, [
                 'password' => 'Adresse e-mail ou mot de passe incorrect.',
             ]);

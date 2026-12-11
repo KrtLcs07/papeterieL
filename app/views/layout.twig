@@ -100,6 +100,10 @@ p.erreur { background:#fef2f2; padding:0.7rem 1rem; border-radius:8px; }
             {% if auth_user is not null and auth_user.role in ['manager', 'gestionnaire', 'administrateur'] %}
                 <a href="{{ base_url }}dashboard">Tableau de bord</a>
             {% endif %}
+            {% if auth_user is not null and auth_user.role == 'administrateur' %}
+                <a href="{{ base_url }}admin/utilisateurs">Utilisateurs</a>
+                <a href="{{ base_url }}admin/journal">Journal</a>
+            {% endif %}
             {% if auth_user is not null and auth_user.role == 'utilisateur' %}
                 <a href="{{ base_url }}commandes/mes-brouillons">Mes brouillons</a>
             {% elseif auth_user is not null and auth_user.role == 'manager' %}
