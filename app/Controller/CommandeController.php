@@ -24,6 +24,13 @@ class CommandeController
         'annulee' => 'Annulée',
     ];
 
+    private const TRANSITIONS = [
+        'brouillon' => ['validee', 'annulee'],
+        'validee' => ['livree', 'annulee'],
+        'livree' => [],
+        'annulee' => [],
+    ];
+
     /** @var Engine */
     private $app;
 
@@ -144,6 +151,7 @@ class CommandeController
 
         $commande->statut = $statut;
         $commande->save();
+        $this->enregistrerHistorique((int) $id, 'brouillon', $statut);
         $this->app->redirect('/commandes/' . (int) $id . '/confirmation?succes=statut');
     }
 
@@ -163,19 +171,33 @@ class CommandeController
             return;
         }
 
-        if (!array_key_exists($statut, self::STATUTS)) {
+        if (!in_array($statut, self::TRANSITIONS[(string) $commande->statut] ?? [], true)) {
             $this->app->response()->status(422);
             $this->afficherDetailCommande(
                 $commande,
-                ['statut' => 'Choisissez un statut valide.'],
+                ['statut' => 'Ce changement de statut n’est pas autorisé.'],
                 $statut
             );
             return;
         }
 
+        $ancien = (string) $commande->statut;
         $commande->statut = $statut;
         $commande->save();
+        $this->enregistrerHistorique((int) $id, $ancien, $statut);
         $this->app->redirect('/commandes/' . (int) $id . '?succes=statut');
+    }
+
+    private function enregistrerHistorique(int $commandeId, string $ancien, string $nouveau): void
+    {
+        if ($ancien === $nouveau) {
+            return;
+        }
+
+        $this->db->runQuery(
+            'INSERT INTO historique_statuts (commande_id, ancien_statut, nouveau_statut, utilisateur_id, cree_le) VALUES (?, ?, ?, ?, ?)',
+            [$commandeId, $ancien, $nouveau, $_SESSION['user']['id'] ?? null, date('Y-m-d H:i:s')]
+        );
     }
 
     public function creer(): void
@@ -514,6 +536,15 @@ class CommandeController
             'erreurs' => $erreurs,
             'statut_selectionne' => $statutSelectionne,
             'statut_invalide' => !array_key_exists($statutSelectionne, self::STATUTS),
+            'transitions' => self::TRANSITIONS[(string) $commande->statut] ?? [],
+            'historique' => $this->db->fetchAll(
+                'SELECT h.ancien_statut, h.nouveau_statut, h.cree_le, u.email
+                 FROM historique_statuts h
+                 LEFT JOIN utilisateurs u ON u.id = h.utilisateur_id
+                 WHERE h.commande_id = ?
+                 ORDER BY h.id ASC',
+                [$commande->id]
+            ),
         ]);
     }
 

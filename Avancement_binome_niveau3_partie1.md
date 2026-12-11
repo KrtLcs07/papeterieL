@@ -110,17 +110,19 @@ Tant que son adresse n'est pas vérifiée, l'utilisateur peut se connecter et co
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [ ] | … | … |
-| Enregistrement automatique à chaque changement de statut | [ ] | … | … |
-| Affichage chronologique dans le détail d'une commande | [ ] | … | … |
-| Transitions de statut autorisées définies et contrôlées côté serveur | [ ] | … | … |
+| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [x] | 11/12/2026 | ETU 2 |
+| Enregistrement automatique à chaque changement de statut | [x] | 11/12/2026 | ETU 2 |
+| Affichage chronologique dans le détail d'une commande | [x] | 11/12/2026 | ETU 2 |
+| Transitions de statut autorisées définies et contrôlées côté serveur | [x] | 11/12/2026 | ETU 2 |
 
 **Transitions autorisées (à compléter) :**
 
 | Statut de départ | Statuts possibles ensuite | Rôle autorisé |
 |---|---|---|
-| … | … | … |
-
+| Brouillon | Validée, Annulée | Utilisateur (sa propre commande) ou manager |
+| Validée | Livrée, Annulée | Manager |
+| Livrée | Aucun | — |
+| Annulée | Aucun | — |
 ---
 
 ## Étape 5 : Tests de sécurité de la partie 1

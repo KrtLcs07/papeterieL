@@ -65,6 +65,7 @@
         </form>
     {% endif %}
 
+    {% if transitions is not empty %}
     <h2>Modifier le statut</h2>
     <form method="post" action="{{ base_url }}commandes/{{ commande.id }}/statut">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -79,9 +80,11 @@
                 <option value="{{ statut_selectionne }}" selected>{{ statut_selectionne }}</option>
             {% endif %}
             {% for valeur, libelle in statuts %}
-                <option value="{{ valeur }}" {% if statut_selectionne == valeur %}selected{% endif %}>
-                    {{ libelle }}
-                </option>
+                {% if valeur in transitions %}
+                    <option value="{{ valeur }}" {% if statut_selectionne == valeur %}selected{% endif %}>
+                        {{ libelle }}
+                    </option>
+                {% endif %}
             {% endfor %}
         </select>
         {% if erreurs.statut is defined %}
@@ -89,6 +92,28 @@
         {% endif %}
         <button type="submit">Enregistrer le statut</button>
     </form>
+    {% endif %}
+
+    <h2>Historique</h2>
+    {% if historique is empty %}
+        <p>Aucun changement de statut.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr><th>Date</th><th>Avant</th><th>Après</th><th>Par</th></tr>
+            </thead>
+            <tbody>
+                {% for h in historique %}
+                    <tr>
+                        <td>{{ h.cree_le }}</td>
+                        <td>{{ statuts[h.ancien_statut] ?? h.ancien_statut }}</td>
+                        <td>{{ statuts[h.nouveau_statut] ?? h.nouveau_statut }}</td>
+                        <td>{{ h.email ?: 'inconnu' }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
 
     <p><a href="{{ base_url }}commandes">Retour à la liste</a></p>
 </div>
