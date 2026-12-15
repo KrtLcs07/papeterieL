@@ -16,7 +16,7 @@
 | 0      | Préparation                      | fait    |  10               |         -           |
 | 1      | Isoler le modèle                 | fait    |  5                |         -           |
 | 2      | Première route API v1            | À faire |  10               |  9447f79            |
-| 3      | Codes HTTP et erreurs JSON       | À faire |                   |                     |
+| 3      | Codes HTTP et erreurs JSON       | fait |                   |                     |
 | 4      | POST, PUT, DELETE                | À faire |                   |                     |
 | 5      | Validation et format d'erreur v1 | À faire |                   |                     |
 | 6      | Pourquoi versionner (exercice)   | À faire |                   |                     |
