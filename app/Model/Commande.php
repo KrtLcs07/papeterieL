@@ -25,26 +25,89 @@ class Commande extends ActiveRecord
     }
 
     public static function valider(array $data): array
-{
-    $erreurs = [];
-    if (empty($data['client']))                       $erreurs['client']  = 'obligatoire';
-    if (!isset($data['montant']) || $data['montant'] < 0) $erreurs['montant'] = 'entier positif attendu';
-    if (empty($data['statut']))                       $erreurs['statut']  = 'obligatoire';
-    if (in_array($data['statut'], ['brouillon', 'validee', 'livree', 'annulee'], true) === false) {
-        $erreurs['statut'] = 'valeur invalide';
-    }
-    if (empty($data['date_commande']))                $erreurs['date_commande'] = 'obligatoire';
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['date_commande'])) {
-        $erreurs['date_commande'] = 'format invalide, attendu AAAA-MM-JJ';
-    }
-    return $erreurs;
-}
+    {
+        $erreurs = [];
+        $clientId = $data['id_client'] ?? null;
+        if (
+            $clientId !== null
+            && (!is_scalar($clientId) || filter_var($clientId, FILTER_VALIDATE_INT) === false || (int) $clientId < 1)
+        ) {
+            $erreurs['id_client'] = 'identifiant invalide';
+        }
 
-    public static function lister(): array
+        $total = $data['total'] ?? null;
+        if (!is_numeric($total) || !is_finite((float) $total) || (float) $total < 0) {
+            $erreurs['montant'] = 'nombre positif ou nul attendu';
+        }
+
+        $statut = $data['statut'] ?? null;
+        $statutsAutorises = ['brouillon', 'validee', 'livree', 'annulee'];
+        if (!is_string($statut) || !in_array($statut, $statutsAutorises, true)) {
+            $erreurs['statut'] = $statut === null || $statut === ''
+                ? 'obligatoire'
+                : 'valeur invalide';
+        }
+
+        $dateCommande = $data['date_commande'] ?? null;
+        if (!is_string($dateCommande) || $dateCommande === '') {
+            $erreurs['date_commande'] = 'obligatoire';
+        } elseif (
+            preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $dateCommande, $parts) !== 1
+            || !checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])
+        ) {
+            $erreurs['date_commande'] = 'format invalide, attendu AAAA-MM-JJ';
+        }
+
+        return $erreurs;
+    }
+
+    public static function lister(?string $statut = null, ?int $limite = null, int $decalage = 0): array
+    {
+        if ($limite !== null && $limite < 0) {
+            throw new \InvalidArgumentException('La limite ne peut pas être négative.');
+        }
+        if ($decalage < 0) {
+            throw new \InvalidArgumentException('Le décalage ne peut pas être négatif.');
+        }
+
+        $pdo = Flight::db();
+        $sql = 'SELECT * FROM commandes';
+        if ($statut !== null) {
+            $sql .= ' WHERE statut = :statut';
+        }
+        $sql .= ' ORDER BY id';
+        if ($limite !== null) {
+            $sql .= ' LIMIT :limite OFFSET :decalage';
+        }
+
+        $stmt = $pdo->prepare($sql);
+        if ($statut !== null) {
+            $stmt->bindValue(':statut', $statut, PDO::PARAM_STR);
+        }
+        if ($limite !== null) {
+            $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
+            $stmt->bindValue(':decalage', $decalage, PDO::PARAM_INT);
+        }
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public static function compter(?string $statut = null): int
     {
         $pdo = Flight::db();
-        return $pdo->query('SELECT * FROM commandes ORDER BY id')
-            ->fetchAll(PDO::FETCH_ASSOC);
+        $sql = 'SELECT COUNT(*) FROM commandes';
+        if ($statut !== null) {
+            $sql .= ' WHERE statut = :statut';
+        }
+
+        $stmt = $pdo->prepare($sql);
+        if ($statut !== null) {
+            $stmt->bindValue(':statut', $statut, PDO::PARAM_STR);
+        }
+        $stmt->execute();
+
+        return (int) $stmt->fetchColumn();
     }
 
     public static function trouver(int $id): ?array

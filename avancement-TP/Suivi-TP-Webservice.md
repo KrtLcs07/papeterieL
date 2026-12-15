@@ -92,13 +92,35 @@ Connection: close
 ### Partie 5 — Validation (400)
 
 ```
-(commande + réponse)
+curl -i -X POST http://localhost:8000/api/v1/commandes \
+  -H "Content-Type: application/json" -d '{"id_client":"","total":5}'
+HTTP/1.1 400 Bad Request
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 11:33:14 GMT
+Connection: close
+X-Powered-By: PHP/8.4.28
+Set-Cookie: PHPSESSID=c014689a7824275454f1add936df8d70; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: tracy-session=895e0375b3; expires=Wed, 15 Dec 2027 17:33:14 GMT; Max-Age=31557600; path=/; HttpOnly; SameSite=Lax
+Content-Type: application/json
+
+
+{"erreur":"id_client : identifiant invalide"}   
+
 ```
 
 ### Partie 7 — Liste v2 avec pagination et filtre
 
 ```
-(commande + réponse)
+curl -s "http://localhost:8000/api/v2/commandes?page=1&limite=5&statut=livree"\n
+
+{"data":[{"id":6,"client":1,"montant":{"valeur":7500,"devise":"MGA"},"statut":"livree","date_commande":"2026-12-10 06:42:24"}],"meta":{"page":1,"limite":5,"total":1,"pages":1}}  
+
+curl -s  http://localhost:8000/api/v1/commandes 
+
+[{"id":6,"id_client":1,"id_utilisateur":3,"date_commande":"2026-12-10 06:42:24","statut":"livree","total":7500,"date_suppression":null},{"id":7,"id_client":2,"id_utilisateur":3,"date_commande":"2026-12-15 08:52:51","statut":"validee","total":18000,"date_suppression":null}]   
 ```
 ### Partie 8 — En-têtes de dépréciation sur la v1
 
