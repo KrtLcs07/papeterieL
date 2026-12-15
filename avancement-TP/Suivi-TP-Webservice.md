@@ -164,14 +164,14 @@ Content-Type: application/json
 
 **Partie 7 — Pourquoi n'est-il pas nécessaire de dupliquer le SQL entre la v1 et la v2 ?**
 
-   -> v1 et v2 lisent les memes données , ce qui les different c 'est model et controller et le format json.
+   -> v1 et v2 lisent les memes données , ce qui les different c 'est model et controller et le format json. On n'a pas besoinde changer le SQL car on modifie juste ou ajoute juste un oresenter
 **Partie 7 — Où modifier le code si une nouvelle règle de validation apparaît ? Combien de fichiers sont concernés ?**
 
    -> Si une nouvelle regle de validation apparait , on modifie commande :: valider() . il n y a qu un seul fichier concerné.
 
 **Partie 7 — Quel changement du cahier aurait pu être ajouté à la v1 sans la casser ? Pourquoi ne l'a-t-on pas fait ?**
 
-…
+le filtrer facultatif  ?statut=... aurait pu etre ajouté au v1, on l'a pas fait juste pour garder le v1 stable
 
 ---
 
