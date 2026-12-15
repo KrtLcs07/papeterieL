@@ -97,7 +97,23 @@ Connection: close
 ### Partie 5 — Validation (400)
 
 ```
-(commande + réponse)
+curl -i -X POST http://localhost:8000/api/v1/commandes \
+  -H "Content-Type: application/json" -d '{"id_client":"","total":5}'
+HTTP/1.1 400 Bad Request
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 11:33:14 GMT
+Connection: close
+X-Powered-By: PHP/8.4.28
+Set-Cookie: PHPSESSID=c014689a7824275454f1add936df8d70; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: tracy-session=895e0375b3; expires=Wed, 15 Dec 2027 17:33:14 GMT; Max-Age=31557600; path=/; HttpOnly; SameSite=Lax
+Content-Type: application/json
+
+
+{"erreur":"id_client : identifiant invalide"}   
+
 ```
 ### Partie 6 — Pourquoi versionner ?
 
