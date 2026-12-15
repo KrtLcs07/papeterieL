@@ -1,4 +1,10 @@
 <?php
+
+declare(strict_types=1);
+
+namespace App\api;
+
+use Flight;
 class Reponse
 {
     public static function ok(array $data, int $code = 200): void

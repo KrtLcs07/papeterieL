@@ -6,6 +6,7 @@ namespace App\Controller\api\v1;
 
 use App\Model\Commande;
 use Flight;
+use App\api\Reponse;
 
 class CommandeControllerV1
 {
@@ -19,8 +20,9 @@ class CommandeControllerV1
     {
         $commande = Commande::trouver((int) $id);
         if ($commande === null) {
-            Flight::halt(404, json_encode(['message' => 'Commande non trouvée']));
+            Reponse::erreur('Commande introuvable', 404);
+            return;
         }
-        Flight::json($commande);
+        Reponse::ok($commande);
     }
 }
