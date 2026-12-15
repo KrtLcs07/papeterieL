@@ -125,7 +125,14 @@ curl -s  http://localhost:8000/api/v1/commandes
 ### Partie 8 — En-têtes de dépréciation sur la v1
 
 ```
-(commande + en-têtes reçus)
+curl -i http://localhost:8000/api/v1/commandes | head -n 12
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+     Dload  Upload  Total   Spent   Left   Speed
+100    134   0    134   0      0   2438      0                              0
+HTTP/1.1 200 OK
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 12:14:59 GMT
+Connection: close
 ```
 
 ---
