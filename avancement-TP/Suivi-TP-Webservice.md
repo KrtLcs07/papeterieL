@@ -39,11 +39,6 @@ HTTP/1.1 200 OK
 
 [{"id":1,"id_client":1,"id_utilisateur":2,"date_commande":"2026-12-11 06:35:03","statut":"livree","total":3500,"date_suppression":null},{"id":2,"id_client":2,"id_utilisateur":2,"date_commande":"2026-12-11 06:42:07","statut":"brouillon","total":3000,"date_suppression":null},{"id":3,"id_client":2,"id_utilisateur":1,"date_commande":"2026-12-11 08:36:23","statut":"brouillon","total":1500,"date_suppression":null},{"id":4,"id_client":1,"id_utilisateur":2,"date_commande":"2026-12-11 08:36:46","statut":"livree","total":1500,"date_suppression":null}]
 ```
-1.Si la table est vide : l'api renvoie une liste vide.
-Content-Type: application/json
-[]
-
-2.Dans la page \commandes ca affiche des données juste bien structurer et les foreign appel affiche exacetement ce qu'il doit afficher si il y a liaison dans json affiche tous ce que les donnée compris dans la table commandes. Il n'y a pas de vrai difference sur les données.
 
 ### Partie 3 — 404 JSON
 
@@ -99,27 +94,12 @@ Connection: close
 ```
 (commande + réponse)
 ```
-### Partie 6 — Pourquoi versionner ?
-
-1. Ajouter le champ `email` dans la réponse.
-   -> Compatible : on a juste une information de plus .
-2. Renommer `date_cmd` en `date_commande`.
-   -> Cassant : date_cmd casse le code car dans controller on utilise date_commande.
-3. Passer `montant` de `15000` à `{ "valeur": 15000, "devise": "MGA" }`.
-   -> Cassant : le type de `15000` est objet , ca va planter à l'affichage.
-4. Ajouter un paramètre facultatif `?statut=payee` sur la liste.
-5. -> Compatible : le parametre est facultatif donc ca reste identique .
-6. Entourer la liste d'un objet `{ "data": [...] }`.
-   -> Compatible : on attend un tableau pour la liste or qu on a un objet ici , ca va planter.
-7. Faire renvoyer `404` au lieu de `200` avec une liste vide.
-   -> Cassant : une liste vide va donc etre declarer comme erreur .
 
 ### Partie 7 — Liste v2 avec pagination et filtre
 
 ```
 (commande + réponse)
 ```
-
 ### Partie 8 — En-têtes de dépréciation sur la v1
 
 ```
@@ -132,12 +112,12 @@ Connection: close
 
 | #   | Changement                                       | Compatible ou cassant | Justification (1 phrase) |
 | --- | ------------------------------------------------ | --------------------- | ------------------------ |
-| 1   | Ajouter le champ `email`                         |                       |                          |
-| 2   | Renommer `date_cmd` en `date_commande`           |                       |                          |
-| 3   | Passer `montant` à un objet `{valeur, devise}`   |                       |                          |
-| 4   | Ajouter le paramètre facultatif `?statut=`       |                       |                          |
-| 5   | Entourer la liste d'un objet `{ "data": [...] }` |                       |                          |
-| 6   | Renvoyer 404 au lieu d'une liste vide            |                       |                          |
+| 1   | Ajouter le champ `email`                         |       Compatible      | on a juste une information de plus .|
+| 2   | Renommer `date_cmd` en `date_commande`           |       Cassant         |date_cmd casse le code car dans controller on utilise date_commande.|
+| 3   | Passer `montant` à un objet `{valeur, devise}`   |       Cassant         |le type de `15000` est objet , ca va planter à l'affichage.|
+| 4   | Ajouter le paramètre facultatif `?statut=`       |       Compatible      | le parametre est facultatif donc ca reste identique .|
+| 5   | Entourer la liste d'un objet `{ "data": [...] }` |        cassant        | on attend un tableau pour la liste or qu on a un objet ici , ca va planter.|
+| 6   | Renvoyer 404 au lieu d'une liste vide            |       Cassant         |une liste vide va donc etre declarer comme erreur |
 
 ---
 
@@ -145,19 +125,22 @@ Connection: close
 
 **Partie 2 — Que renvoie l'API quand la table est vide ? Est-ce du JSON valide ?**
 
-…
+1.Si la table est vide : l'api renvoie une liste vide.
+Content-Type: application/json
+[]
+
+2.Dans la page \commandes ca affiche des données juste bien structurer et les foreign appel affiche exacetement ce qu'il doit afficher si il y a liaison dans json affiche tous ce que les donnée compris dans la table commandes. Il n'y a pas de vrai difference sur les données.
 
 **Partie 7 — Pourquoi n'est-il pas nécessaire de dupliquer le SQL entre la v1 et la v2 ?**
 
-…
-
+   -> v1 et v2 lisent les memes données , ce qui les different c 'est model et controller et le format json.
 **Partie 7 — Où modifier le code si une nouvelle règle de validation apparaît ? Combien de fichiers sont concernés ?**
 
-…
+   -> Si une nouvelle regle de validation apparait , on modifie commande :: valider() . il n y a qu un seul fichier concerné.
 
 **Partie 7 — Quel changement du cahier aurait pu être ajouté à la v1 sans la casser ? Pourquoi ne l'a-t-on pas fait ?**
 
-…
+   -> On aurait pu ajouté  `?statut=payee` car dans V1 ca n'apporte pas de changement . c 'est compatible.
 
 ---
 
@@ -220,5 +203,3 @@ Question : citez une proposition de l'IA que vous avez dû corriger, et explique
 **Une chose à améliorer dans votre API si vous aviez deux heures de plus :**
 
 …
-
-

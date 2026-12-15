@@ -11,6 +11,7 @@
 
 use App\Controller\api\v1\CommandeControllerV1;
 use App\api\Reponse;
+use App\api\DeprecationMiddleware;
 use App\Middleware\AuthMiddleware;
 use flight\net\Router;
 
@@ -22,7 +23,7 @@ Flight::group('/api/v1', function () {
     Flight::route('POST /commandes',               [CommandeControllerV1::class, 'creer']);
     Flight::route('PUT /commandes/@id:[0-9]+',     [CommandeControllerV1::class, 'modifier']);
     Flight::route('DELETE /commandes/@id:[0-9]+',  [CommandeControllerV1::class, 'supprimer']);
-});
+},[new DeprecationMiddleware()]);
 
 Flight::map('notFound', function () {
     if (str_starts_with(Flight::request()->url, '/api')) {
