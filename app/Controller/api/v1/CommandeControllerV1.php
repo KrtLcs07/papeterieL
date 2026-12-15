@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\api\v1;
 
+use App\api\v1\CommandePresenterV1;
 use App\Model\Commande;
 use Flight;
 use App\api\Reponse;
@@ -12,7 +13,10 @@ class CommandeControllerV1
 {
     public static function lister(): void
     {
-        $liste = Commande::lister();
+        $liste = array_map(
+            [CommandePresenterV1::class, 'presenter'],
+            Commande::lister()
+        );
         Flight::json($liste);
     }
 
@@ -23,7 +27,7 @@ class CommandeControllerV1
             Reponse::erreur('Commande introuvable', 404);
             return;
         }
-        Reponse::ok($commande);
+        Reponse::ok(CommandePresenterV1::presenter($commande));
     }
     public static function creer(): void
     {
