@@ -179,12 +179,12 @@ le filtrer facultatif  ?statut=... aurait pu etre ajouté au v1, on l'a pas fait
 
 | Appel testé              | Réponse identique avant/après la v2 ? (oui/non) | Si non, correction apportée |
 | ------------------------ | ----------------------------------------------- | --------------------------- |
-| Liste                    |                                                 |                             |
+| Liste                    |   oui                                              |                             |
 | Un élément               |                                                 |                             |
-| Élément inexistant (404) |                                                 |                             |
-| Création                 |                                                 |                             |
-| Validation (400)         |                                                 |                             |
-| Suppression              |                                                 |                             |
+| Élément inexistant (404) |                                                 |           oui                  |
+| Création                 |           oui                                      |                             |
+| Validation (400)         |                            oui                     |                             |
+| Suppression              |                                                 |                             | oui
 
 ---
 
@@ -192,9 +192,9 @@ le filtrer facultatif  ?statut=... aurait pu etre ajouté au v1, on l'a pas fait
 
 | Partie | Difficulté | Solution trouvée (ou question restée ouverte) |
 | ------ | ---------- | --------------------------------------------- |
-|        |            |                                               |
-|        |            |                                               |
-|        |            |                                               |
+|    8   |Les guillemets de curl ne passent pas pareil dans cmd.exe et dans Git Bash (\" contre ').   |                   curl.exe avec \" dans cmd.                            |
+|   6-7  |notre base est deja date_commande            |  j'ai juste inverser la question           |
+
 
 ---
 
@@ -218,19 +218,18 @@ Question : citez une proposition de l'IA que vous avez dû corriger, et explique
 
 | Membre | Parties principalement réalisées | Parties relues ou testées pour l'autre |
 | ------ | -------------------------------- | -------------------------------------- |
-|        |                                  |                                        |
-|        |                                  |                                        |
+|     ETU 1| 1-2-3-5-7-9    |                                        |
+|     ETU 2   |   2-4-6-8                               |                                        |
 
 ---
 
 ## 9. Bilan
-
 **Trois notions retenues :**
 
-1. …
-2. …
-3. …
+1. Différence entre changement compatible et cassant : ajouter un champ ne casse rien, renommer ou changer le format casse les clients, donc on versionne (v1 / v2).
+2. Bien utiliser les codes HTTP et toujours répondre en JSON : 201, 204, 400, 404, même pour une route ou une version inexistante.
+3. Séparer les données de leur présentation : le SQL et la validation sont partagés, seuls le contrôleur et le presenter changent entre v1 et v2.
 
 **Une chose à améliorer dans votre API si vous aviez deux heures de plus :**
 
-…
+Uniformiser les erreurs de la v1 avec Reponse::erreur() et écrire des tests PHPUnit pour la v2.
