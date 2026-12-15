@@ -15,9 +15,9 @@ class CommandeControllerV1
         Flight::json($liste);
     }
 
-    public static function lire(int $id): void
+    public static function lire(string $id): void
     {
-        $commande = Commande::trouver($id);
+        $commande = Commande::trouver((int) $id);
         if ($commande === null) {
             Flight::halt(404, json_encode(['message' => 'Commande non trouvée']));
         }
