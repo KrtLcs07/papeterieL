@@ -42,7 +42,7 @@ HTTP/1.1 200 OK
 1.Si la table est vide : l'api renvoie une liste vide.
 Content-Type: application/json
 []
-2.Dans la page \commandes ca affiche 'Aucune commande ne correspond aux critères.' dans json affiche juste une page vide
+2.Dans la page \commandes ca affiche 'Aucune commande ne correspond aux critères.' dans json affiche juste une page vide.
 
 ### Partie 3 — 404 JSON
 
