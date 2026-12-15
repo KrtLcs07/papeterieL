@@ -13,9 +13,9 @@
 
 | Partie | Intitulé                         | Statut  | Temps passé (min) | Commit (hash court) |
 | ------ | -------------------------------- | ------- | ----------------- | ------------------- |
-| 0      | Préparation                      | fait    | 10                |         -           |
+| 0      | Préparation                      | fait    |  10               |         -           |
 | 1      | Isoler le modèle                 | fait    |  5                |         -           |
-| 2      | Première route API v1            | À faire |  10               |   1c18102           |
+| 2      | Première route API v1            | À faire |  10               |  9447f79            |
 | 3      | Codes HTTP et erreurs JSON       | À faire |                   |                     |
 | 4      | POST, PUT, DELETE                | À faire |                   |                     |
 | 5      | Validation et format d'erreur v1 | À faire |                   |                     |
@@ -34,8 +34,15 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 ### Partie 2 — `GET /api/v1/commandes`
 
 ```
-(commande + réponse)
+curl -i http://localhost:8000/api/v1/commandes
+HTTP/1.1 200 OK
+
+[{"id":1,"id_client":1,"id_utilisateur":2,"date_commande":"2026-12-11 06:35:03","statut":"livree","total":3500,"date_suppression":null},{"id":2,"id_client":2,"id_utilisateur":2,"date_commande":"2026-12-11 06:42:07","statut":"brouillon","total":3000,"date_suppression":null},{"id":3,"id_client":2,"id_utilisateur":1,"date_commande":"2026-12-11 08:36:23","statut":"brouillon","total":1500,"date_suppression":null},{"id":4,"id_client":1,"id_utilisateur":2,"date_commande":"2026-12-11 08:36:46","statut":"livree","total":1500,"date_suppression":null}]
 ```
+1.Si la table est vide : l'api renvoie une liste vide.
+Content-Type: application/json
+[]
+2.Dans la page \commandes ca affiche 'Aucune commande ne correspond aux critères.' dans json affiche juste une page vide
 
 ### Partie 3 — 404 JSON
 
