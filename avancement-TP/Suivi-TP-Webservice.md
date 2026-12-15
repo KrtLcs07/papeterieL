@@ -13,10 +13,10 @@
 
 | Partie | Intitulé                         | Statut  | Temps passé (min) | Commit (hash court) |
 | ------ | -------------------------------- | ------- | ----------------- | ------------------- |
-| 0      | Préparation                      | fait    |  10               |         -           |
-| 1      | Isoler le modèle                 | fait    |  5                |         -           |
-| 2      | Première route API v1            | À faire |  10               |  9447f79            |
-| 3      | Codes HTTP et erreurs JSON       | fait |                   |                     |
+| 0      | Préparation                      | fait    | 10                | -                   |
+| 1      | Isoler le modèle                 | fait    | 5                 | -                   |
+| 2      | Première route API v1            | À faire | 10                | 9447f79             |
+| 3      | Codes HTTP et erreurs JSON       | fait    | 15                | f134116             |
 | 4      | POST, PUT, DELETE                | À faire |                   |                     |
 | 5      | Validation et format d'erreur v1 | À faire |                   |                     |
 | 6      | Pourquoi versionner (exercice)   | À faire |                   |                     |

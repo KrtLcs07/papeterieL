@@ -24,6 +24,21 @@ class Commande extends ActiveRecord
         parent::__construct($databaseConnection, 'commandes');
     }
 
+    public static function valider(array $data): array
+{
+    $erreurs = [];
+    if (empty($data['client']))                       $erreurs['client']  = 'obligatoire';
+    if (!isset($data['montant']) || $data['montant'] < 0) $erreurs['montant'] = 'entier positif attendu';
+    if (empty($data['statut']))                       $erreurs['statut']  = 'obligatoire';
+    if (in_array($data['statut'], ['brouillon', 'validee', 'livree', 'annulee'], true) === false) {
+        $erreurs['statut'] = 'valeur invalide';
+    }
+    if (empty($data['date_commande']))                $erreurs['date_commande'] = 'obligatoire';
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['date_commande'])) {
+        $erreurs['date_commande'] = 'format invalide, attendu AAAA-MM-JJ';
+    }
+    return $erreurs;
+}
 
     public static function lister(): array
     {
