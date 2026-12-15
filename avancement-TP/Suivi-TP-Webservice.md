@@ -13,10 +13,10 @@
 
 | Partie | Intitulé                         | Statut  | Temps passé (min) | Commit (hash court) |
 | ------ | -------------------------------- | ------- | ----------------- | ------------------- |
-| 0      | Préparation                      | fait    |  10               |         -           |
-| 1      | Isoler le modèle                 | fait    |  5                |         -           |
-| 2      | Première route API v1            | À faire |  10               |  9447f79            |
-| 3      | Codes HTTP et erreurs JSON       | À faire |                   |                     |
+| 0      | Préparation                      | fait    | 10                | -                   |
+| 1      | Isoler le modèle                 | fait    | 5                 | -                   |
+| 2      | Première route API v1            | À faire | 10                | 9447f79             |
+| 3      | Codes HTTP et erreurs JSON       | fait    | 15                | f134116             |
 | 4      | POST, PUT, DELETE                | À faire |                   |                     |
 | 5      | Validation et format d'erreur v1 | À faire |                   |                     |
 | 6      | Pourquoi versionner (exercice)   | À faire |                   |                     |
@@ -42,13 +42,27 @@ HTTP/1.1 200 OK
 1.Si la table est vide : l'api renvoie une liste vide.
 Content-Type: application/json
 []
-2.Dans la page \commandes ca affiche 'Aucune commande ne correspond aux critères.' dans json affiche juste une page vide.
+
+2.Dans la page \commandes ca affiche des données juste bien structurer et les foreign appel affiche exacetement ce qu'il doit afficher si il y a liaison dans json affiche tous ce que les donnée compris dans la table commandes. Il n'y a pas de vrai difference sur les données.
 
 ### Partie 3 — 404 JSON
 
 ```
-curl -i http://localhost:8000/api/v1/commandes/99999 
-reponse : HTTP/1.1 404 Not Found
+curl -i http://localhost:8000/api/v1/commandes/99999  
+HTTP/1.1 404 Not Found
+...
+Content-Type: application/json
+
+{"erreur":"Commande introuvable"}    
+
+
+curl -i http://localhost:8000/api/v1/inconnu 
+HTTP/1.1 404 Not Found
+...
+Content-Type: application/json
+
+{"erreur":"Route introuvable"}    
+
 ```
 
 ### Partie 4 — POST / PUT / DELETE
