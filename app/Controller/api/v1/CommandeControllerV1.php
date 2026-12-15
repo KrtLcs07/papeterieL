@@ -23,4 +23,39 @@ class CommandeControllerV1
         }
         Flight::json($commande);
     }
-}
+    public static function creer(): void
+    {
+        $data = json_decode(Flight::request()->getBody(), true);
+        if (!is_array($data)) {
+            Flight::halt(400, json_encode(['message' => 'Corps invalide']));
+        }
+        $id = Commande::creer($data);
+        Flight::response()->header('Location', "/api/v1/commandes/$id");
+        Flight::json(['id' => $id], 201);
+        Flight::response()->header('Location', "/api/v1/commandes/$id");
+    }
+
+    public static function modifier(string $id): void
+    {
+        $commande = Commande::trouver((int) $id);
+        if ($commande === null) {
+            Flight::halt(404, json_encode(['message' => 'Commande non trouvée']));
+        }
+        $data = json_decode(Flight::request()->getBody(), true);
+        if (!is_array($data)) {
+            Flight::halt(400, json_encode(['message' => 'Corps invalide']));
+        }
+        Commande::modifier((int) $id, $data);
+        Flight::json(['message' => 'Commande modifiée']);
+    }
+
+    public static function supprimer(string $id): void
+    {
+        $commande = Commande::trouver((int) $id);
+        if ($commande === null) {
+            Flight::halt(404, json_encode(['message' => 'Commande non trouvée']));
+        }
+        Commande::supprimer((int) $id);
+        Flight::halt(204);
+        }
+            }

@@ -54,7 +54,30 @@ reponse : HTTP/1.1 404 Not Found
 ### Partie 4 — POST / PUT / DELETE
 
 ```
-(commandes + codes de statut obtenus)
+POST
+curl.exe -i -X POST http://localhost:8000/api/v1/commandes -H "Content-Type: application/json" -d "{\"id_client\":1,\"id_utilisateur\":1,\"date_commande\":\"2026-12-15\",\"statut\":\"en_attente\",\"total\":15000}
+_____________________________________________________
+HTTP/1.1 201 Created
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 08:51:42 GMT
+Connection: close
+
+PUT
+curl.exe -i -X PUT http://localhost:8000/api/v1/commandes/1 -H "Content-Type: application/json" -d "{\"id_client\":1,\"id_utilisateur\":1,\"date_commande\":\"2026-12-15\",\"statut\":\"payee\",\"total\":18000}"
+______________________________________________________
+HTTP/1.1 200 OK
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 08:52:51 GMT
+Connection: close
+
+DELETE
+curl.exe -i -X DELETE http://localhost:8000/api/v1/commandes/1
+_______________________________________________________
+HTTP/1.1 204 No Content
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 08:52:57 GMT
+Connection: close
+
 ```
 
 ### Partie 5 — Validation (400)
