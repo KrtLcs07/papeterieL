@@ -99,6 +99,20 @@ Connection: close
 ```
 (commande + réponse)
 ```
+### Partie 6 — Pourquoi versionner ?
+
+1. Ajouter le champ `email` dans la réponse.
+   -> Compatible : on a juste une information de plus .
+2. Renommer `date_cmd` en `date_commande`.
+   -> Cassant : date_cmd casse le code car dans controller on utilise date_commande.
+3. Passer `montant` de `15000` à `{ "valeur": 15000, "devise": "MGA" }`.
+   -> Cassant : le type de `15000` est objet , ca va planter à l'affichage.
+4. Ajouter un paramètre facultatif `?statut=payee` sur la liste.
+5. -> Compatible : le parametre est facultatif donc ca reste identique .
+6. Entourer la liste d'un objet `{ "data": [...] }`.
+   -> Compatible : on attend un tableau pour la liste or qu on a un objet ici , ca va planter.
+7. Faire renvoyer `404` au lieu de `200` avec une liste vide.
+   -> Cassant : une liste vide va donc etre declarer comme erreur .
 
 ### Partie 7 — Liste v2 avec pagination et filtre
 
