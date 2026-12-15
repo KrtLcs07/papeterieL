@@ -25,20 +25,41 @@ class Commande extends ActiveRecord
     }
 
     public static function valider(array $data): array
-{
-    $erreurs = [];
-    if (empty($data['client']))                       $erreurs['client']  = 'obligatoire';
-    if (!isset($data['montant']) || $data['montant'] < 0) $erreurs['montant'] = 'entier positif attendu';
-    if (empty($data['statut']))                       $erreurs['statut']  = 'obligatoire';
-    if (in_array($data['statut'], ['brouillon', 'validee', 'livree', 'annulee'], true) === false) {
-        $erreurs['statut'] = 'valeur invalide';
+    {
+        $erreurs = [];
+        $clientId = $data['id_client'] ?? null;
+        if (
+            $clientId !== null
+            && (!is_scalar($clientId) || filter_var($clientId, FILTER_VALIDATE_INT) === false || (int) $clientId < 1)
+        ) {
+            $erreurs['id_client'] = 'identifiant invalide';
+        }
+
+        $total = $data['total'] ?? null;
+        if (!is_numeric($total) || !is_finite((float) $total) || (float) $total < 0) {
+            $erreurs['montant'] = 'nombre positif ou nul attendu';
+        }
+
+        $statut = $data['statut'] ?? null;
+        $statutsAutorises = ['brouillon', 'validee', 'livree', 'annulee'];
+        if (!is_string($statut) || !in_array($statut, $statutsAutorises, true)) {
+            $erreurs['statut'] = $statut === null || $statut === ''
+                ? 'obligatoire'
+                : 'valeur invalide';
+        }
+
+        $dateCommande = $data['date_commande'] ?? null;
+        if (!is_string($dateCommande) || $dateCommande === '') {
+            $erreurs['date_commande'] = 'obligatoire';
+        } elseif (
+            preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $dateCommande, $parts) !== 1
+            || !checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])
+        ) {
+            $erreurs['date_commande'] = 'format invalide, attendu AAAA-MM-JJ';
+        }
+
+        return $erreurs;
     }
-    if (empty($data['date_commande']))                $erreurs['date_commande'] = 'obligatoire';
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['date_commande'])) {
-        $erreurs['date_commande'] = 'format invalide, attendu AAAA-MM-JJ';
-    }
-    return $erreurs;
-}
 
     public static function lister(): array
     {

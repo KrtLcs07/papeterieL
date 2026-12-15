@@ -309,6 +309,24 @@ class CommandeController
         foreach ($lignesCommande as $ligne) {
             $total += $ligne['prix_unitaire'] * $ligne['quantite'];
         }
+        $dateCommande = date('Y-m-d');
+        $erreursValidation = Commande::valider([
+            'id_client' => $selectedClient,
+            'total' => round($total, 2),
+            'statut' => 'brouillon',
+            'date_commande' => $dateCommande,
+        ]);
+        if ($erreursValidation !== []) {
+            foreach ($erreursValidation as $champ => $message) {
+                $champFormulaire = $champ === 'id_client'
+                    ? 'client'
+                    : ($champ === 'montant' ? 'montant' : $champ);
+                $erreurs[$champFormulaire] = $message;
+            }
+            $this->app->response()->status(422);
+            $this->afficherFormulaire($erreurs, $selectedClientValue, $lignesFormulaire);
+            return;
+        }
 
         $this->db->beginTransaction();
         try {

@@ -31,6 +31,13 @@ class CommandeControllerV1
         if (!is_array($data)) {
             Flight::halt(400, json_encode(['message' => 'Corps invalide']));
         }
+        $erreurs = Commande::valider($data);
+
+        if ($erreurs !== []) {
+            $champ = array_key_first($erreurs);
+            Reponse::erreur($champ . ' : ' . $erreurs[$champ], 400);
+            return;
+        }
         $id = Commande::creer($data);
         Flight::response()->header('Location', "/api/v1/commandes/$id");
         Flight::json(['id' => $id], 201);
@@ -47,6 +54,13 @@ class CommandeControllerV1
         if (!is_array($data)) {
             Flight::halt(400, json_encode(['message' => 'Corps invalide']));
         }
+        $erreurs = Commande::valider($data);
+
+        if ($erreurs !== []) {
+            $champ = array_key_first($erreurs);
+            Reponse::erreur($champ . ' : ' . $erreurs[$champ], 400);
+            return;
+        }
         Commande::modifier((int) $id, $data);
         Flight::json(['message' => 'Commande modifiée']);
     }
@@ -59,5 +73,5 @@ class CommandeControllerV1
         }
         Commande::supprimer((int) $id);
         Flight::halt(204);
-        }
-            }
+    }
+}
