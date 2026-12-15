@@ -9,6 +9,7 @@
  * @var \App\Utils\Config $config
  */
 
+use App\Controller\CommandeControllerV1;
 use App\Middleware\AuthMiddleware;
 use flight\net\Router;
 
