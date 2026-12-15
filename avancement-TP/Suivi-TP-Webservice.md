@@ -120,8 +120,10 @@ curl -s "http://localhost:8000/api/v2/commandes?page=1&limite=5&statut=livree"\n
 
 curl -s  http://localhost:8000/api/v1/commandes 
 
-[{"id":6,"id_client":1,"id_utilisateur":3,"date_commande":"2026-12-10 06:42:24","statut":"livree","total":7500,"date_suppression":null},{"id":7,"id_client":2,"id_utilisateur":3,"date_commande":"2026-12-15 08:52:51","statut":"validee","total":18000,"date_suppression":null}]   
+[{"id":6,"id_client":1,"id_utilisateur":3,"date_commande":"2026-12-10 06:42:24","statut":"livree","total":7500,"date_suppression":null},{"id":7,"id_client":2,"id_utilisateur":3,"date_commande":"2026-12-15 08:52:51","statut":"validee","total":18000,"date_suppression":null}] 
+  
 ```
+
 ### Partie 8 — En-têtes de dépréciation sur la v1
 
 ```
@@ -169,7 +171,7 @@ Content-Type: application/json
 
 **Partie 7 — Quel changement du cahier aurait pu être ajouté à la v1 sans la casser ? Pourquoi ne l'a-t-on pas fait ?**
 
-   -> On aurait pu ajouté  `?statut=payee` car dans V1 ca n'apporte pas de changement . c 'est compatible.
+…
 
 ---
 
