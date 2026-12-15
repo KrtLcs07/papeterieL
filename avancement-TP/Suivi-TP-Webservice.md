@@ -47,7 +47,8 @@ Content-Type: application/json
 ### Partie 3 — 404 JSON
 
 ```
-(commande + réponse)
+curl -i http://localhost:8000/api/v1/commandes/99999 
+reponse : HTTP/1.1 404 Not Found
 ```
 
 ### Partie 4 — POST / PUT / DELETE
