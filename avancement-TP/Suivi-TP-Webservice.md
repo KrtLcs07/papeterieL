@@ -133,7 +133,13 @@ Content-Type: application/json
 ### Partie 7 — Liste v2 avec pagination et filtre
 
 ```
-(commande + réponse)
+curl -s "http://localhost:8000/api/v2/commandes?page=1&limite=5&statut=livree"\n
+
+{"data":[{"id":6,"client":1,"montant":{"valeur":7500,"devise":"MGA"},"statut":"livree","date_commande":"2026-12-10 06:42:24"}],"meta":{"page":1,"limite":5,"total":1,"pages":1}}  
+
+curl -s  http://localhost:8000/api/v1/commandes 
+
+[{"id":6,"id_client":1,"id_utilisateur":3,"date_commande":"2026-12-10 06:42:24","statut":"livree","total":7500,"date_suppression":null},{"id":7,"id_client":2,"id_utilisateur":3,"date_commande":"2026-12-15 08:52:51","statut":"validee","total":18000,"date_suppression":null}]   
 ```
 
 ### Partie 8 — En-têtes de dépréciation sur la v1
