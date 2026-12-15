@@ -141,14 +141,14 @@ Connection: close
 
 ## 3. Exercice de la partie 6 : classement des changements
 
-| #   | Changement                                       | Compatible ou cassant | Justification (1 phrase) |
-| --- | ------------------------------------------------ | --------------------- | ------------------------ |
-| 1   | Ajouter le champ `email`                         |       Compatible      | on a juste une information de plus .|
-| 2   | Renommer `date_cmd` en `date_commande`           |       Cassant         |date_cmd casse le code car dans controller on utilise date_commande.|
-| 3   | Passer `montant` à un objet `{valeur, devise}`   |       Cassant         |le type de `15000` est objet , ca va planter à l'affichage.|
-| 4   | Ajouter le paramètre facultatif `?statut=`       |       Compatible      | le parametre est facultatif donc ca reste identique .|
-| 5   | Entourer la liste d'un objet `{ "data": [...] }` |        cassant        | on attend un tableau pour la liste or qu on a un objet ici , ca va planter.|
-| 6   | Renvoyer 404 au lieu d'une liste vide            |       Cassant         |une liste vide va donc etre declarer comme erreur |
+| #   | Changement                                       | Compatible ou cassant | Justification (1 phrase)                                                    |
+| --- | ------------------------------------------------ | --------------------- | --------------------------------------------------------------------------- |
+| 1   | Ajouter le champ `email`                         | Compatible            | on a juste une information de plus .                                        |
+| 2   | Renommer `date_cmd` en `date_commande`           | Cassant               | date_cmd casse le code car dans controller on utilise date_commande.        |
+| 3   | Passer `montant` à un objet `{valeur, devise}`   | Cassant               | le type de `15000` est objet , ca va planter à l'affichage.                 |
+| 4   | Ajouter le paramètre facultatif `?statut=`       | Compatible            | le parametre est facultatif donc ca reste identique .                       |
+| 5   | Entourer la liste d'un objet `{ "data": [...] }` | cassant               | on attend un tableau pour la liste or qu on a un objet ici , ca va planter. |
+| 6   | Renvoyer 404 au lieu d'une liste vide            | Cassant               | une liste vide va donc etre declarer comme erreur                           |
 
 ---
 
@@ -202,11 +202,11 @@ le filtrer facultatif  ?statut=... aurait pu etre ajouté au v1, on l'a pas fait
 
 L'IA est autorisée. Notez chaque usage significatif.
 
-| Partie | Outil utilisé | Demande formulée (résumé) | Réponse utilisée telle quelle, adaptée ou rejetée ? | Vérification faite (test, lecture, curl) |
-| ------ | ------------- | ------------------------- | --------------------------------------------------- | ---------------------------------------- |
-|        |               |                           |                                                     |                                          |
-|        |               |                           |                                                     |                                          |
-|        |               |                           |                                                     |                                          |
+| Partie | Outil utilisé | Demande formulée (résumé)                    | Réponse utilisée telle quelle, adaptée ou rejetée ? | Vérification faite (test, lecture, curl) |
+| ------ | ------------- | -------------------------------------------- | --------------------------------------------------- | ---------------------------------------- |
+| 7      | copilote      | pourquoi de la derniere question de partie 7 | adapatée                                            | lecture                                  |
+| Docs   | Copilote      | Peux tu me faire un docs pour mon api        | adapté                                              | lecture                                  |
+|        |               |                                              |                                                     |                                          |
 
 Question : citez une proposition de l'IA que vous avez dû corriger, et expliquez l'erreur.
 
