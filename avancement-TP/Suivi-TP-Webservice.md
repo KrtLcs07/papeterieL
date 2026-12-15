@@ -1,8 +1,8 @@
 # Suivi — TP Webservices REST avec versions
 
-**Binôme** : ………………………………………………
-**Classe / promotion** : ………………………………………………
-**Dépôt Git** : ………………………………………………
+**Binôme** : ETU003916 | ETU004386
+**Classe / promotion** : P18 A,B
+**Dépôt Git** : https://github.com/KrtLcs07/papeterieL.git
 
 > Remplissez ce fichier au fil du TP, après chaque partie. Il sera récupéré en fin de séance.
 > Statuts possibles : `À faire` · `En cours` · `Fait` · `Bloqué`
@@ -13,9 +13,9 @@
 
 | Partie | Intitulé                         | Statut  | Temps passé (min) | Commit (hash court) |
 | ------ | -------------------------------- | ------- | ----------------- | ------------------- |
-| 0      | Préparation                      | À faire |                   |                     |
-| 1      | Isoler le modèle                 | À faire |                   |                     |
-| 2      | Première route API v1            | À faire |                   |                     |
+| 0      | Préparation                      | fait    | 10                |         -           |
+| 1      | Isoler le modèle                 | fait    |  5                |         -           |
+| 2      | Première route API v1            | À faire |  10               |   1c18102           |
 | 3      | Codes HTTP et erreurs JSON       | À faire |                   |                     |
 | 4      | POST, PUT, DELETE                | À faire |                   |                     |
 | 5      | Validation et format d'erreur v1 | À faire |                   |                     |
